@@ -1,0 +1,562 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2026, DomHeadroom <domefemia@protonmail.com>
+ * Copyright (c) 2026, Matteo Cuneo <mcuneo09@gmail.com>
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+#include <dt-bindings/firmware/qcom,scm.h>
+#include "sm7225.dtsi"
+#include "pm6150l.dtsi"
+#include "pm6350.dtsi"
+
+/ {
+	model = "Xiaomi Redmi Note 9 Pro 5G";
+	compatible = "xiaomi,gauguin", "qcom,sm7225";
+	chassis-type = "handset";
+
+	qcom,msm-id = <434 0x10000>, <459 0x10000>;
+	qcom,board-id = <35 0>;
+
+	chosen {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		framebuffer0: framebuffer@a0000000 {
+			compatible = "simple-framebuffer";
+			reg = <0 0xa0000000 0 (2400 * 1080 * 4)>;
+			width = <1080>;
+			height = <2400>;
+			stride = <(1080 * 4)>;
+			format = "a8r8g8b8";
+		};
+	};
+
+	lcdb_dummy: regulator-lcdb-dummy {
+		compatible = "regulator-fixed";
+		regulator-name = "lcdb_dummy";
+		regulator-min-microvolt = <5500000>;
+		regulator-max-microvolt = <5500000>;
+	};
+
+};
+
+&apps_rsc {
+	regulators-0 {
+		compatible = "qcom,pm6350-rpmh-regulators";
+		qcom,pmic-id = "a";
+
+		vreg_s1a: smps1 {
+			regulator-name = "vreg_s1a";
+			regulator-min-microvolt = <1000000>;
+			regulator-max-microvolt = <1200000>;
+		};
+
+		vreg_s2a: smps2 {
+			regulator-name = "vreg_s2a";
+			regulator-min-microvolt = <1503000>;
+			regulator-max-microvolt = <2048000>;
+		};
+
+		vreg_l2a: ldo2 {
+			regulator-name = "vreg_l2a";
+			regulator-min-microvolt = <1503000>;
+			regulator-max-microvolt = <1980000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l3a: ldo3 {
+			regulator-name = "vreg_l3a";
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l4a: ldo4 {
+			regulator-name = "vreg_l4a";
+			regulator-min-microvolt = <800000>;
+			regulator-max-microvolt = <801000>;
+			regulator-boot-on;
+			regulator-always-on;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l5a: ldo5 {
+			regulator-name = "vreg_l5a";
+			regulator-min-microvolt = <1503000>;
+			regulator-max-microvolt = <1980000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l6a: ldo6 {
+			regulator-name = "vreg_l6a";
+			regulator-min-microvolt = <1710000>;
+			regulator-max-microvolt = <3544000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l7a: ldo7 {
+			regulator-name = "vreg_l7a";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1980000>;
+			regulator-boot-on;
+			regulator-always-on;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l8a: ldo8 {
+			regulator-name = "vreg_l8a";
+			regulator-min-microvolt = <2500000>;
+			regulator-max-microvolt = <3544000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l9a: ldo9 {
+			regulator-name = "vreg_l9a";
+			regulator-min-microvolt = <1650000>;
+			regulator-max-microvolt = <3401000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l11a: ldo11 {
+			regulator-name = "vreg_l11a";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <2000000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l12a: ldo12 {
+			regulator-name = "vreg_l12a";
+			regulator-min-microvolt = <1620000>;
+			regulator-max-microvolt = <1980000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l13a: ldo13 {
+			regulator-name = "vreg_l13a";
+			regulator-min-microvolt = <570000>;
+			regulator-max-microvolt = <650000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l14a: ldo14 {
+			regulator-name = "vreg_l14a";
+			regulator-min-microvolt = <1700000>;
+			regulator-max-microvolt = <1900000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l15a: ldo15 {
+			regulator-name = "vreg_l15a";
+			regulator-min-microvolt = <1100000>;
+			regulator-max-microvolt = <1305000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l16a: ldo16 {
+			regulator-name = "vreg_l16a";
+			regulator-min-microvolt = <830000>;
+			regulator-max-microvolt = <921000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l18a: ldo18 {
+			regulator-name = "vreg_l18a";
+			regulator-min-microvolt = <788000>;
+			regulator-max-microvolt = <1049000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l19a: ldo19 {
+			regulator-name = "vreg_l19a";
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <1305000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l20a: ldo20 {
+			regulator-name = "vreg_l20a";
+			regulator-min-microvolt = <530000>;
+			regulator-max-microvolt = <801000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l21a: ldo21 {
+			regulator-name = "vreg_l21a";
+			regulator-min-microvolt = <751000>;
+			regulator-max-microvolt = <825000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l22a: ldo22 {
+			regulator-name = "vreg_l22a";
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <1305000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+	};
+
+	regulators-1 {
+		compatible = "qcom,pm6150l-rpmh-regulators";
+		qcom,pmic-id = "e";
+
+		vreg_s8e: smps8 {
+			regulator-name = "vreg_s8e";
+			regulator-min-microvolt = <313000>;
+			regulator-max-microvolt = <1395000>;
+		};
+
+		vreg_l1e: ldo1 {
+			regulator-name = "vreg_l1e";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1980000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l2e: ldo2 {
+			regulator-name = "vreg_l2e";
+			regulator-min-microvolt = <1304000>;
+			regulator-max-microvolt = <1305000>;
+			regulator-boot-on;
+			regulator-always-on;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l3e: ldo3 {
+			regulator-name = "vreg_l3e";
+			regulator-min-microvolt = <1100000>;
+			regulator-max-microvolt = <1299000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l4e: ldo4 {
+			regulator-name = "vreg_l4e";
+			regulator-min-microvolt = <1620000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l5e: ldo5 {
+			regulator-name = "vreg_l5e";
+			regulator-min-microvolt = <1620000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l6e: ldo6 {
+			regulator-name = "vreg_l6e";
+			regulator-min-microvolt = <1700000>;
+			regulator-max-microvolt = <2950000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+			regulator-allow-set-load;
+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
+						   RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l7e: ldo7 {
+			regulator-name = "vreg_l7e";
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <3544000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l8e: ldo8 {
+			regulator-name = "vreg_l8e";
+			regulator-min-microvolt = <1620000>;
+			regulator-max-microvolt = <2000000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l9e: ldo9 {
+			regulator-name = "vreg_l9e";
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <2960000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+			regulator-allow-set-load;
+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
+						   RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l10e: ldo10 {
+			regulator-name = "vreg_l10e";
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3401000>;
+			regulator-boot-on;
+			regulator-always-on;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l11e: ldo11 {
+			regulator-name = "vreg_l11e";
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3401000>;
+			regulator-boot-on;
+			regulator-always-on;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_bob: bob {
+			regulator-name = "vreg_bob";
+			regulator-min-microvolt = <1620000>;
+			regulator-max-microvolt = <5492000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
+			regulator-allow-bypass;
+		};
+	};
+};
+
+&mdss {
+    status = "okay";
+};
+
+&mdss_dsi0 {
+    vdda-supply = <&vreg_l22a>; /* Check your downstream dts for dsi vdda rail */
+    status = "okay";
+
+    panel@0 {
+        compatible = "tianma,nt36672c";
+        reg = <0>;
+
+        reset-gpios = <&pm6150l_gpios 9 GPIO_ACTIVE_LOW>;
+        backlight = <&pm6150l_wled>;
+
+		vddio-supply = <&vreg_l1e>;
+		vddpos-supply = <&lcdb_dummy>;
+		vddneg-supply = <&lcdb_dummy>;
+
+        port {
+            panel_in: endpoint {
+                remote-endpoint = <&mdss_dsi0_out>;
+            };
+        };
+    };
+};
+
+&mdss_dsi0_out {
+    data-lanes = <0 1 2 3>;
+    remote-endpoint = <&panel_in>;
+};
+
+&mdss_dsi0_phy {
+    vdds-supply = <&vreg_l18a>;
+    power-domains = <&dispcc MDSS_GDSC>;
+    status = "okay";
+};
+
+&pm6150l_wled {
+    qcom,switching-freq = <800>;
+    qcom,current-limit-microamp = <20000>;
+    qcom,num-strings = <2>;
+
+    status = "okay";
+};
+
+&gpu {
+	status = "okay";
+};
+
+/*
+ * The zap shader is signed with device specific keys, so it is not in
+ * linux-firmware.  The blob is extracted from the stock firmware and
+ * installed by the initramfs (see build-gauguin.sh).
+ */
+&gpu_zap_shader {
+	firmware-name = "qcom/sm7225/gauguin/a615_zap.mdt";
+};
+
+
+&tlmm {
+	gpio-reserved-ranges = <13 4>, <45 2>, <56 2>;
+};
+
+&qupv3_id_0 {
+	status = "okay";
+};
+
+/*
+ * Novatek NT36672C on GENI SE0.  The INT pin idles LOW (bias-pull-down)
+ * and is pulsed HIGH for every pending report, hence edge-rising; reading
+ * the event buffer acknowledges the report.
+ */
+&spi0 {
+	status = "okay";
+
+	touchscreen@0 {
+		compatible = "novatek,nt36672c-spi";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ts_int_default &ts_reset_default>;
+		reset-gpios = <&tlmm 21 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&tlmm 22 GPIO_ACTIVE_HIGH>;
+		interrupt-parent = <&tlmm>;
+		interrupts-extended = <&tlmm 22 IRQ_TYPE_EDGE_RISING>;
+	};
+};
+
+&usb_1 {
+	status = "okay";
+};
+
+&usb_1_dwc3 {
+	maximum-speed = "high-speed";
+	dr_mode = "peripheral";
+};
+
+&usb_1_hsphy {
+	vdd-supply = <&vreg_l18a>;
+	vdda-pll-supply = <&vreg_l2a>;
+	vdda-phy-dpdm-supply = <&vreg_l3a>;
+	status = "okay";
+};
+
+&usb_1_qmpphy {
+	vdda-phy-supply = <&vreg_l22a>;
+	vdda-pll-supply = <&vreg_l16a>;
+	status = "okay";
+};
+
+&ufs_mem_hc {
+	reset-gpios = <&tlmm 156 GPIO_ACTIVE_LOW>;
+	vcc-supply = <&vreg_l7e>;
+	vcc-max-microamp = <800000>;
+	vccq2-supply = <&vreg_l12a>;
+	vccq2-max-microamp = <800000>;
+	status = "okay";
+};
+
+&ufs_mem_phy {
+	vdda-phy-supply = <&vreg_l18a>;
+	vdda-pll-supply = <&vreg_l22a>;
+	status = "okay";
+};
+
+/* AW8624 触觉：i2c10@0x5a，reset=gpio49，irq=gpio53
+ * 参数取自下游 gauguin-sm6350.dtsi（仅驱动实际解析的标量）
+ */
+&i2c10 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	haptics@5a {
+		compatible = "awinic,aw8624_haptic";
+		reg = <0x5a>;
+
+		reset-gpios = <&tlmm 49 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&tlmm 53 GPIO_ACTIVE_HIGH>;
+
+		vib_f0_pre = <2050>;
+		vib_f0_cali_percen = <7>;
+		vib_cont_drv_lev = <106>;
+		vib_cont_drv_lvl_ov = <155>;
+		vib_cont_td = <0xf06c>;
+		vib_cont_zc_thr = <0x08f8>;
+		vib_cont_num_brk = <3>;
+		vib_f0_coeff = <260>;
+		vib_f0_trace_parameter = <9 5 1 15>;
+		vib_bemf_config = <0 8 3 0xf8>;
+		vib_tset = <0x11>;
+		vib_r_spare = <0x68>;
+		vib_effect_id_boundary = <10>;
+		vib_gain_flag = <1>;
+		vib_effect_max = <170>;
+		vib_func_parameter1 = <1>;
+	};
+};
+
+/* WCN3991 WiFi（ath10k_snoc）：供电来自 pm6350 LDO4A/7A 与 pm6150l LDO2E/10E/11E */
+&wifi {
+	vdd-0.8-cx-mx-supply = <&vreg_l4a>;
+	vdd-1.8-xo-supply = <&vreg_l7a>;
+	vdd-1.3-rfa-supply = <&vreg_l2e>;
+	vdd-3.3-ch0-supply = <&vreg_l10e>;
+	vdd-3.3-ch1-supply = <&vreg_l11e>;
+
+	status = "okay";
+};
+
+/* WCN3991 蓝牙：QUPV3 SE1 四线 UART + hci_qca serdev 驱动 */
+&uart1 {
+	status = "okay";
+
+	bluetooth {
+		compatible = "qcom,wcn3991-bt";
+
+		/* WCN3991 的 NVM 未烧录有效 BD 地址，必须用本地管理地址，否则内核标记 HCI_UNCONFIGURED 无法启动 */
+		local-bd-address = [02 00 00 5a ad 01];
+
+		vddio-supply = <&vreg_l11a>;
+		vddxo-supply = <&vreg_l7a>;
+		vddrf-supply = <&vreg_l2e>;
+		vddch0-supply = <&vreg_l10e>;
+
+		max-speed = <3200000>;
+	};
+};
+
+/* modem(mpss)：WiFi 的 QMI/QRTR 依赖 modem 的 glink-edge */
+&mpss {
+	status = "okay";
+	firmware-name = "qcom/modem.mdt";
+};
+
+/* adsp：modem 依赖的 QMI 服务；固件在 rootfs，由 modem-start 拉起 */
+&adsp {
+	status = "okay";
+	firmware-name = "qcom/adsp.mdt";
+};
+
+/* geni-uart 需要 serialN alias 才能 probe（蓝牙 uart1 依赖它） */
+/ {
+	aliases {
+		serial0 = &uart9;
+		serial1 = &uart1;
+	};
+};
+
+/* WCN3990 未驱动 TX 时 RX 线三态，必须上拉，否则收到垃圾数据 */
+&qup_uart1_rx {
+	/delete-property/ bias-disable;
+	bias-pull-up;
+};
+
+/* CTS 下拉，匹配模块驱动能力（与主线其它 wcn3990 设备一致） */
+&qup_uart1_cts {
+	/delete-property/ bias-disable;
+	bias-pull-down;
+};
+
+/* i2c10（AW8624 触觉）所在 QUP 控制器，sm6350.dtsi 默认 disabled */
+&qupv3_id_1 {
+	status = "okay";
+};
+
+/* gauguin pm7250b otg v3 deferred
+ * PM7250B 的 SPMI USID 尚未确认：在 SID 2 上声明 pmic 节点会让 SPMI
+ * 事务超时，连带 ADSP sensor_process PD 崩溃、ath10k 无法 probe。
+ * OTG/充电节点等确认 SID 后再加。
+ */
+
+/* gauguin memory + rmtfs v1: 6GB 机型的实际内存布局（sm6350.dtsi 默认让 bootloader 填，
+ * 但 ABL 没填，内核拿到的 size 是 0） */
+&{/memory@80000000} {
+	ddr_device_type = <0x07>;
+	reg = <0x0 0x80000000 0x0 0x3cc00000>,
+	      <0x1 0x0 0x1 0x0>,
+	      <0x0 0xc0000000 0x0 0x40000000>;
+};
+
+/* ADSP / modem 的共享内存通道（缺了会导致 sensor PD 崩溃、WiFi 起不来） */
+&reserved_memory {
+	rmtfs@efe01000 {
+		compatible = "qcom,rmtfs-mem";
+		reg = <0x0 0xefe01000 0x0 0x600000>;
+		no-map;
+		qcom,client-id = <1>;
+		qcom,vmid = <15>;
+	};
+};

@@ -1,0 +1,29 @@
+# ===== 大文件 / 下载缓存（绝不入库）=====
+dl/
+logs/
+wayland-pkgs/
+.screenshots/
+out/rootfs*
+out/*.img
+out/*.dtb
+out/*.cpio.gz
+
+# ===== 构建产物 =====
+*.o
+*.ko
+Image
+
+# ===== 补丁过程备份 =====
+patches/*.bak*
+patches/__pycache__/
+scripts/__pycache__/
+scripts/*.bak*
+*.bak
+*.bak-*
+
+# ===== 从设备提取的厂商固件（版权原因不公开）=====
+patches/firmware/*.bin
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
