@@ -3983,3 +3983,9 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
 - 用户反馈"apt 太慢/浏览器安装太慢"的另一个根因：**根分区 4.4G 用满（0 可用）**，dpkg 在解包 `chromium-browser_2:1snap1-0ubuntu2_arm64.deb` 的 preinst（snap 壳，试图连 snap store）原地卡死（进程 2947/3023/3040/3052 自 10:42）。占用大头：/root 992M（旧 boot 备份/镜像 9 个）、/var/lib/snapd 685M（chromium snap 下载缓存 513M+snaps 170M）、/var/log/journal 193M、/var/cache/apt 232M。
 - 清理（out/disk_chk*.sh / disk_clean*.sh）：删 8 个旧 boot img/备份（保留 /root/boot-sde55-backup-cs35l41-1016-0508.img）；journalctl --vacuum-size=30M（-162M）；清 apt archives（留 chromium deb）；kill -9 卡死 apt/dpkg；`dpkg --remove --force-remove-reinstreq chromium-browser`（dpkg --audit 清空）；磁盘 → 3.3G/4.4G（~875M 可用）。另发现盘满期间 /etc/systemd/system/wdt-feed.service 被写坏回退到旧版（mtime 1970）→ watchdog 刷屏复发 → 重写 fd 常开版（wdt_fix_again.sh）并 restart。
 - Thorium：用户附件 Thorium_Browser_158.0.8127.41_arm64.AppImage（277,277,192B）→ 上传到 /opt/thorium/Thorium.AppImage（chmod 755）；`apt-get install -y libfuse2t64`（提供 libfuse.so.2，AppImage FUSE 挂载必需）；`--version` 输出 "Thorium 158.0.8127.41"；创建 /usr/local/bin/thorium（exec AppImage --no-sandbox --ozone-platform-hint=auto "$@"）与 /usr/share/applications/thorium-browser.desktop（Name=Thorium Browser）；图标 .DirIcon 未提取到（不影响）；gauguin 用户 headless 冒烟 `--headless --disable-gpu --dump-dom about:blank` 输出 `<html>...</html>` 通过；Xwayland 存在。磁盘剩 ~424M（90%）。建议装卸或大操作前先清空间。
+
+### 续51（2026-12-20 中午）用户问"data不是有100多GB吗" → 根文件系统在线扩容：4.4G(91%) → 106G(4%，98G 可用)
+
+- 原因：userdata 分区（/dev/sda35，by-partlabel/userdata）物理大小 114,919,714,816 B（≈107GiB），但之前刷入的 rootfs 镜像（4608MiB）里 ext4 只格式化了 4.5GB（Block count 1,179,648 × 4K）。剩余空间未被文件系统使用。
+- 操作：`resize2fs /dev/sda35`（在线扩容，fs state clean、resize_inode 特性支持；输出 "Filesystem at /dev/sda35 is mounted on /; on-line resizing required / old_desc_blocks=1, new_desc_blocks=14 / now 28056571 (4k) blocks long"）→ df: 106G 总量、3.8G 已用、98G 可用（4%）。
+- 脚本：out/grow_pre.sh（检查）、out/grow_do.sh（扩容）。备注：以后若重刷 4608MiB rootfs 镜像，刷完需再跑一次 resize2fs /dev/sda35。
