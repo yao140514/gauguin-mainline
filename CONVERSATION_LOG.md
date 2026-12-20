@@ -3989,3 +3989,23 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
 - 原因：userdata 分区（/dev/sda35，by-partlabel/userdata）物理大小 114,919,714,816 B（≈107GiB），但之前刷入的 rootfs 镜像（4608MiB）里 ext4 只格式化了 4.5GB（Block count 1,179,648 × 4K）。剩余空间未被文件系统使用。
 - 操作：`resize2fs /dev/sda35`（在线扩容，fs state clean、resize_inode 特性支持；输出 "Filesystem at /dev/sda35 is mounted on /; on-line resizing required / old_desc_blocks=1, new_desc_blocks=14 / now 28056571 (4k) blocks long"）→ df: 106G 总量、3.8G 已用、98G 可用（4%）。
 - 脚本：out/grow_pre.sh（检查）、out/grow_do.sh（扩容）。备注：以后若重刷 4608MiB rootfs 镜像，刷完需再跑一次 resize2fs /dev/sda35。
+
+### 续52（2026-12-20 中午）用户反馈"放歌没声音" → 根因：wireplumber 只有 Dummy Output（ALSA card0 没生成 Sink）+ TERT mixer 被 asound.state 恢复为 off；已修
+
+- 诊断（out/spkchk*.sh / wait_and_chk.sh / fix_wp*.sh）：
+  - 设备 11:48、11:51 重启两次；spk-route.service 两次都 Finished，但 11:51 重启后 TERT_MI2S_RX Audio Mixer MultiMedia1=off、RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1=off（被 alsa 状态恢复/时序覆盖）。
+  - journal：`MultiMedia1: ASoC: no backend DAIs enabled for MultiMedia1, possibly missing ALSA mixer-based routing or UCM profile`（11:51:32 wireplumber 探测时 mixer 全 off）。
+  - `wpctl status`（as gauguin, XDG_RUNTIME_DIR=/run/user/1000）：Devices: Built-in Audio [alsa]（39/37，无 profile）；Sinks 只有 `Dummy Output`（auto_null）；Firefox 音频流输出到 Dummy Output。即使先设 TERT mixer=on 再重启 wireplumber，仍然只有 Dummy Output → pipewire 的 ALSA acp 路径一直没产出可用 Sink（历史遗留，与耳机/扬声器无声叠加）。
+- 修复：新增 PipeWire 配置直连 ALSA PCM：
+  /etc/pipewire/pipewire.conf.d/70-gauguin-alsa-sink.conf
+  ```
+  context.objects = [ { factory = adapter
+      args = { factory.name = api.alsa.pcm.sink; node.name = "alsa_out";
+               node.description = "Gauguin Speaker (ALSA hw:0,0)"; media.class = Audio/Sink;
+               api.alsa.path = "hw:0,0"; audio.format = S16LE; audio.rate = 48000;
+               audio.channels = 2; api.alsa.headroom = 0 } } ]
+  ```
+  重启 pipewire/pipewire-pulse/wireplumber（user units）→ `wpctl status` Sinks: `* 31. Gauguin Speaker (ALSA hw:0,0) [vol: 1.00]`（默认 sink）。
+- 验证：`su gauguin ... pw-play /tmp/t440.wav`（3s 440Hz）→ dmesg `Q6PREP id=20 start_rc=0` + `Q6RT open port=20 path=1 rate=48000 ch=2 bits=16` + `Q6EV op=0x1008`（走 TERT MI2S2 → CS35L41 扬声器）。
+- 持久化：`alsactl store`（当前 TERT=true、RX=false、Digital PCM 0dB、Analog PCM 0.5dB → /var/lib/alsa/asound.state 已更新）；/usr/local/bin/spk-route-on.sh 去掉 `sleep 2`；/etc/systemd/system/spk-route.service 增加 `Before=phosh.service`（确保 phosh/pipewire 在 mixer 就绪后启动）；已同步 rootfs 树（64-70-gauguin-alsa-sink.conf、spk-route-on.sh、spk-route.service、asound.state）SYNC_PW_OK；工作区备份 out/70-gauguin-alsa-sink.conf、out/spk-route-on.sh、out/spk-route.service 及 spkchk*.sh / wait_and_chk.sh / fix_wp*.sh / pwplay_test.sh / fix_persist.sh / sync_rootfs_pw.sh。
+- 备注：Firefox 之前是以 Dummy 为默认输出启动的，重开/直接在音量里选 "Gauguin Speaker (ALSA hw:0,0)" 即可；重启后配置仍在（如需验证：reboot → wpctl status 直接有该 Sink、mixer on）。
