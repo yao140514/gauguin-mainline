@@ -226,6 +226,15 @@ grep -q "xiaomi,gauguin-sndcard" sound/soc/qcom/sm8250.c || { echo "!! 声音机
 # python3 "$PATCH/patch_sound_codec_fix.py" "$DTS"
 # grep -q "gauguin sound codec v4" "$DTS" || { echo "!! 内部音频 codec 修复补丁失败"; exit 1; }
 
+# ---------- 2.15 CS35L41 扬声器（i2c7@0x40）+ TERTIARY MI2S2 ----------
+log "2.15/6 CS35L41 扬声器（i2c7@0x40 + MI2S2）"
+python3 "$PATCH/patch_cs35l41_dts.py" "$DTS"
+grep -q "gauguin cs35l41 + mi2s2 v1" "$DTS" || { echo "!! CS35L41 DTS 补丁失败"; exit 1; }
+python3 "$PATCH/patch_cs35l41_lv_drv.py" .
+grep -q "gauguin cs35l41 lv" sound/soc/codecs/cs35l41.c || { echo "!! CS35L41 LV 驱动补丁失败"; exit 1; }
+python3 "$PATCH/patch_cs35l41_machine.py" sound/soc/qcom/sm8250.c
+grep -q "gauguin cs35l41 sclk pll" sound/soc/qcom/sm8250.c || { echo "!! CS35L41 machine 补丁失败"; exit 1; }
+
 # ---------- 3. 配置 ----------
 log "3/6 生成 .config（pmOS 基线 + gauguin 选项）"
 cp "$PATCH/config-postmarketos-qcom-sm6350.aarch64" .config
@@ -267,10 +276,12 @@ make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
     --enable SND_SOC_WCD937X_SDW \
     --enable SND_SOC_LPASS_VA_MACRO --enable SND_SOC_LPASS_RX_MACRO \
     --enable SND_SOC_LPASS_TX_MACRO \
+    --enable SND_SOC_CS35L41_I2C \
     --enable PINCTRL_LPASS_LPI \
     --enable PINCTRL_SM6350_LPASS_LPI \
     --enable PSTORE_RAM --enable PSTORE_CONSOLE \
-    --enable BT_HCIUART_SERDEV
+    --enable BT_HCIUART_SERDEV \
+    --enable NFC --enable NFC_NCI --enable NFC_NXP_NCI --enable NFC_NXP_NCI_I2C
 # 应用安装支持：squashfs/overlay/fuse/AppArmor 全部内建（rootfs 无 /lib/modules）
 ./scripts/config --enable SQUASHFS --enable SQUASHFS_ZLIB --enable SQUASHFS_XZ \
     --enable SQUASHFS_ZSTD --enable SQUASHFS_LZO --enable SQUASHFS_LZ4 \
@@ -297,12 +308,14 @@ grep -q "^CONFIG_REGULATOR_USERSPACE_CONSUMER=y" .config || { echo "!! userspace
 # 文件系统必须内建：rootfs 没有 /lib/modules，=m 等于不可用
 ./scripts/config --set-str FAT_DEFAULT_IOCHARSET "utf8"
 make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
-for fs in EXFAT_FS NTFS3_FS BTRFS_FS ISO9660_FS UDF_FS USB_STORAGE USB_UAS SND_USB_AUDIO QCOM_IPA RMNET BATTERY_GAUGUIN QCOM_APR QCOM_FASTRPC SND_SOC_QDSP6 SND_SOC_SM8250 SND_SOC_QDSP6_USB SOUNDWIRE SND_SOC_WCD937X_SDW SND_SOC_LPASS_RX_MACRO PINCTRL_SM6350_LPASS_LPI; do
+for fs in EXFAT_FS NTFS3_FS BTRFS_FS ISO9660_FS UDF_FS USB_STORAGE USB_UAS SND_USB_AUDIO QCOM_IPA RMNET BATTERY_GAUGUIN QCOM_APR QCOM_FASTRPC SND_SOC_QDSP6 SND_SOC_SM8250 SND_SOC_QDSP6_USB SOUNDWIRE SND_SOC_WCD937X_SDW SND_SOC_LPASS_RX_MACRO SND_SOC_CS35L41_I2C PINCTRL_SM6350_LPASS_LPI; do
     grep -q "^CONFIG_$fs=y" .config || { echo "!! $fs 未内建（rootfs 无模块）"; exit 1; }
 done
 grep -q "^CONFIG_MMC_SDHCI_MSM=y" .config || { echo "!! SDHCI MSM 未内建"; exit 1; }
 # pd-mapper 必须内建：modem 的 wlan_pd（WLFW/QMI 宿主）要靠 servreg 定位 wlan/fw 才能启动
 grep -q "^CONFIG_QCOM_PD_MAPPER=y" .config || { echo "!! PD Mapper 未内建（WiFi wlan_pd 需要）"; exit 1; }
+grep -q "^CONFIG_SND_SOC_CS35L41_I2C=y" .config || { echo "!! CS35L41 I2C 未内建"; exit 1; }
+grep -q "^CONFIG_SND_SOC_WM_ADSP=y" .config || { echo "!! WM_ADSP 未内建（CS35L41 依赖）"; exit 1; }
 
 # ---------- 4. 编译 ----------
 log "4/6 编译 Image + dtb（$JOBS 线程）"

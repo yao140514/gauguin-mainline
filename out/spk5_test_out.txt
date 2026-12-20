@@ -1,0 +1,90 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== controls ===
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia8',0
+=== set mixer ===
+  : values=off
+  : values=on
+=== make wav (6s) ===
+wav ok
+=== regmap pre (cs35l41 key regs) ===
+=== list asoc debugfs ===
+Xiaomi Redmi Note 9 Pro 5G
+components
+dais
+dapm_pop_time
+=== play ===
+=== during: q6 dmesg ===
+[   13.072485] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   13.074079] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   13.075691] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   13.103488] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=8 mask=0x0
+[   13.121654] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=8 mask cfg=0x0 dma=0xff
+[   13.126543] qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+[   13.128505] qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+[   13.130161] qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+[   13.131781] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   13.133399] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   13.135005] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   17.155630] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   17.162211] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   27.745972] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=2 mask=0x0
+[   27.777390] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=2 mask cfg=0x0 dma=0x3
+[   27.782640] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=0
+[   27.826430] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=113 path=1 rate=48000 ch=2 bits=16
+[   27.836355] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=249 port=113 copps=1
+[   36.259477] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   36.263942] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   62.906129] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=20 start_rc=0
+[   63.010209] cs35l41 0-0040: Enable(1) failed: -110
+[   63.010751] snd-sm8250 sound: ASoC: PRE_PMU: Main AMP event failed: -110
+[   63.016093] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=20 path=1 rate=48000 ch=2 bits=16
+[   63.019856] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=249 port=20 copps=1
+=== during: dapm files ===
+=== during: regmap key regs ===
+=== during: pcm status ===
+state: DRAINING
+owner_pid   : 1172
+trigger_time: 63.014777995
+tstamp      : 0.000000000
+aplay rc=0
+Playing WAVE '/tmp/t440.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== after dmesg tail ===
+[   66.503919] Q6EV op=0x1009 state=2
+[   66.633829] Q6EV op=0x1009 state=2
+[   66.686427] watchdog: watchdog0: watchdog did not stop!
+[   66.763889] Q6EV op=0x1009 state=2
+[   66.893841] Q6EV op=0x1009 state=2
+[   67.023826] Q6EV op=0x1009 state=2
+[   67.153827] Q6EV op=0x1009 state=2
+[   67.283831] Q6EV op=0x1009 state=2
+[   67.413991] Q6EV op=0x1009 state=2
+[   67.543830] Q6EV op=0x1009 state=2
+[   67.673827] Q6EV op=0x1009 state=2
+[   67.803818] Q6EV op=0x1009 state=2
+[   67.933832] Q6EV op=0x1009 state=2
+[   68.063823] Q6EV op=0x1009 state=2
+[   68.193824] Q6EV op=0x1009 state=2
+[   68.252834] watchdog: watchdog0: watchdog did not stop!
+[   68.323816] Q6EV op=0x1009 state=2
+[   68.453836] Q6EV op=0x1009 state=2
+[   68.583849] Q6EV op=0x1009 state=2
+[   68.690195] watchdog: watchdog0: watchdog did not stop!
+[   68.713827] Q6EV op=0x1009 state=2
+[   68.844137] Q6EV op=0x1009 state=2
+[   68.974808] Q6EV op=0x1009 state=2
+[   69.104765] Q6EV op=0x1009 state=2
+[   69.104986] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[   69.110393] Q6EV op=0x1004 state=2
+[   70.257120] watchdog: watchdog0: watchdog did not stop!
+[   70.693922] watchdog: watchdog0: watchdog did not stop!
+[   72.262001] watchdog: watchdog0: watchdog did not stop!
+[   72.697271] watchdog: watchdog0: watchdog did not stop!
+=== SOUND2_DONE ===

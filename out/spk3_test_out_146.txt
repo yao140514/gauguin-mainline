@@ -1,0 +1,210 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname ===
+Linux gauguin 7.3.7 #146 SMP PREEMPT Sun Dec 20 10:06:55 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+ 05:05:46 up 0 min,  3 users,  load average: 0.27, 0.06, 0.02
+=== dmesg cs35l41 ===
+[    1.112867] remoteproc remoteproc0: adsp is available
+[    1.118396] remoteproc remoteproc0: Direct firmware load for qcom/adsp.mdt failed with error -2
+[    1.122088] remoteproc remoteproc0: powering up adsp
+[    1.125615] remoteproc remoteproc0: Direct firmware load for qcom/adsp.mdt failed with error -2
+[    1.714692] cs35l41 0-0040: Subsystem ID not found
+[    1.728784] cs35l41 0-0040: Cirrus Logic CS35L41 (35a41), Revision: B2
+[    8.067323] remoteproc remoteproc0: powering up adsp
+[    8.070352] remoteproc remoteproc0: Booting fw image qcom/adsp.mdt, size 9340
+[    8.443086] remoteproc remoteproc0: remote processor adsp is now up
+=== i2c7 ===
+ls: cannot access '/sys/bus/i2c/devices/7-0040/': No such file or directory
+=== regmap list ===
+0-00
+0-0040
+0-01
+0-02
+0-04
+0-05
+100000.clock-controller
+1620000.interconnect
+16e0000.interconnect
+1700000.interconnect
+1740000.interconnect
+1f40000.hwlock
+3200000.rxmacro-rx_macro
+3220000.txmacro-tx_macro
+3370000.codec-va_macro
+3d90000.clock-controller
+88e7000.regulator
+9160000.interconnect
+9200000.system-cache-controller-llcc0_base
+9200000.system-cache-controller-llcc_broadcast_base
+9680000.interconnect
+aaf0000.clock-controller
+ad00000.clock-controller
+af00000.clock-controller
+c263000.thermal-sensor-srot
+c263000.thermal-sensor-tm
+c265000.thermal-sensor-srot
+c265000.thermal-sensor-tm
+sdw:3:0:0217:010a:00:3-wcd937x_csr
+=== card ===
+ 0 [X5G            ]: sm7225 - Xiaomi Redmi Note 9 Pro 5G
+                      Xiaomi Redmi Note 9 Pro 5G
+**** List of PLAYBACK Hardware Devices ****
+card 0: X5G [Xiaomi Redmi Note 9 Pro 5G], device 0: MultiMedia1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== dmesg snd errors ===
+[   12.836971] qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+[   12.840852] qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+[   12.842828] qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+[   12.844728] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   12.846597] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   12.848432] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   12.878649] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=8 mask=0x0
+[   12.897764] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=8 mask cfg=0x0 dma=0xff
+[   12.902667] qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+[   12.909636] qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+[   12.911415] qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+[   12.913200] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   12.914881] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   12.916560] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   12.945904] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=8 mask=0x0
+[   12.965017] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=8 mask cfg=0x0 dma=0xff
+[   12.970525] qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+[   12.977384] qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+[   12.979153] qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+[   12.980860] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   12.982630] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   12.984363] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   13.013937] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=8 mask=0x0
+[   13.045322] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=8 mask cfg=0x0 dma=0xff
+[   13.052659] qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+[   13.062430] qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+[   13.070739] qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+[   13.072485] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   13.074079] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   13.075691] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   13.103488] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=8 mask=0x0
+[   13.121654] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=8 mask cfg=0x0 dma=0xff
+[   13.126543] qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+[   13.128505] qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+[   13.130161] qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+[   13.131781] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=-22
+[   13.133399] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to start AFE port 71
+[   13.135005] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[   17.155630] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   17.162211] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+=== controls TERT ===
+numid=686,iface=MIXER,name='MultiMedia1 Mixer TERT_MI2S_TX'
+numid=757,iface=MIXER,name='MultiMedia2 Mixer TERT_MI2S_TX'
+numid=828,iface=MIXER,name='MultiMedia3 Mixer TERT_MI2S_TX'
+numid=899,iface=MIXER,name='MultiMedia4 Mixer TERT_MI2S_TX'
+numid=970,iface=MIXER,name='MultiMedia5 Mixer TERT_MI2S_TX'
+numid=1041,iface=MIXER,name='MultiMedia6 Mixer TERT_MI2S_TX'
+numid=1112,iface=MIXER,name='MultiMedia7 Mixer TERT_MI2S_TX'
+numid=1183,iface=MIXER,name='MultiMedia8 Mixer TERT_MI2S_TX'
+numid=212,iface=MIXER,name='TERT_MI2S_RX Audio Mixer MultiMedia1'
+numid=213,iface=MIXER,name='TERT_MI2S_RX Audio Mixer MultiMedia2'
+numid=214,iface=MIXER,name='TERT_MI2S_RX Audio Mixer MultiMedia3'
+numid=215,iface=MIXER,name='TERT_MI2S_RX Audio Mixer MultiMedia4'
+=== cs35 controls ===
+Simple mixer control 'PCM Soft Ramp',0
+Simple mixer control 'DSP1 Firmware',0
+Simple mixer control 'DSP1 Preload',0
+Simple mixer control 'Amp Gain ZC',0
+=== make wav ===
+wav ok
+=== mixer set ===
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia1',0
+amixer: Cannot find the given element from control sysdefault:0
+
+=== play 5s ===
+=== mid-play: pcm status ===
+state: RUNNING
+owner_pid   : 956
+trigger_time: 27.840962071
+tstamp      : 0.000000000
+delay       : 24960
+avail       : 0
+avail_max   : 18720
+-----
+=== mid-play: dmesg tail ===
+[   27.836355] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=249 port=113 copps=1
+[   27.840497] Q6EV op=0x0 state=0
+[   27.841413] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=1 state=2
+[   27.848421] Q6EV op=0x1008 state=2
+[   27.949993] Q6EV op=0x1009 state=2
+[   28.079877] Q6EV op=0x1009 state=2
+[   28.140343] watchdog: watchdog0: watchdog did not stop!
+[   28.209884] Q6EV op=0x1009 state=2
+[   28.339897] Q6EV op=0x1009 state=2
+[   28.469893] Q6EV op=0x1009 state=2
+[   28.595887] watchdog: watchdog0: watchdog did not stop!
+[   28.599938] Q6EV op=0x1009 state=2
+[   28.730042] Q6EV op=0x1009 state=2
+[   28.860073] Q6EV op=0x1009 state=2
+[   28.990065] Q6EV op=0x1009 state=2
+[   29.120027] Q6EV op=0x1009 state=2
+[   29.250034] Q6EV op=0x1009 state=2
+[   29.380011] Q6EV op=0x1009 state=2
+[   29.509855] Q6EV op=0x1009 state=2
+[   29.640220] Q6EV op=0x1009 state=2
+[   29.770023] Q6EV op=0x1009 state=2
+[   29.900027] Q6EV op=0x1009 state=2
+[   30.030065] Q6EV op=0x1009 state=2
+[   30.148740] watchdog: watchdog0: watchdog did not stop!
+[   30.159862] Q6EV op=0x1009 state=2
+=== mid-play: dapm active ===
+aplay rc=0
+Playing WAVE '/tmp/t440.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== after: dmesg tail ===
+[   29.380011] Q6EV op=0x1009 state=2
+[   29.509855] Q6EV op=0x1009 state=2
+[   29.640220] Q6EV op=0x1009 state=2
+[   29.770023] Q6EV op=0x1009 state=2
+[   29.900027] Q6EV op=0x1009 state=2
+[   30.030065] Q6EV op=0x1009 state=2
+[   30.148740] watchdog: watchdog0: watchdog did not stop!
+[   30.159862] Q6EV op=0x1009 state=2
+[   30.289740] Q6EV op=0x1009 state=2
+[   30.419992] Q6EV op=0x1009 state=2
+[   30.535892] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=3 touches=0
+[   30.549886] Q6EV op=0x1009 state=2
+[   30.603799] watchdog: watchdog0: watchdog did not stop!
+[   30.680052] Q6EV op=0x1009 state=2
+[   30.810026] Q6EV op=0x1009 state=2
+[   30.940024] Q6EV op=0x1009 state=2
+[   31.070027] Q6EV op=0x1009 state=2
+[   31.199999] Q6EV op=0x1009 state=2
+[   31.330052] Q6EV op=0x1009 state=2
+[   31.459916] Q6EV op=0x1009 state=2
+[   31.590032] Q6EV op=0x1009 state=2
+[   31.720100] Q6EV op=0x1009 state=2
+[   31.849898] Q6EV op=0x1009 state=2
+[   31.980028] Q6EV op=0x1009 state=2
+[   32.109912] Q6EV op=0x1009 state=2
+[   32.157118] watchdog: watchdog0: watchdog did not stop!
+[   32.240015] Q6EV op=0x1009 state=2
+[   32.370032] Q6EV op=0x1009 state=2
+[   32.499995] Q6EV op=0x1009 state=2
+[   32.612182] watchdog: watchdog0: watchdog did not stop!
+[   32.629824] Q6EV op=0x1009 state=2
+[   32.759903] Q6EV op=0x1009 state=2
+[   32.890029] Q6EV op=0x1009 state=2
+[   32.894736] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[   32.900735] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=1 en=0 ch_mask=0x3 reg=0x1164 before=0x3 after=0x3
+[   32.905843] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[   32.914883] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xf0
+[   32.920079] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=0 ch_mask=0x3 reg=0x1124 before=0x3000003 after=0x3
+[   32.922092] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=1 m_port=1 pidx=1 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} ch_mask=0x3
+[   32.928849] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[   32.937833] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xf0
+[   32.940925] Q6EV op=0x1003 state=2
+[   32.950969] Q6EV op=0x1004 state=2
+[   32.978534] wcd937x_codec audio-codec-0: CLSH3 set_state req=4 en=0 mode=4
+[   32.983245] wcd937x_codec audio-codec-0: CLSH3 fb_ctrl en=0 mode=0 users=1
+[   32.988707] wcd937x_codec audio-codec-0: CLSH3 buck_ctrl en=0 mode=0 users=1
+[   32.993710] wcd937x_codec audio-codec-0: CLSH3 force_iq en=0 mode=0
+[   32.998315] wcd937x_codec audio-codec-0: clk already disabled
+[   33.763074] regulator: Not disabling unused regulators
+[   34.165033] watchdog: watchdog0: watchdog did not stop!
+=== after: regmap 7-0040 non-zero rows (grep 000000..) ===
+=== SOUND_DONE ===

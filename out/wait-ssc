@@ -1,0 +1,10 @@
+#!/bin/sh
+# 等 SSC 传感器就绪（iio-sensor-proxy 启动前调用）
+# 注意 ssccli 是流式输出不会自己退出 -> 用 timeout + grep 判断
+for i in $(seq 1 30); do
+  if timeout 6 ssccli --sensor accelerometer 2>/dev/null | grep -q "Accelerometer sensor measurement"; then
+    exit 0
+  fi
+  sleep 1
+done
+exit 0

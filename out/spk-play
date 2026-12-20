@@ -1,0 +1,5 @@
+#!/bin/sh
+# 通过 CS35L41 扬声器（TERTIARY MI2S2）播放: spk-play file.wav
+amixer -c 0 cset name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1' 0 >/dev/null 2>&1
+amixer -c 0 cset name='TERT_MI2S_RX Audio Mixer MultiMedia1' 1 >/dev/null 2>&1
+exec aplay -D plughw:0,0 "$@"

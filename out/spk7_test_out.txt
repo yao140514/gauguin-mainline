@@ -1,0 +1,67 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname ===
+Linux gauguin 7.3.7 #147 SMP PREEMPT Sun Dec 20 10:10:38 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+ 05:08:53 up 0 min,  3 users,  load average: 0.33, 0.08, 0.03
+=== cs35l41 dmesg ===
+[    1.718451] cs35l41 0-0040: Subsystem ID not found
+[    1.729330] cs35l41 0-0040: Cirrus Logic CS35L41 (35a41), Revision: B2
+=== regmap pre ===
+0000004: 000000b2
+0002014: 00000000
+0002018: 00000020
+000242c: 04000000
+0002c04: 00000370
+0002c0c: 00000003
+0003804: 00000005
+0004808: 10180200
+0006000: 00008000
+0006c04: 00000000
+0010010: 00400000
+=== set mixer ===
+  : values=off
+  : values=on
+=== make wav ===
+wav ok
+=== play 6s ===
+=== during: regmap ===
+0000004: 000000b2
+0002014: 00000001
+0002018: 00000021
+000242c: 04000000
+0002c04: 00000370
+0002c0c: 00000003
+0003804: 00000005
+0004808: 10180200
+0006000: 00008000
+0006c04: 00000000
+0010010: 00400000
+=== during: dmesg ===
+[   11.652898] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.653329] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.655863] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.656379] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.656812] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.657257] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.657690] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.661015] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.661686] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.662229] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.662860] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   11.663478] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   35.885310] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=20 start_rc=0
+[   35.893786] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=20 path=1 rate=48000 ch=2 bits=16
+[   35.897485] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=250 port=20 copps=1
+aplay rc=0
+Playing WAVE '/tmp/t440.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== after: dmesg tail ===
+[   42.069032] watchdog: watchdog0: watchdog did not stop!
+[   42.555655] watchdog: watchdog0: watchdog did not stop!
+[   43.052324] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=3 touches=0
+[   44.071947] watchdog: watchdog0: watchdog did not stop!
+[   44.560118] watchdog: watchdog0: watchdog did not stop!
+[   46.074100] watchdog: watchdog0: watchdog did not stop!
+[   46.564334] watchdog: watchdog0: watchdog did not stop!
+[   48.076969] watchdog: watchdog0: watchdog did not stop!
+[   48.568163] watchdog: watchdog0: watchdog did not stop!
+[   50.079881] watchdog: watchdog0: watchdog did not stop!
+=== SOUND4_DONE ===

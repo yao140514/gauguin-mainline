@@ -1,0 +1,7 @@
+[Unit]
+Description=Hardware watchdog feeder
+[Service]
+ExecStart=/bin/sh -c 'exec 3>/dev/watchdog; while true; do echo 1 >&3; sleep 2; done'
+Restart=always
+[Install]
+WantedBy=multi-user.target
