@@ -1,0 +1,11 @@
+[Unit]
+Description=CS35L41 speaker routing (TERT MI2S2 mixer on)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/spk-route-on.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

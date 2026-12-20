@@ -3957,3 +3957,10 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
 - 修复 2（apt 源，arm64 需 ubuntu-ports）：`/etc/apt/sources.list.d/ubuntu.sources` URIs 原为 `https://mirrors.tuna.tsinghua.edu.cn/ubuntu/`（x86 仓库）→ 报 `.../ubuntu/dists/noble/main/binary-arm64/Packages 404`；改 `https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/`（备份 ubuntu.sources.bak-*）→ `apt-get update` rc=0、1 秒（前一轮曾 3s 抓 6.9MB 但 404）；下载速度约 2MB/s（1985 kB/s）。
 - 持久化：已同步到 rootfs 树 `/home/yao14/gauguin/ubuntu/root/etc/{resolv.conf,apt/sources.list.d/ubuntu.sources}`（SYNC_APT_OK），工作区备份 out/resolv.conf.device、out/ubuntu.sources.device、out/apt_slow_chk_dev*.sh、out/apt_fix_dev*.sh、out/sync_rootfs_apt.sh。
 - 备注：WSL 侧到 tuna 速度正常（走代理 0.49s / 不走 0.32s）；用户若指 WSL 内 apt 慢，多因 http_proxy=127.0.0.1:7897（VPN）环境变量让 apt 走代理，可 `sudo env -u http_proxy -u https_proxy apt-get ...` 对比。
+
+### 续48（2026-12-20）用户重启后要求"重新配置扬声器路由"→ 重设 + 做成开机自动服务（spk-route.service）
+
+- 重启后确认：TERT_MI2S_RX Audio Mixer MultiMedia1 被恢复为 off → 重设（RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1=off、TERT_MI2S_RX Audio Mixer MultiMedia1=on、Digital PCM Volume 0dB、Analog PCM Volume 0.5dB）。
+- 持久化：新增 `/usr/local/bin/spk-route-on.sh`（循环最多 90s 等 card0 的 'TERT_MI2S_RX Audio Mixer MultiMedia1' 控件出现 + sleep 2 后设置上述 mixer/增益）+ `/etc/systemd/system/spk-route.service`（Type=oneshot，After=multi-user.target，WantedBy=multi-user.target，RemainAfterExit=yes），enable 并 `systemctl start` 验证（TERT on / RX off）。之后每次开机自动生效，不再需要手动重设。
+- 本次重启（#147 第二轮开机）phosh / iio-sensor-proxy / hexagonrpcd-adsp-sensorspd 全部 active、`HasAccelerometer=b true` → 续46 的 wait-ssc + phosh TimeoutStartSec=120 防呆生效，没再出现 phosh 卡启动。
+- 同步：rootfs 树（SYNC_SPKROUTE_OK：spk-route-on.sh、spk-route.service、multi-user.target.wants 链接）；工作区 out/spk-route-on.sh、out/spk-route.service、out/spk_on_dev.sh、out/spk_route_install.sh、out/sync_rootfs_spkroute.sh；GitHub push。
