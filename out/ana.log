@@ -1,0 +1,186 @@
+=== current mixer state ===
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=2
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=8,iface=MIXER,name='HPHL Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=20
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
+numid=9,iface=MIXER,name='HPHR Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=20
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
+numid=16,iface=MIXER,name='CLSH PA Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1238,iface=MIXER,name='EAR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1237,iface=MIXER,name='RDAC3_MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'RX1'
+  ; Item #1 'RX3'
+  : values=0
+=== codec 30C0-30FF ===
+30c0: a0
+30c1: aa
+30c2: 50
+30c3: 00
+30c4: 08
+30c5: 44
+30c6: 40
+30c7: aa
+30c8: 14
+30c9: 04
+30ca: 04
+30cb: 80
+30cc: 9a
+30cd: 14
+30ce: 28
+30cf: 16
+30d0: 83
+30d1: 46
+30d2: 50
+30d3: a0
+30d4: e0
+30d5: 50
+30d6: a0
+30d7: e0
+30d8: 54
+30d9: 19
+30da: 9b
+30db: 33
+30dc: 00
+30dd: a8
+30de: 0e
+30df: 20
+30e0: 20
+30e1: 55
+30e2: d9
+30e3: a0
+30e4: 00
+30e9: 22
+30ea: 44
+30eb: db
+30ec: 80
+30ed: b2
+30ee: 00
+30ef: 00
+30f0: 03
+=== codec 3008-3025 ===
+3008: 00
+3009: 00
+300a: 00
+300b: 02
+300e: a0
+300f: 80
+3010: a0
+3011: 40
+3012: 00
+3013: 00
+3014: 9d
+3015: b9
+3016: 02
+3017: 00
+3018: 00
+3019: 00
+301a: 18
+301b: 30
+301c: 48
+301d: a0
+301e: a0
+301f: a0
+3020: a0
+3021: a0
+3022: 23
+3023: 23
+3024: 90
+3025: 23
+=== rxmacro 400-4FF ===
+400: 00000014
+404: 00000048
+408: 00000065
+40c: 0000008c
+410: 00000003
+414: 00000028
+418: 00000004
+41c: 0000007e
+420: 00000000
+424: 00000008
+428: 00000000
+42c: 00000000
+430: 00000000
+434: 00000002
+438: 00000008
+43c: 00000000
+440: 00000008
+444: 00000000
+448: 00000000
+44c: 00000000
+450: 00000055
+454: 00000055
+458: 00000055
+45c: 00000000
+460: 00000000
+464: 00000000
+468: 00000000
+46c: 00000000
+470: 00000000
+474: 00000000
+478: 00000000
+47c: 00000000
+480: 00000014
+484: 00000048
+488: 00000065
+48c: 0000008c
+490: 00000003
+494: 00000028
+498: 00000004
+49c: 0000007e
+4a0: 00000000
+4a4: 00000008
+4a8: 00000000
+4ac: 00000000
+4b0: 00000000
+4b4: 00000002
+4b8: 00000008
+4bc: 00000000
+4c0: 00000008
+4c4: 00000000
+4c8: 00000000
+4cc: 00000000
+4d0: 00000055
+4d4: 00000055
+4d8: 00000055
+4dc: 00000000
+4e0: 00000000
+4e4: 00000000
+4e8: 00000000
+4ec: 00000000
+4f0: 00000000
+4f4: 00000000
+4f8: 00000000
+4fc: 00000000
+=== dapm greps ===
+=== DONE ===

@@ -1,0 +1,50 @@
+=== enable gps-raw + gps-nmea ===
+error: couldn't setup location gathering: 'GDBus.Error:org.freedesktop.ModemManager1.Error.MobileEquipment.PhoneFailure: QMI protocol error: Couldn't enable location 'gps-raw' gathering: Couldn't start GPS engine: QMI protocol error (46): 'GeneralError''
+=== status after enable ===
+  ------------------------
+  Location | capabilities: 3gpp-lac-ci, gps-raw, gps-nmea, agps-msa, agps-msb
+           |      enabled: 3gpp-lac-ci
+           |      signals: no
+  ------------------------
+  GPS      | refresh rate: 30 seconds
+=== get immediately ===
+  --------------------------
+  3GPP |       operator mcc: 460
+       |       operator mnc: 11
+       | location area code: 0000
+       | tracking area code: 00F118
+       |            cell id: 08CE3C13
+=== monitor 45s ===
+cancelling the operation...
+
+=== get after monitor ===
+  --------------------------
+  3GPP |       operator mcc: 460
+       |       operator mnc: 11
+       | location area code: 0000
+       | tracking area code: 00F118
+       |            cell id: 08CE3C13
+=== status ===
+  ------------------------
+  Location | capabilities: 3gpp-lac-ci, gps-raw, gps-nmea, agps-msa, agps-msb
+           |      enabled: 3gpp-lac-ci
+           |      signals: no
+  ------------------------
+  GPS      | refresh rate: 30 seconds
+=== dmesg recent ===
+[  280.996039] watchdog: watchdog0: watchdog did not stop!
+[  282.137802] watchdog: watchdog0: watchdog did not stop!
+[  282.999825] watchdog: watchdog0: watchdog did not stop!
+[  284.141541] watchdog: watchdog0: watchdog did not stop!
+[  285.003633] watchdog: watchdog0: watchdog did not stop!
+[  286.145388] watchdog: watchdog0: watchdog did not stop!
+[  287.007349] watchdog: watchdog0: watchdog did not stop!
+[  288.149314] watchdog: watchdog0: watchdog did not stop!
+[  289.011165] watchdog: watchdog0: watchdog did not stop!
+[  290.153148] watchdog: watchdog0: watchdog did not stop!
+[  291.014866] watchdog: watchdog0: watchdog did not stop!
+[  292.157044] watchdog: watchdog0: watchdog did not stop!
+[  293.018627] watchdog: watchdog0: watchdog did not stop!
+[  294.160883] watchdog: watchdog0: watchdog did not stop!
+[  295.022416] watchdog: watchdog0: watchdog did not stop!
+=== DONE ===

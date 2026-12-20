@@ -1,0 +1,119 @@
+=== bank refs in core ===
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/bus.c:162:	bus->params.curr_bank = SDW_BANK0;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/bus.c:163:	bus->params.next_bank = SDW_BANK1;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/cadence_master.c:1510:	if (params->next_bank)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel.c:1088:	.pre_bank_switch = intel_pre_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel.c:1089:	.post_bank_switch = intel_post_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_ace2x.c:1166:	.pre_bank_switch = intel_pre_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_ace2x.c:1167:	.post_bank_switch = intel_post_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_auxdevice.c:111:static int generic_pre_bank_switch(struct sdw_bus *bus)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_auxdevice.c:116:	return sdw->link_res->hw_ops->pre_bank_switch(sdw);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_auxdevice.c:119:static int generic_post_bank_switch(struct sdw_bus *bus)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_auxdevice.c:124:	return sdw->link_res->hw_ops->post_bank_switch(sdw);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_auxdevice.c:293:	.pre_bank_switch = generic_pre_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_auxdevice.c:294:	.post_bank_switch = generic_post_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_bus_common.c:243:int intel_pre_bank_switch(struct sdw_intel *sdw)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_bus_common.c:257:int intel_post_bank_switch(struct sdw_intel *sdw)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/intel_bus_common.c:270:	 * post_bank_switch() ops is called from the bus in loop for
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1043:static int qcom_swrm_pre_bank_switch(struct sdw_bus *bus)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1045:	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1202:	.pre_bank_switch = qcom_swrm_pre_bank_switch,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1707:	params->curr_bank = val & SWRM_MCP_STATUS_BANK_NUM_MASK;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1708:	params->next_bank = !params->curr_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:74:	if (bus->params.next_bank) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:165:	if (bus->params.next_bank) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:267:					bus->params.next_bank);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:273:						  bus->params.next_bank);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:328:	if (bus->params.next_bank)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:367:							bus->params.next_bank);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:486:	prep_ch.bank = bus->params.next_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:564:	prep_ch.bank = bus->params.next_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:683:	if (bus->params.next_bank)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:754:static int sdw_bank_switch(struct sdw_bus *bus, int m_rt_count)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:778:	if (bus->params.next_bank)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:807:		bus->params.curr_bank = !bus->params.curr_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:808:		bus->params.next_bank = !bus->params.next_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:822: * sdw_ml_sync_bank_switch: Multilink register bank switch
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:829:static int sdw_ml_sync_bank_switch(struct sdw_bus *bus, bool multi_link)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:838:						bus->bank_switch_timeout);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:845:	bus->params.curr_bank = !bus->params.curr_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:846:	bus->params.next_bank = !bus->params.next_bank;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:857:static int do_bank_switch(struct sdw_stream_runtime *stream)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:878:		if (ops->pre_bank_switch) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:879:			ret = ops->pre_bank_switch(bus);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:891:		 * part of post_bank_switch ops.
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:893:		ret = sdw_bank_switch(bus, m_rt_count);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:902:	 * triggered by the post_bank_switch for the first Master in the list
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:903:	 * and for the other Masters the post_bank_switch() should return doing
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:911:		if (ops->post_bank_switch) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:912:			ret = ops->post_bank_switch(bus);
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:927:		if (!bus->bank_switch_timeout)
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/stream.c:928:			bus->bank_switch_timeout = DEFAULT_BANK_SWITCH_TIMEOUT;
+=== sdw_bank_switch impl ===
+754: static int sdw_bank_switch(struct sdw_bus *bus, int m_rt_count)
+755: {
+756: 	int col_index, row_index;
+757: 	bool multi_link;
+758: 	struct sdw_msg *wr_msg;
+759: 	u8 *wbuf;
+760: 	int ret;
+761: 	u16 addr;
+762: 
+763: 	wr_msg = kzalloc_obj(*wr_msg);
+764: 	if (!wr_msg)
+765: 		return -ENOMEM;
+766: 
+767: 	wbuf = kzalloc_obj(*wbuf);
+768: 	if (!wbuf) {
+769: 		ret = -ENOMEM;
+770: 		goto error_1;
+771: 	}
+772: 
+773: 	/* Get row and column index to program register */
+774: 	col_index = sdw_find_col_index(bus->params.col);
+775: 	row_index = sdw_find_row_index(bus->params.row);
+776: 	wbuf[0] = col_index | (row_index << 3);
+777: 
+778: 	if (bus->params.next_bank)
+779: 		addr = SDW_SCP_FRAMECTRL_B1;
+780: 	else
+781: 		addr = SDW_SCP_FRAMECTRL_B0;
+782: 
+783: 	sdw_fill_msg(wr_msg, NULL, addr, 1, SDW_BROADCAST_DEV_NUM,
+784: 		     SDW_MSG_FLAG_WRITE, wbuf);
+785: 	wr_msg->ssp_sync = true;
+786: 
+787: 	/*
+788: 	 * Set the multi_link flag only when both the hardware supports
+789: 	 * and hardware-based sync is required
+790: 	 */
+791: 	multi_link = bus->multi_link && (m_rt_count >= bus->hw_sync_min_links);
+792: 
+793: 	if (multi_link)
+794: 		ret = sdw_transfer_defer(bus, wr_msg);
+795: 	else
+796: 		ret = sdw_transfer(bus, wr_msg);
+797: 
+798: 	if (ret < 0 && ret != -ENODATA) {
+799: 		dev_err(bus->dev, "Slave frame_ctrl reg write failed\n");
+800: 		goto error;
+801: 	}
+802: 
+803: 	if (!multi_link) {
+804: 		kfree(wbuf);
+805: 		kfree(wr_msg);
+806: 		bus->defer_msg.msg = NULL;
+807: 		bus->params.curr_bank = !bus->params.curr_bank;
+808: 		bus->params.next_bank = !bus->params.next_bank;
+809: 	}
+810: 
+811: 	return 0;
+812: 
+813: error:
+814: 	kfree(wbuf);
+815: error_1:
+816: 	kfree(wr_msg);
+817: 	bus->defer_msg.msg = NULL;
+818: 	return ret;
+819: }
+REFS_SDW_BANK_DONE

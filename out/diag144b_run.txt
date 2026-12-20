@@ -1,0 +1,77 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+##### TEST 1: 48k stereo (baseline) #####
+--- status ---
+state: RUNNING
+hw_ptr      : 93600
+--- regulators ---
+    vreg_bob                      1    1      0  normal  3000mV     0mA  3000mV  3992mV 
+ vreg_l11a                        3    3      0  normal  1800mV     0mA  1800mV  2000mV 
+ vreg_l14a                        1    1      0  normal  1800mV     0mA  1704mV  1896mV 
+--- regs ---
+3008: cd 3009: f4 3133: 86 3138: 20 
+--- dmesg during 48k ---
+[  320.725858] Q6EV op=0x1009 state=2
+[  320.855831] Q6EV op=0x1009 state=2
+[  320.985824] Q6EV op=0x1009 state=2
+[  321.115838] Q6EV op=0x1009 state=2
+[  321.245822] Q6EV op=0x1009 state=2
+[  321.375857] Q6EV op=0x1009 state=2
+[  321.505844] Q6EV op=0x1009 state=2
+[  321.635839] Q6EV op=0x1009 state=2
+[  321.765832] Q6EV op=0x1009 state=2
+[  321.895838] Q6EV op=0x1009 state=2
+[  322.025840] Q6EV op=0x1009 state=2
+[  322.155830] Q6EV op=0x1009 state=2
+[  322.285828] Q6EV op=0x1009 state=2
+[  322.415845] Q6EV op=0x1009 state=2
+[  322.545825] Q6EV op=0x1009 state=2
+[  322.675825] Q6EV op=0x1009 state=2
+[  322.805838] Q6EV op=0x1009 state=2
+[  322.935829] Q6EV op=0x1009 state=2
+[  323.065837] Q6EV op=0x1009 state=2
+[  323.195836] Q6EV op=0x1009 state=2
+[  323.325835] Q6EV op=0x1009 state=2
+[  323.455925] Q6EV op=0x1009 state=2
+[  323.585833] Q6EV op=0x1009 state=2
+[  323.585981] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[  323.595356] Q6EV op=0x1004 state=2
+##### TEST 2: 44.1k stereo #####
+--- status ---
+state: RUNNING
+hw_ptr      : 84480
+ap rc=0 log: Playing WAVE '/tmp/t44s.wav' : Signed 16 bit Little Endian, Rate 44100 Hz, Stereo
+--- dmesg during 44.1k ---
+[  328.594250] Q6EV op=0x1009 state=2
+[  328.714279] Q6EV op=0x1009 state=2
+[  328.834222] Q6EV op=0x1009 state=2
+[  328.954220] Q6EV op=0x1009 state=2
+[  329.074204] Q6EV op=0x1009 state=2
+[  329.194194] Q6EV op=0x1009 state=2
+[  329.314214] Q6EV op=0x1009 state=2
+[  329.434204] Q6EV op=0x1009 state=2
+[  329.554156] Q6EV op=0x1009 state=2
+[  329.674141] Q6EV op=0x1009 state=2
+[  329.794124] Q6EV op=0x1009 state=2
+[  329.914155] Q6EV op=0x1009 state=2
+[  330.034097] Q6EV op=0x1009 state=2
+[  330.034233] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[  330.043476] Q6EV op=0x1004 state=2
+##### TEST 3: 48k mono #####
+--- status ---
+state: RUNNING
+hw_ptr      : 93600
+ap rc=0 log: Playing WAVE '/tmp/t48m.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+--- dmesg during 48k mono ---
+[  335.562581] Q6EV op=0x1009 state=2
+[  335.692607] Q6EV op=0x1009 state=2
+[  335.822650] Q6EV op=0x1009 state=2
+[  335.952586] Q6EV op=0x1009 state=2
+[  336.082595] Q6EV op=0x1009 state=2
+[  336.212586] Q6EV op=0x1009 state=2
+[  336.342579] Q6EV op=0x1009 state=2
+[  336.472583] Q6EV op=0x1009 state=2
+[  336.472725] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[  336.482006] Q6EV op=0x1004 state=2
+DIAG144B_DONE
+RC=0

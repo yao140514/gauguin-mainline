@@ -1,0 +1,45 @@
+=== meson setup ===
+Compiler for C supports arguments -Wmissing-format-attribute: YES 
+Compiler for C supports arguments -Wmissing-include-dirs: YES 
+Compiler for C supports arguments -Wmissing-noreturn: YES 
+Compiler for C supports arguments -Wmissing-prototypes: YES 
+Compiler for C supports arguments -Wnull-dereference: YES 
+Compiler for C supports arguments -Wpointer-arith: YES 
+Compiler for C supports arguments -Wredundant-decls: YES 
+Compiler for C supports arguments -Wrestrict: YES 
+Compiler for C supports arguments -Wreturn-type: YES 
+Compiler for C supports arguments -Wshadow: YES 
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Compiler for C supports arguments -Wsuggest-attribute=format: YES 
+Compiler for C supports arguments -Wswitch-default: YES 
+Compiler for C supports arguments -Wswitch-enum: YES 
+Compiler for C supports arguments -Wundef: YES 
+Compiler for C supports arguments -Wunused-but-set-variable: YES 
+Compiler for C supports arguments -Wwrite-strings: YES 
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Run-time dependency gio-unix-2.0 found: YES 2.80.0
+Run-time dependency glib-2.0 found: YES 2.80.0
+Run-time dependency gmodule-2.0 found: YES 2.80.0
+Run-time dependency gio-2.0 found: YES 2.80.0
+Run-time dependency gobject-2.0 found: YES 2.80.0
+Run-time dependency dbus-1 found: YES 1.14.10
+Run-time dependency gudev-1.0 found: YES 238
+Run-time dependency systemd found: YES 255
+Run-time dependency polkit-gobject-1 found: YES 124
+Run-time dependency mbim-glib found: YES 1.31.2
+Run-time dependency qmi-glib found: YES 1.35.2
+Run-time dependency qrtr-glib found: YES 1.2.2
+Program msgfmt found: NO
+mm-src/po/meson.build:4: WARNING: Gettext not found, all translation (po) targets will be ignored.
+Configuring org.freedesktop.ModemManager1.service using configuration
+Configuring ModemManager.service using configuration
+Configuring org.freedesktop.ModemManager1.policy.in using configuration
+Program msgfmt found: NO
+
+mm-src/data/meson.build:53:7: ERROR: Program 'msgfmt' not found or not executable
+
+A full log can be found at /tmp/mm-build/meson-logs/meson-log.txt
+=== ninja ===
+ninja: Entering directory `/tmp/mm-build'
+ninja: error: loading 'build.ninja': No such file or directory
+=== result ===

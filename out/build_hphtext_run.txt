@@ -1,0 +1,48 @@
+TEXT_TABLE_PATCHED
+PUT_CASE_PATCHED
+DONE
+=== verify table ===
+1399:static const char * const rx_hph_mode_mux_text[] = {
+1400-	"CLS_H_NORMAL", "CLS_H_HIFI", "CLS_H_LP", "CLS_AB", "CLS_H_LOHIFI",
+1401-	"CLS_H_ULP", "CLS_AB_HIFI", "CLS_AB_LP", "CLS_AB_LOHIFI",
+1402-};
+1403-
+--
+1405:	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(rx_hph_mode_mux_text), rx_hph_mode_mux_text);
+1406-
+1407-/* MBHC related */
+1408-static void wcd937x_mbhc_clk_setup(struct snd_soc_component *component,
+=== verify put case ===
+1290:	case CLS_AB_LOHIFI:
+=== start build ===
+BUILD_RC=0
+=== tail log ===
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:12 boot-touch3.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:14 boot-touch4.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:17 boot-touch5.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:28 boot-touch6.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:31 boot-touch7.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:35 boot-touch8.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:46 boot-touch9.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 14:27 boot-ubuntu1.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 14:33 boot-ubuntu2-loop.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 14:38 boot-ubuntu3-loop.img
+-rw-r--r-- 1 yao14 yao14   36339712 Dec 12 14:47 boot-ubuntu4-telnet.img
+-rw-r--r-- 1 yao14 yao14   36339712 Dec 12 14:50 boot-ubuntu5-diag.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 14:54 boot-ubuntu6-f2fs.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 14:58 boot-ubuntu7-part.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 15:19 boot-ubuntu8-touch.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 15:24 boot-ubuntu9-touch.img
+-rw-r--r-- 1 yao14 yao14   50085888 Dec 19 20:20 boot.img
+-rw-r--r-- 1 yao14 yao14      11467 Dec 19 09:01 build-audio-varb.log
+-rw-r--r-- 1 yao14 yao14      11670 Dec 19 09:48 build-chmask.log
+-rw-r--r-- 1 yao14 yao14      11597 Dec 19 09:58 build-echo.log
+-rw-r--r-- 1 yao14 yao14      11608 Dec 19 08:07 build-fastrpc.log
+-rw-r--r-- 1 yao14 yao14      11663 Dec 19 10:02 build-revert.log
+-rw-r--r-- 1 yao14 yao14    1277559 Dec 19 20:20 initramfs.cpio.gz
+-rw-r--r-- 1 yao14 yao14 6442450944 Dec  5 10:36 rootfs.img
+-rw-r--r-- 1 yao14 yao14      71891 Dec 19 20:20 sm7225-xiaomi-gauguin.dtb
+=== boot.img ===
+-rw-r--r-- 1 yao14 yao14 50085888 Dec 19 20:20 /home/yao14/gauguin/out/boot.img
+6567faaf9dcfcbb9967543514c90ed1f03f31364e5774073f92b3897f310e67c  /home/yao14/gauguin/out/boot.img
+BUILD_HPHTEXT_DONE

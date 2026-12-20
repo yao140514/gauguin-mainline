@@ -1,0 +1,12 @@
+=== grep mipi-sdw in techpack ===
+=== grep packing_mode in techpack ===
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:699:		swrm->mport_cfg[i].blk_pack_mode = config[i].bp_mode;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1345:			if (mport->blk_pack_mode != SWR_INVALID_PARAM
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1349:					SWR_REG_VAL_PACK(mport->blk_pack_mode,
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1412:		if (mport->blk_pack_mode != SWR_INVALID_PARAM) {
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1414:			val[len++] = mport->blk_pack_mode;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/soundwire.h:56: * @blk_pack_mode: packing mode for channels in each port.
+/home/yao14/gauguin/los24/techpack/audio/include/soc/soundwire.h:80:	u8 blk_pack_mode;
+=== swrm parse port config (around bp_mode) ===
+699:		swrm->mport_cfg[i].blk_pack_mode = config[i].bp_mode;
+REFS_PACKMODE3_DONE

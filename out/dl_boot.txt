@@ -1,0 +1,3 @@
+boot: size=134217728 time=6.588466s speed=20371620B/s
+-rwxrwxrwx 1 yao14 yao14 134217728 Dec 19  2026 boot_mainline_144_20261219.img
+adfef3d187ff4672324b8b85e814147a93918c152734f9f6d5b72fa81fab02ad  boot_mainline_144_20261219.img

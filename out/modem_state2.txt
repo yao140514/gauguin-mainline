@@ -1,0 +1,103 @@
+MODEM_APPEARED try=1
+=== uptime
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+41.02 267.82
+=== mmcli -L
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+=== mmcli -m 0
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+  -----------------------------------
+  General  |                    path: /org/freedesktop/ModemManager1/Modem/0
+           |               device id: b021c1fc2c6e14c417e03980d7c05b07b615171f
+  -----------------------------------
+  Hardware |            manufacturer: QUALCOMM INCORPORATED
+           |                   model: 0
+           |       firmware revision: 2.5.1.c1-1.1-5041.18-0420_2008_98c9f48c77  1  [Nov 14 2022 10:00:00]
+           |            h/w revision: 10000
+           |               supported: gsm-umts, lte, 5gnr
+           |                          cdma-evdo, lte, 5gnr
+           |                          lte, 5gnr
+           |                          cdma-evdo, gsm-umts, lte, 5gnr
+           |                 current: gsm-umts, lte, 5gnr
+           |            equipment id: 860131050089913
+  -----------------------------------
+  System   |                  device: qcom-soc
+           |                 physdev: /sys/devices/platform/soc@0/1e40000.ipa
+           |                 drivers: ipa, qrtr
+           |                  plugin: qcom-soc
+           |            primary port: qrtr0
+           |                   ports: qrtr0 (qmi), rmnet_ipa0 (net)
+  -----------------------------------
+  Numbers  |                     own: 
+  -----------------------------------
+  Status   |                    lock: sim-pin2
+           |          unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)
+           |                   state: registered
+           |             power state: on
+           |             access tech: lte
+           |          signal quality: 57% (recent)
+  -----------------------------------
+  Modes    |               supported: allowed: 2g; preferred: none
+           |                          allowed: 3g; preferred: none
+           |                          allowed: 2g, 3g; preferred: 3g
+           |                          allowed: 2g, 3g; preferred: 2g
+           |                          allowed: 2g, 4g; preferred: 4g
+           |                          allowed: 2g, 4g; preferred: 2g
+           |                          allowed: 3g, 4g; preferred: 4g
+           |                          allowed: 3g, 4g; preferred: 3g
+           |                          allowed: 2g, 3g, 4g; preferred: 4g
+           |                          allowed: 2g, 3g, 4g; preferred: 3g
+           |                          allowed: 2g, 3g, 4g; preferred: 2g
+           |                          allowed: 2g, 5g; preferred: 5g
+           |                          allowed: 2g, 5g; preferred: 2g
+           |                          allowed: 3g, 5g; preferred: 5g
+           |                          allowed: 3g, 5g; preferred: 3g
+           |                          allowed: 2g, 3g, 5g; preferred: 5g
+           |                          allowed: 2g, 3g, 5g; preferred: 3g
+           |                          allowed: 2g, 3g, 5g; preferred: 2g
+           |                          allowed: 2g, 4g, 5g; preferred: 5g
+           |                          allowed: 2g, 4g, 5g; preferred: 4g
+           |                          allowed: 2g, 4g, 5g; preferred: 2g
+           |                          allowed: 3g, 4g, 5g; preferred: 5g
+           |                          allowed: 3g, 4g, 5g; preferred: 4g
+           |                          allowed: 3g, 4g, 5g; preferred: 3g
+           |                          allowed: 2g, 3g, 4g, 5g; preferred: 5g
+           |                          allowed: 2g, 3g, 4g, 5g; preferred: 4g
+           |                          allowed: 2g, 3g, 4g, 5g; preferred: 3g
+           |                          allowed: 2g, 3g, 4g, 5g; preferred: 2g
+           |                 current: allowed: 2g, 3g, 4g, 5g; preferred: 5g
+=== journal tail
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Oct 15 15:58:44 gauguin ModemManager[571]: <wrn> [modem0] failed enabling modem: Couldn't set operating mode: QMI protocol error (52): 'DeviceNotReady'
+Oct 15 15:58:44 gauguin ModemManager[571]: <msg> [modem0] state changed (enabling -> disabled)
+Oct 15 15:58:44 gauguin ModemManager[571]: <wrn> [modem0] couldn't reload extended signal information: No way to load extended signal information
+-- Boot 093ed24a27964f37b4c965d6c0b6509a --
+Oct 15 16:03:18 gauguin systemd[1]: Starting ModemManager.service - Modem Manager...
+Oct 15 16:03:18 gauguin ModemManager[549]: <msg> ModemManager (version 1.23.4) starting in system bus...
+Oct 15 16:03:18 gauguin systemd[1]: Started ModemManager.service - Modem Manager.
+Oct 15 16:03:22 gauguin ModemManager[549]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb': not supported by any plugin
+Oct 15 16:03:23 gauguin ModemManager[549]: <msg> [device qcom-soc] creating modem with plugin 'qcom-soc' and '2' ports
+Oct 15 16:03:23 gauguin ModemManager[549]: <msg> [base-manager] modem for device 'qcom-soc' successfully created
+Oct 15 16:03:28 gauguin ModemManager[549]: <err> gsm_def_char_to_utf8: assertion 'gsm < GSM_DEF_ALPHABET_SIZE' failed
+Oct 15 16:03:29 gauguin ModemManager[549]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/18800000.wifi': not supported by any plugin
+Oct 15 16:03:38 gauguin ModemManager[549]: <wrn> [modem0] couldn't load SUPL server: Failed to receive indication with the current server settings
+Oct 15 16:03:48 gauguin ModemManager[549]: <wrn> [modem0] couldn't load supported assistance data types: Failed to receive indication with the predicted orbits data source
+Oct 15 16:03:48 gauguin ModemManager[549]: <msg> [modem0] state changed (unknown -> disabled)
+Oct 15 16:03:48 gauguin ModemManager[549]: <msg> [modem0] state changed (disabled -> enabling)
+Oct 15 16:03:48 gauguin ModemManager[549]: <wrn> [modem0] failed checking whether autoconnect is disabled or not: QMI protocol error (70): 'InvalidOperation'
+Oct 15 16:03:48 gauguin ModemManager[549]: <msg> [modem0] power state updated: on
+Oct 15 16:03:48 gauguin ModemManager[549]: <msg> [modem0] 3GPP registration state changed (unknown -> searching)
+Oct 15 16:03:48 gauguin ModemManager[549]: <msg> [modem0] 3GPP packet service state changed (unknown -> detached)
+Oct 15 16:03:48 gauguin ModemManager[549]: <msg> [modem0] state changed (enabling -> searching)
+Oct 15 16:03:48 gauguin ModemManager[549]: <wrn> [modem0] couldn't reload extended signal information: No way to load extended signal information
+Oct 15 16:03:49 gauguin ModemManager[549]: <wrn> [modem0] network reject indication received
+Oct 15 16:03:49 gauguin ModemManager[549]: <wrn> [modem0]   service domain: cs
+Oct 15 16:03:49 gauguin ModemManager[549]: <wrn> [modem0]   radio interface: lte
+Oct 15 16:03:49 gauguin ModemManager[549]: <wrn> [modem0]   reject cause: cs-domain-not-available
+Oct 15 16:03:49 gauguin ModemManager[549]: <wrn> [modem0]   mcc: 460
+Oct 15 16:03:49 gauguin ModemManager[549]: <wrn> [modem0]   mnc: 11
+Oct 15 16:03:49 gauguin ModemManager[549]: <msg> [modem0] 3GPP registration state changed (searching -> registering)
+Oct 15 16:03:49 gauguin ModemManager[549]: <msg> [modem0] 3GPP registration state changed (registering -> home)
+Oct 15 16:03:49 gauguin ModemManager[549]: <msg> [modem0] state changed (searching -> registered)
+Oct 15 16:03:49 gauguin ModemManager[549]: <msg> [modem0] 3GPP packet service state changed (detached -> attached)

@@ -1,0 +1,9 @@
+=== python raw debug ===
+81:[inst instant] calling get_nmea_types
+82:[inst instant] get_nmea_types RESP
+83:[inst instant] calling start
+84:(process:16480): Qmi-DEBUG: 04:06:34.672: [qrtr://0/] no transaction matched in received message
+85:[inst instant] START OK
+=== pick the Start sent message block ===
+active
+=== DONE ===

@@ -1,0 +1,177 @@
+=== qmicli version ===
+qmicli 1.35.2
+Copyright (C) 2012-2023 Aleksander Morgado
+License GPLv2+: GNU GPL version 2 or later <http://gnu.org/licenses/gpl-2.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+=== qmicli loc help ===
+  --help-loc                                                                                                        Show location options
+  --dms-uim-unblock-pin=[(PIN|PIN2),(PUK),(new PIN)]                                                                Unblock PIN
+  --dms-uim-unblock-ck=[(pn|pu|pp|pc|pf),(key)]                                                                     Unblock CK
+  --dms-get-user-lock-state                                                                                         Get the state of the user lock
+  --dms-set-user-lock-state=[(disable|enable),(current lock code)]                                                  Set the state of the user lock
+  --dms-set-user-lock-code=[(old lock code),(new lock code)]                                                        Change the user lock code
+  --dms-noop                                                                                                        Just allocate or release a DMS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --nas-get-cell-location-info                                                                                      Get Cell Location Info
+  --nas-noop                                                                                                        Just allocate or release a NAS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --wds-noop                                                                                                        Just allocate or release a WDS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --pbm-noop                                                                                                        Just allocate or release a PBM client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --pdc-noop                                                                                                        Just allocate or release a PDC client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --uim-unblock-pin=[(PIN1|PIN2|UPIN),(PUK),(new PIN)]                                                              Unblock PIN
+  --uim-depersonalization=[(feature),(operation),(control key)[,(slot number)]]                                     Deactivates or unblocks personalization feature
+  --uim-remote-unlock=[XX:XX:...]                                                                                   Updates the SimLock configuration data
+  --uim-noop                                                                                                        Just allocate or release a UIM client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --sar-noop                                                                                                        Just allocate or release a SAR client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --wms-noop                                                                                                        Just allocate or release a WMS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --wda-noop                                                                                                        Just allocate or release a WDA client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --voice-noop                                                                                                      Just allocate or release a VOICE client. Use with `--client-no-release-cid' and/or `--client-cid'
+LOC options:
+  --loc-session-id=[ID]                                                                                             Session ID for the LOC session
+  --loc-start                                                                                                       Start location gathering
+  --loc-stop                                                                                                        Stop location gathering
+  --loc-get-position-report                                                                                         Get position reported by the location module
+  --loc-get-gnss-sv-info                                                                                            Show GNSS space vehicle info
+  --loc-timeout=[SECS]                                                                                              Maximum time to wait for information in `--loc-get-position-report' and `--loc-get-gnss-sv-info' (default 30s)
+  --loc-follow-position-report                                                                                      Follow all position updates reported by the location module indefinitely
+  --loc-follow-gnss-sv-info                                                                                         Follow all GNSS space vehicle info updates reported by the location module indefinitely
+  --loc-follow-nmea                                                                                                 Follow all NMEA trace updates reported by the location module indefinitely
+  --loc-delete-assistance-data                                                                                      Delete positioning assistance data
+  --loc-get-nmea-types                                                                                              Get list of enabled NMEA traces
+  --loc-set-nmea-types=[type1|type2|type3...]                                                                       Set list of enabled NMEA traces
+  --loc-get-operation-mode                                                                                          Get operation mode
+  --loc-set-operation-mode=[default|msb|msa|standalone|cellid|wwan]                                                 Set operation mode
+  --loc-get-engine-lock                                                                                             Get engine lock status
+  --loc-set-engine-lock=[none|mi|mt|all]                                                                            Set engine lock status
+  --loc-noop                                                                                                        Just allocate or release a LOC client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --qos-noop                                                                                                        Just allocate or release a QOS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --gas-noop                                                                                                        Just allocate or release a GAS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --gms-noop                                                                                                        Just allocate or release a GMS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --dsd-noop                                                                                                        Just allocate or release a DSD client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --dpm-noop                                                                                                        Just allocate or release a DPM client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --fox-noop                                                                                                        Just allocate or release a FOX client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --atr-noop                                                                                                        Just allocate or release an ATR client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --imsp-noop                                                                                                       Just allocate or release a IMSP client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --imsa-noop                                                                                                       Just allocate or release a IMSA client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --ims-noop                                                                                                        Just allocate or release a IMS client. Use with `--client-no-release-cid' and/or `--client-cid'
+  --client-cid=[CID]                                                                                                Use the given CID, don't allocate a new one
+=== qmicli service list ===
+atr client device dms dpm dsd fox gas get gms help ims imsa imsp link loc nas pbm pdc qos sar silent uim verbose voice wda wds wms 
+=== qrtr-lookup ===
+  Service Version Instance Node  Port
+       43       2       18    0     1 Subsystem control service
+       66       1      180    0     2 Service registry notification service
+       15       1        0    0    17 Test service
+    65508       1        0    0    18 <unknown>
+       51       1        2    0    19 CoreSight remote tracing service
+       21       1        0    0    20 Modem embedded file system service
+       51       1       11    0    21 CoreSight remote tracing service
+       24       1        0    0    23 Thermal mitigation device service
+       22       1       16    0    25 Time service
+       23       1        0    0    27 Thermal sensors service
+       36       1        0    0    30 Persistent device configuration service
+       49       1        2    0    31 IPA control service
+       17       1        0    0    39 Specific absorption rate service
+     4098       0        0    0    40 <unknown>
+       34       1        0    0    42 Coexistence service
+       51       1        3    0    50 CoreSight remote tracing service
+       69       1        0    0    51 ATH10k WLAN firmware service
+       41       1        1    0    52 RF radiated performance enhancement service
+       85       1        0    0    57 <unknown>
+       76       1        0    0    59 SSGCCS service
+       55       1        2    0    61 QMI-SLIM service
+      228       1        0    0    62 <unknown>
+       50       1        0    0    65 UIMRMT service
+        9       2        0    0    67 Voice service
+        3       1        0    0    68 Network Access Service
+       12       1        0    0    69 Phonebook Management service
+       10       2        0    0    70 Card Application Toolkit service (v2)
+       47       1        0    0    71 Data Port Mapper service
+       11       1        0    0    72 User Identity Module service
+        1       1        0    0    73 Wireless Data Service
+        4       1        0    0    74 Quality Of Service service
+       26       1        0    0    75 Wireless data administrative service
+       77       1        0    0    76 IMS QMI Priv service
+        8       1        0    0    77 AT service
+        5       1        0    0    78 Wireless Messaging Service
+       42       1        0    0    81 Data system determination service
+        2       1        0    0    82 Device Management Service
+       48       1        0    0    84 QMI DFS service
+       68       1        0    0    85 <unknown>
+       73       1        0    0    86 <unknown>
+       78       1        0    0    87 <unknown>
+       29       1        0    0    88 Circuit switched videotelephony service
+        7       1        0    0    89 Authentication service
+       74       1        0    0    90 <unknown>
+       75       1        0    0    91 QDMA service
+       33       1        0    0    92 IMS application service
+       18       1        0    0    94 IMS settings service
+       16       2        0    0    96 Location service (~ PDS v2)
+       71       1        0    0   100 UIMHTTP service
+     4099       0        0    0   107 <unknown>
+       57       1        0    0   109 WLPS service
+       14       1        0    1    14 Remote file system service
+       49       1        1    1 16387 IPA control service
+       64       1        1    1 16389 Service registry locator service
+     4096       1        0    1 16390 TFTP
+       15       1       32    5     1 Test service
+       43       2       20    5     2 Subsystem control service
+       66       1       74    5     3 Service registry notification service
+       51       1        5    5     6 CoreSight remote tracing service
+=== qrtr sysfs ===
+ls: cannot access '/sys/bus/qrtr/devices': No such file or directory
+ls: cannot access '/sys/class/qrtr': No such file or directory
+ls: cannot access '/sys/bus/virtio?': No such file or directory
+=== ipcrtr ===
+ls: cannot access '/dev/ipcrtr': No such file or directory
+ls: cannot access '/proc/net/qrtr': No such file or directory
+cat: /proc/net/qrtr: No such file or directory
+=== mmcli location ===
+  ------------------------
+  Location | capabilities: 3gpp-lac-ci, gps-raw, gps-nmea, agps-msa, agps-msb
+           |      enabled: 3gpp-lac-ci
+           |      signals: no
+  ------------------------
+  GPS      | refresh rate: 30 seconds
+  --------------------------
+  3GPP |       operator mcc: 460
+       |       operator mnc: 11
+       | location area code: 0000
+       | tracking area code: 00F118
+       |            cell id: 087D1132
+=== mmcli --help-location ===
+Usage:
+  mmcli [OPTION…] - Control and monitor the ModemManager
+
+Location options:
+  --location-status                                              Show status of location gathering.
+  --location-get                                                 Get all available location information.
+  --location-monitor                                             Monitor all available location information.
+  --location-enable-3gpp                                         Enable 3GPP location gathering.
+  --location-disable-3gpp                                        Disable 3GPP location gathering.
+  --location-enable-agps-msa                                     Enable MSA A-GPS location gathering.
+  --location-disable-agps-msa                                    Disable MSA A-GPS location gathering.
+  --location-enable-agps-msb                                     Enable MSB A-GPS location gathering.
+  --location-disable-agps-msb                                    Disable MSB A-GPS location gathering.
+  --location-enable-gps-nmea                                     Enable NMEA-based GPS location gathering.
+  --location-disable-gps-nmea                                    Disable NMEA-based GPS location gathering.
+  --location-enable-gps-raw                                      Enable raw GPS location gathering.
+  --location-disable-gps-raw                                     Disable raw GPS location gathering.
+  --location-enable-cdma-bs                                      Enable CDMA base station location gathering.
+  --location-disable-cdma-bs                                     Disable CDMA base station location gathering.
+  --location-enable-gps-unmanaged                                Enable unmanaged GPS location gathering.
+  --location-disable-gps-unmanaged                               Disable unmanaged GPS location gathering.
+  --location-set-supl-server=[IP:PORT] or [FQDN:PORT]            Set SUPL server address
+  --location-inject-assistance-data=[PATH]                       Inject assistance data in the GNSS module
+  --location-set-gps-refresh-rate=[RATE]                         Set GPS refresh rate in seconds, or 0 disable the explicit rate.
+  --location-set-enable-signal                                   Enable location update signaling in DBus property.
+  --location-set-disable-signal                                  Disable location update signaling in DBus property.
+
+=== qmicli -d qrtr://0 --dms-get-operating-mode ===
+[qrtr://0/] Operating mode retrieved:
+	Mode: 'online'
+	HW restricted: 'no'
+=== qmicli qrtr loc try: --loc-get-nmea-types / --loc-start ===
+cancelling the operation...
+error: operation failed: timeout
+=== DONE ===

@@ -1,0 +1,161 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== before ===
+  ; Item #8 'CLS_AB_LOHIFI'
+  : values=4
+=== set LOHIFI path ===
+=== after set ===
+RX HPH Mode:   : values=4
+RX_HPH PWR Mode:   : values=1
+=== gen wav 12s ===
+wav ok
+=== play 12s ===
+--- status ---
+state: RUNNING
+hw_ptr      : 87360
+--- codec regs ---
+3008: cd
+3009: f4
+3098: 1c
+3099: 02
+30a4: 4e
+30a8: 8f
+30af: b0
+30bf: c2
+30d1: 42
+30d3: b4
+30d6: b4
+3133: 86
+3136: 86
+3138: 20
+313a: fe
+3408: 03
+3409: fb
+344e: 0c
+3450: 00
+3465: 13
+3466: 13
+346c: 9f
+346f: 00
+--- rxmacro regs ---
+400: 00000024
+404: 00000048
+408: 00000065
+40c: 0000008f
+418: 00000004
+440: 00000009
+480: 00000024
+484: 00000048
+488: 00000065
+48c: 0000008f
+498: 00000004
+4c0: 00000009
+--- slave DP1 ---
+102	 0
+103	 1
+120	 3
+130	 0
+--- master port1 ---
+0x1124: 0x3000003
+0x1134: 0x00
+0x1164: 0x03
+0x1224: 0x00
+0x1234: 0x00
+--- dapm codec key ---
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/RX1' for reading: No such file or directory
+RX1          => 
+RDAC1        => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/RDAC1' for reading: No such file or directory
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/RDAC3_MUX' for reading: No such file or directory
+RDAC3_MUX    => 
+EAR_RDAC     => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/EAR_RDAC' for reading: No such file or directory
+HPHL_RDAC    => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/HPHL_RDAC' for reading: No such file or directory
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/HPHR_RDAC' for reading: No such file or directory
+HPHR_RDAC    => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/HPHL' for reading: No such file or directory
+HPHL         => 
+HPHR         => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/HPHR' for reading: No such file or directory
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/IN1_HPHL' for reading: No such file or directory
+IN1_HPHL     => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/IN2_HPHR' for reading: No such file or directory
+IN2_HPHR     => 
+head: cannot open '/sys/kernel/debug/asoc/Xiaomi' for reading: No such file or directory
+head: cannot open 'Redmi' for reading: No such file or directory
+head: cannot open 'Note' for reading: No such file or directory
+head: cannot open '9' for reading: No such file or directory
+head: cannot open 'Pro' for reading: No such file or directory
+head: cannot open '5G/audio-codec-0/dapm/CLS_H_PORT' for reading: No such file or directory
+CLS_H_PORT   => 
+--- 2nd status ---
+state: RUNNING
+hw_ptr      : 255840
+--- aplay ---
+Playing WAVE '/tmp/lo2.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+--- dmesg ---
+[   49.406604] Q6EV op=0x1009 state=2
+[   49.537084] Q6EV op=0x1009 state=2
+[   49.666604] Q6EV op=0x1009 state=2
+[   49.796878] Q6EV op=0x1009 state=2
+[   49.926910] Q6EV op=0x1009 state=2
+[   50.056622] Q6EV op=0x1009 state=2
+[   50.186605] Q6EV op=0x1009 state=2
+[   50.316740] Q6EV op=0x1009 state=2
+[   50.446888] Q6EV op=0x1009 state=2
+[   50.576903] Q6EV op=0x1009 state=2
+[   50.577022] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[   50.586840] Q6EV op=0x1004 state=2
+LOHIFI_TEST2_DONE
+RC=0

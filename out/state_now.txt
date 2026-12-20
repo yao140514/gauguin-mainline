@@ -1,0 +1,33 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uptime ===
+ 17:08:07 up 6 min,  3 users,  load average: 0.01, 0.19, 0.13
+=== boots ===
+ -3 bd8cfa6e2da544fabbefb270bd155369 Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:38:37 UTC
+ -2 3e8c95646b814b1b882c674369e2802f Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:56:18 UTC
+ -1 c77f4e53bce84691ab67e7d7c92028a7 Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 17:01:42 UTC
+  0 d5d9b0f74b2942d1a72da4d62d966704 Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 17:08:07 UTC
+=== prev boot tail (non-watchdog) ===
+Oct 15 16:53:41 gauguin systemd-logind[492]: Removed session 38.
+Oct 15 16:53:41 gauguin python3[4559]: 192.168.0.65 "GET /boot.img HTTP/1.1" 200 -
+Oct 15 16:53:46 gauguin python3[4559]: 192.168.0.65 "GET /boot.img HTTP/1.1" 200 -
+Oct 15 16:53:58 gauguin python3[4559]: 192.168.0.65 "GET /userdata.img HTTP/1.1" 200 -
+Oct 15 16:54:23 gauguin systemd-logind[492]: Power key pressed short.
+Oct 15 16:54:23 gauguin hexagonrpcd[690]: Could not open /sys/class/backlight/panel0-backlight/brightness: Success
+Oct 15 16:54:23 gauguin hexagonrpcd[690]: Could not open /sys/class/backlight/panel0-backlight/brightness: Success
+Oct 15 16:54:23 gauguin hexagonrpcd[690]: Could not open /sys/class/backlight/panel0-backlight/brightness: Success
+Oct 15 16:54:23 gauguin kernel: msm_dsi ae94000.dsi: DSI pre_enable: kept on, skip
+Oct 15 16:54:23 gauguin kernel: panel-nt36672c-tianma ae94000.dsi.0: panel prepare: vddio enabled=1 voltage=1896000 uV
+Oct 15 16:54:23 gauguin kernel: panel-nt36672c-tianma ae94000.dsi.0: panel prepare: attempt 1
+Oct 15 16:54:23 gauguin kernel: panel-nt36672c-tianma ae94000.dsi.0: panel reset gpio level=0
+Oct 15 16:54:24 gauguin kernel: panel-nt36672c-tianma ae94000.dsi.0: panel power mode (after-init): 0x9c ret=1
+Oct 15 16:54:24 gauguin kernel: panel-nt36672c-tianma ae94000.dsi.0: panel power mode (after-pps): 0x9c ret=1
+Oct 15 16:54:24 gauguin kernel: novatek-nt36672c-spi spi0.0: bring-up retry 1: state=0xa3 ret=0 scanning=1
+=== prev boot last timestamp ===
+Oct 15 16:56:18 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+=== current dmesg tail ===
+[  395.083214] watchdog: watchdog0: watchdog did not stop!
+[  396.382954] watchdog: watchdog0: watchdog did not stop!
+[  397.087185] watchdog: watchdog0: watchdog did not stop!
+[  398.384798] watchdog: watchdog0: watchdog did not stop!
+[  399.091012] watchdog: watchdog0: watchdog did not stop!
+REMOTE_STATE_NOW_DONE

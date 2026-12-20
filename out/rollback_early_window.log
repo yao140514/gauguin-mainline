@@ -1,0 +1,10 @@
+=== 22:04:45 开始等待 ssh 窗口 ===
+== 1) 备份当前 boot 分区 -> /root/boot-sde55-backup-1218-2203.img
+-rw-r--r-- 1 root root 134217728 12月 18 22:03 /root/boot-sde55-backup-1218-2203.img
+2792b5e8511d9801e5c2b646a470599e0eeea9ad0c98121fd76cd6366b8e6404  /root/boot-sde55-backup-1218-2203.img
+== 2) 写入新镜像
+写入完成
+== 3) 回读校验（仅镜像长度部分）
+bb266cab3bf96cf7e7901cb2931a385aa2c15c7db8ae782c6fe5961c55bef722  -
+bb266cab3bf96cf7e7901cb2931a385aa2c15c7db8ae782c6fe5961c55bef722  /root/boot-apps32-sound2.img
+=== 22:04:47 FLASH_OK 已发出 reboot ===

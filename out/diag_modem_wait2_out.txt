@@ -1,0 +1,45 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== MM journal tail
+Oct 15 16:12:46 gauguin ModemManager[4254]: <wrn> [modem0] couldn't load SUPL server: Failed to receive indication with the current server settings
+Oct 15 16:12:56 gauguin ModemManager[4254]: <wrn> [modem0] couldn't load supported assistance data types: Failed to receive indication with the predicted orbits data source
+Oct 15 16:12:56 gauguin ModemManager[4254]: <msg> [modem0] state changed (unknown -> disabled)
+Oct 15 16:12:56 gauguin ModemManager[4254]: <msg> [modem0] state changed (disabled -> enabling)
+Oct 15 16:12:56 gauguin ModemManager[4254]: <wrn> [modem0] failed checking whether autoconnect is disabled or not: QMI protocol error (70): 'InvalidOperation'
+Oct 15 16:12:56 gauguin ModemManager[4254]: <msg> [modem0] power state updated: on
+Oct 15 16:12:56 gauguin ModemManager[4254]: <msg> [modem0] 3GPP registration state changed (unknown -> searching)
+Oct 15 16:12:56 gauguin ModemManager[4254]: <msg> [modem0] 3GPP packet service state changed (unknown -> detached)
+Oct 15 16:12:56 gauguin ModemManager[4254]: <msg> [modem0] state changed (enabling -> searching)
+Oct 15 16:12:56 gauguin ModemManager[4254]: <wrn> [modem0] couldn't reload extended signal information: No way to load extended signal information
+Oct 15 16:12:57 gauguin ModemManager[4254]: <wrn> [modem0] network reject indication received
+Oct 15 16:12:57 gauguin ModemManager[4254]: <wrn> [modem0]   service domain: cs
+Oct 15 16:12:57 gauguin ModemManager[4254]: <wrn> [modem0]   radio interface: lte
+Oct 15 16:12:57 gauguin ModemManager[4254]: <wrn> [modem0]   reject cause: cs-domain-not-available
+Oct 15 16:12:57 gauguin ModemManager[4254]: <wrn> [modem0]   mcc: 460
+Oct 15 16:12:57 gauguin ModemManager[4254]: <wrn> [modem0]   mnc: 11
+Oct 15 16:12:57 gauguin ModemManager[4254]: <msg> [modem0] 3GPP registration state changed (searching -> registering)
+Oct 15 16:12:57 gauguin ModemManager[4254]: <msg> [modem0] 3GPP registration state changed (registering -> home)
+Oct 15 16:12:57 gauguin ModemManager[4254]: <msg> [modem0] state changed (searching -> registered)
+Oct 15 16:12:57 gauguin ModemManager[4254]: <msg> [modem0] 3GPP packet service state changed (detached -> attached)
+=== net
+lo
+rmnet_ipa0
+usb0
+usb1
+wlan0
+=== ipa
+driver
+driver_override
+endpoint_id
+feature
+iommu
+ls: cannot access '/dev/ipa': No such file or directory
+=== mmcli -L
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+=== qrtr
+=== ipa debug
+=== dmesg tail
+[  400.769618] watchdog: watchdog0: watchdog did not stop!
+[  402.111441] watchdog: watchdog0: watchdog did not stop!
+[  402.774534] watchdog: watchdog0: watchdog did not stop!
+[  404.114941] watchdog: watchdog0: watchdog did not stop!
+[  404.778427] watchdog: watchdog0: watchdog did not stop!

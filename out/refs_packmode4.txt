@@ -1,0 +1,130 @@
+=== locate rx_frame_params_default ===
+/home/yao14/gauguin/los24/techpack/audio/asoc/kona-port-config.h:28:static struct port_params rx_frame_params_default[SWR_MSTR_PORT_LEN] = {
+/home/yao14/gauguin/los24/techpack/audio/asoc/kona-port-config.h:72:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+/home/yao14/gauguin/los24/techpack/audio/asoc/kona-port-config.h:79:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+/home/yao14/gauguin/los24/techpack/audio/asoc/kona-port-config.h:86:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+/home/yao14/gauguin/los24/techpack/audio/asoc/bengal-port-config.h:16:static struct port_params rx_frame_params_default[SWR_MSTR_PORT_LEN] = {
+/home/yao14/gauguin/los24/techpack/audio/asoc/bengal-port-config.h:58:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+FILES: /home/yao14/gauguin/los24/techpack/audio/asoc/kona-port-config.h
+/home/yao14/gauguin/los24/techpack/audio/asoc/bengal-port-config.h
+--- /home/yao14/gauguin/los24/techpack/audio/asoc/kona-port-config.h
+28:static struct port_params rx_frame_params_default[SWR_MSTR_PORT_LEN] = {
+29-	{3,  0,  0,  0xFF, 0xFF, 1,    0xFF, 0xFF, 1},
+30-	{31, 0,  0,  3,    6,    7,    0,    0xFF, 0},
+31-	{31, 11, 11, 0xFF, 0xFF, 4,    1,    0xFF, 0},
+32-	{7,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+33-	{0,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0,    0},
+34-};
+35-
+36-static struct port_params rx_frame_params_dsd[SWR_MSTR_PORT_LEN] = {
+37-	{3,  0,  0,  0xFF, 0xFF, 1,    0xFF, 0xFF, 1},
+38-	{31, 0,  0,  3,    6,    7,    0,    0xFF, 0},
+39-	{31, 11, 11, 0xFF, 0xFF, 4,    1,    0xFF, 0},
+40-	{7,  9,  0,  0xFF, 0xFF, 0xFF, 0xFF, 1,    0},
+41-	{3,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 3,    0},
+42-};
+43-
+44-/* TX UC1: TX1: 1ch, TX2: 2chs, TX3: 1ch(MBHC) */
+45-static struct port_params tx_frame_params_default[SWR_MSTR_PORT_LEN] = {
+46-	{0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF},/* PCM OUT */
+47-	{1,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},  /* TX1 */
+48-	{1,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1},  /* TX2 */
+49-	{3,  2,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},  /* TX3 */
+50-	{3,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1},  /* TX4 */
+51-};
+52-
+53-/* TX UC1: TX1: 1ch, TX2: 2chs, TX3: 1ch(MBHC) */
+54-static struct port_params tx_frame_params_v2[SWR_MSTR_PORT_LEN] = {
+55-	{0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF},/* PCM OUT */
+56-	{1,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1},  /* TX1 */
+57-	{1,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2},  /* TX2 */
+58-	{3,  2,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},  /* TX3 */
+59-	{3,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2},  /* TX4 */
+60-};
+61-
+62-static struct port_params tx_frame_params_wcd937x[SWR_MSTR_PORT_LEN] = {
+63-	{0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF},
+64-	{3,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+65-	{3,  2,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+66-	{3,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+67-	{3,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+68-};
+--
+72:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+73-	{RX_MACRO, SWR_UC1, rx_frame_params_dsd},
+74-	{WSA_MACRO, SWR_UC0, wsa_frame_params_default},
+75-};
+76-
+77-static struct swr_mstr_port_map sm_port_map_v2[] = {
+78-	{TX_MACRO, SWR_UC0, tx_frame_params_v2},
+79:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+80-	{RX_MACRO, SWR_UC1, rx_frame_params_dsd},
+81-	{WSA_MACRO, SWR_UC0, wsa_frame_params_default},
+82-};
+83-
+84-static struct swr_mstr_port_map sm_port_map_wcd937x[] = {
+85-	{TX_MACRO, SWR_UC0, tx_frame_params_wcd937x},
+86:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+87-	{RX_MACRO, SWR_UC1, rx_frame_params_dsd},
+88-	{WSA_MACRO, SWR_UC0, wsa_frame_params_default},
+89-};
+--- /home/yao14/gauguin/los24/techpack/audio/asoc/bengal-port-config.h
+16:static struct port_params rx_frame_params_default[SWR_MSTR_PORT_LEN] = {
+17-	{3,  0,  0,  0xFF, 0xFF, 1,    0xFF, 0xFF, 1},
+18-	{31, 0,  0,  3,    6,    7,    0,    0xFF, 0},
+19-	{31, 11, 11, 0xFF, 0xFF, 4,    1,    0xFF, 0},
+20-	{7,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+21-	{0,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0,    0},
+22-};
+23-
+24-static struct port_params rx_frame_params_rouleur[SWR_MSTR_PORT_LEN] = {
+25-	{3,  0,  0,  0xFF, 0xFF, 1,    0xFF, 0xFF, 1},
+26-	{31, 0,  0,  3,    6,    7,    0,    0xFF, 0},
+27-	{31, 1,  0,  0xFF, 0xFF, 4,    1,    0xFF, 0},
+28-	{7,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+29-	{0,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0,    0},
+30-};
+31-
+32-
+33-static struct port_params rx_frame_params_dsd[SWR_MSTR_PORT_LEN] = {
+34-	{3,  0,  0,  0xFF, 0xFF, 1,    0xFF, 0xFF, 1},
+35-	{31, 0,  0,  3,    6,    7,    0,    0xFF, 0},
+36-	{31, 11, 11, 0xFF, 0xFF, 4,    1,    0xFF, 0},
+37-	{7,  9,  0,  0xFF, 0xFF, 0xFF, 0xFF, 1,    0},
+38-	{3,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 3,    0},
+39-};
+40-
+41-static struct port_params rx_frame_params_khaje[SWR_MSTR_PORT_LEN] = {
+42-	{3,  1,  0,  0xFF, 0xFF, 1,    0xFF, 0xFF, 0},
+43-	{31, 0,  0,  3,    6,    7,    0,    0xFF, 0},
+44-	{31, 11, 11, 0xFF, 0xFF, 4,    1,    0xFF, 0},
+45-	{7,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},
+46-	{0,  0,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0,    0},
+47-};
+48-
+49-/* TX UC1: TX1: 1ch, TX2: 2chs, TX3: 1ch(MBHC) */
+50-static struct port_params tx_frame_params_default[SWR_MSTR_PORT_LEN] = {
+51-	{3,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},  /* TX1 */
+52-	{3,  2,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},  /* TX2 */
+53-	{3,  1,  0,  0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0},  /* TX3 */
+54-};
+55-
+56-static struct swr_mstr_port_map sm_port_map[] = {
+--
+58:	{RX_MACRO, SWR_UC0, rx_frame_params_default},
+59-	{RX_MACRO, SWR_UC1, rx_frame_params_dsd},
+60-};
+61-
+62-static struct swr_mstr_port_map sm_port_map_rouleur[] = {
+63-	{VA_MACRO, SWR_UC0, tx_frame_params_default},
+64-	{RX_MACRO, SWR_UC0, rx_frame_params_rouleur},
+65-	{RX_MACRO, SWR_UC1, rx_frame_params_dsd},
+66-};
+67-
+68-static struct swr_mstr_port_map sm_port_map_khaje[] = {
+69-	{VA_MACRO, SWR_UC0, tx_frame_params_default},
+70-	{RX_MACRO, SWR_UC0, rx_frame_params_khaje},
+71-	{RX_MACRO, SWR_UC1, rx_frame_params_dsd},
+72-};
+73-#endif /* _BENGAL_PORT_CONFIG */
+REFS_PACKMODE4_DONE

@@ -1,0 +1,131 @@
+[  297.049818] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  297.051958] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  297.054415] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  297.056881] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  297.062052] rx_macro 3200000.rxmacro: using zero-initialized flat cache, this may cause unexpected behavior
+[  297.407385] wcd9370-codec sdw:2:0:0217:010a:00:4: WCDHWP is_tx=0 active_ports=2 ch_count=4 rate=48000 dir=0
+[  297.407526] wcd9370-codec sdw:2:0:0217:010a:00:4: WCDHWP port[0] num=1 ch_mask=0x3
+[  297.407639] wcd9370-codec sdw:2:0:0217:010a:00:4: WCDHWP port[1] num=2 ch_mask=0x1
+[  297.407708] qcom-soundwire 3210000.soundwire: SPA dir=0 slave_port=1 p_rt->ch_mask=0x3 m_port_map=1 pn=1 nports=0
+[  297.407820] qcom-soundwire 3210000.soundwire: SPA dir=0 slave_port=2 p_rt->ch_mask=0x1 m_port_map=2 pn=2 nports=1
+[  297.407931] qcom-soundwire 3210000.soundwire: SPA add_master ret=0 nports=2
+[  297.408043] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6DMA hw id=113 rate=48000 bw=16 ch=2 mask=0x0
+[  297.408182] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=1 m_port=1 pidx=1 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} ch_mask=0x3
+[  297.408294] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=2 m_port=2 pidx=2 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} ch_mask=0x1
+[  297.409431] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[  297.409562] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[  297.409624] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[  297.409778] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[  297.411215] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[  297.411361] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[  297.411482] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[  297.411608] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[  297.411742] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=1 ch_mask=0x3 reg=0x1124 before=0x3 after=0x3000003
+[  297.411865] qcom-soundwire 3210000.soundwire: SWRPE port=2 bank=0 en=1 ch_mask=0x1 reg=0x1224 before=0x1f after=0x100001f
+[  297.412542] qcom-q6afe aprsvc:service:4:4: Q6DMA prep id=0xb030 rate=48000 bw=16 fmt=0 ch=2 mask cfg=0x0 dma=0x3
+[  297.417233] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: Q6PREP id=113 start_rc=0
+[  297.452853] Q6EV op=0x10d93 state=0
+[  297.455247] Q6EV op=0x0 state=0
+[  297.455457] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=113 path=1 rate=48000 ch=2 bits=16
+[  297.460155] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=250 port=113 copps=1
+[  297.461040] Q6EV op=0x0 state=0
+[  297.462239] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=1 state=2
+[  297.463225] Q6EV op=0x1008 state=2
+[  297.570436] Q6EV op=0x1009 state=2
+[  297.700107] Q6EV op=0x1009 state=2
+[  297.830439] Q6EV op=0x1009 state=2
+[  297.959824] Q6EV op=0x1009 state=2
+[  298.090414] Q6EV op=0x1009 state=2
+[  298.219833] Q6EV op=0x1009 state=2
+[  298.350478] Q6EV op=0x1009 state=2
+[  298.480407] Q6EV op=0x1009 state=2
+[  298.609639] Q6EV op=0x1009 state=2
+[  298.739526] Q6EV op=0x1009 state=2
+[  298.869708] Q6EV op=0x1009 state=2
+[  299.000453] Q6EV op=0x1009 state=2
+[  299.130415] Q6EV op=0x1009 state=2
+[  299.260403] Q6EV op=0x1009 state=2
+[  299.390394] Q6EV op=0x1009 state=2
+[  299.519648] Q6EV op=0x1009 state=2
+[  299.650456] Q6EV op=0x1009 state=2
+[  299.779660] Q6EV op=0x1009 state=2
+[  299.910400] Q6EV op=0x1009 state=2
+[  300.040547] Q6EV op=0x1009 state=2
+[  300.170048] Q6EV op=0x1009 state=2
+[  300.300619] Q6EV op=0x1009 state=2
+[  300.423628] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  300.426386] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  300.428980] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  300.429653] Q6EV op=0x1009 state=2
+[  300.432281] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  300.559738] Q6EV op=0x1009 state=2
+[  300.689722] Q6EV op=0x1009 state=2
+[  300.819776] Q6EV op=0x1009 state=2
+[  300.950535] Q6EV op=0x1009 state=2
+[  301.079837] Q6EV op=0x1009 state=2
+[  301.210534] Q6EV op=0x1009 state=2
+[  301.340552] Q6EV op=0x1009 state=2
+[  301.469629] Q6EV op=0x1009 state=2
+[  301.600608] Q6EV op=0x1009 state=2
+[  301.729946] Q6EV op=0x1009 state=2
+[  301.859824] Q6EV op=0x1009 state=2
+[  301.990515] Q6EV op=0x1009 state=2
+[  302.119953] Q6EV op=0x1009 state=2
+[  302.249836] Q6EV op=0x1009 state=2
+[  302.380544] Q6EV op=0x1009 state=2
+[  302.509645] Q6EV op=0x1009 state=2
+[  302.640520] Q6EV op=0x1009 state=2
+[  302.770523] Q6EV op=0x1009 state=2
+[  302.900571] Q6EV op=0x1009 state=2
+[  303.029913] Q6EV op=0x1009 state=2
+[  303.159659] Q6EV op=0x1009 state=2
+[  303.290529] Q6EV op=0x1009 state=2
+[  303.419919] Q6EV op=0x1009 state=2
+[  303.550548] Q6EV op=0x1009 state=2
+[  303.679797] Q6EV op=0x1009 state=2
+[  303.809627] Q6EV op=0x1009 state=2
+[  303.940567] Q6EV op=0x1009 state=2
+[  304.070520] Q6EV op=0x1009 state=2
+[  304.200599] Q6EV op=0x1009 state=2
+[  304.330534] Q6EV op=0x1009 state=2
+[  304.459931] Q6EV op=0x1009 state=2
+[  304.590540] Q6EV op=0x1009 state=2
+[  304.719932] Q6EV op=0x1009 state=2
+[  304.849770] Q6EV op=0x1009 state=2
+[  304.980554] Q6EV op=0x1009 state=2
+[  305.109926] Q6EV op=0x1009 state=2
+[  305.239927] Q6EV op=0x1009 state=2
+[  305.369823] Q6EV op=0x1009 state=2
+[  305.500584] Q6EV op=0x1009 state=2
+[  305.630538] Q6EV op=0x1009 state=2
+[  305.760521] Q6EV op=0x1009 state=2
+[  305.890517] Q6EV op=0x1009 state=2
+[  306.019819] Q6EV op=0x1009 state=2
+[  306.150522] Q6EV op=0x1009 state=2
+[  306.279907] Q6EV op=0x1009 state=2
+[  306.410540] Q6EV op=0x1009 state=2
+[  306.539937] Q6EV op=0x1009 state=2
+[  306.670546] Q6EV op=0x1009 state=2
+[  306.800539] Q6EV op=0x1009 state=2
+[  306.929942] Q6EV op=0x1009 state=2
+[  307.060555] Q6EV op=0x1009 state=2
+[  307.189682] Q6EV op=0x1009 state=2
+[  307.319454] Q6EV op=0x1009 state=2
+[  307.449437] Q6EV op=0x1009 state=2
+[  307.449579] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[  307.450116] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=1 en=0 ch_mask=0x3 reg=0x1164 before=0x3 after=0x3
+[  307.450306] qcom-soundwire 3210000.soundwire: SWRPE port=2 bank=1 en=0 ch_mask=0x1 reg=0x1264 before=0x1f after=0x1f
+[  307.451417] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[  307.451602] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[  307.451769] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[  307.451930] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[  307.452639] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=0 ch_mask=0x3 reg=0x1124 before=0x3000003 after=0x3
+[  307.452700] qcom-soundwire 3210000.soundwire: SWRPE port=2 bank=0 en=0 ch_mask=0x1 reg=0x1224 before=0x100001f after=0x1f
+[  307.452799] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=1 m_port=1 pidx=1 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} ch_mask=0x3
+[  307.452940] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=2 m_port=2 pidx=2 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} ch_mask=0x1
+[  307.453871] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[  307.454074] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[  307.454164] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[  307.454331] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[  307.461005] Q6EV op=0x1004 state=2
+[  307.492772] wcd937x_codec audio-codec-0: clk already disabled

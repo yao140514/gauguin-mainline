@@ -1,0 +1,51 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== link/addr qmapmux0.0
+6: qmapmux0.0@rmnet_ipa0: <> mtu 1496 qdisc noop state DOWN group default qlen 1000
+    link/[519] 
+=== bearer 0
+  -------------------------
+  General    |        path: /org/freedesktop/ModemManager1/Bearer/0
+             |        type: default-attach
+  -------------------------
+  Status     |   connected: yes
+             |   suspended: no
+             | multiplexed: no
+             |  ip timeout: 20
+  -------------------------
+  Properties |         apn: ctnet
+             |     ip type: ipv4v6
+=== bearer 1
+  ---------------------------------
+  General            |        path: /org/freedesktop/ModemManager1/Bearer/1
+                     |        type: default
+  ---------------------------------
+  Status             |   connected: yes
+                     |   suspended: no
+                     | multiplexed: yes
+                     |   interface: qmapmux0.0
+                     |  ip timeout: 20
+  ---------------------------------
+  Properties         |         apn: ctnet
+                     |     roaming: allowed
+  ---------------------------------
+  IPv4 configuration |      method: static
+                     |     address: 10.147.116.251
+                     |      prefix: 29
+                     |     gateway: 10.147.116.252
+                     |         dns: 222.246.129.81, 59.51.78.211
+                     |         mtu: 1410
+  ---------------------------------
+  Statistics         |  start date: 2026-10-15T16:04:48Z
+                     |    attempts: 1
+=== all bears
+error: no actions specified
+lo
+qmapmux0.0
+rmnet_ipa0
+usb0
+usb1
+wlan0
+=== mm state
+           |                   state: [32mconnected[0m
+           |             power state: on
+           |    packet service state: attached

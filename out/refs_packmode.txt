@@ -1,0 +1,18 @@
+=== block packing in vendor code ===
+/home/yao14/gauguin/los24/techpack/audio/include/soc/soundwire.h:56: * @blk_pack_mode: packing mode for channels in each port.
+/home/yao14/gauguin/los24/techpack/audio/include/soc/soundwire.h:80:	u8 blk_pack_mode;
+/home/yao14/gauguin/los24/techpack/audio/soc/swrm_registers.h:240:#define SWRS_DP_BLOCK_CONTROL_3_BANK(n, m)	(SWRS_BASE_ADDRESS + 0x127 + \
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:699:		swrm->mport_cfg[i].blk_pack_mode = config[i].bp_mode;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1345:			if (mport->blk_pack_mode != SWR_INVALID_PARAM
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1349:					SWR_REG_VAL_PACK(mport->blk_pack_mode,
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1351:					SWRS_DP_BLOCK_CONTROL_3_BANK(slv_id,
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1412:		if (mport->blk_pack_mode != SWR_INVALID_PARAM) {
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.c:1414:			val[len++] = mport->blk_pack_mode;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h:92:	u8 blk_pack_mode;
+=== in lagoon-audio-overlay.dtsi ===
+42:			qcom,mipi-sdw-block-packing-mode = <1>;
+82:		swr1: rx_swr_master {
+92:			qcom,mipi-sdw-block-packing-mode = <1>;
+136:			qcom,mipi-sdw-block-packing-mode = <0>;
+=== mainline dtsi swr1 node (grep) ===
+REFS_PACKMODE_DONE

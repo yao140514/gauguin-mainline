@@ -1,0 +1,249 @@
+=== kernel ===
+7.3.7 #112 SMP PREEMPT Sat Dec 19 11:12:35 CST 2026
+=== STEP1 EAR (handset) ===
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=0
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=6,iface=MIXER,name='HPHL_COMP Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=7,iface=MIXER,name='HPHR_COMP Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1249,iface=MIXER,name='RX_MACRO RX0 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
+numid=1270,iface=MIXER,name='RX INT0_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=5
+numid=1266,iface=MIXER,name='RX INT0 DEM MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'NORMAL_DSM_OUT'
+  ; Item #1 'CLSH_DSM_OUT'
+  : values=1
+numid=37,iface=MIXER,name='RX_EAR Mode Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1237,iface=MIXER,name='RDAC3_MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'RX1'
+  ; Item #1 'RX3'
+  : values=0
+numid=1238,iface=MIXER,name='EAR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=16,iface=MIXER,name='CLSH PA Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=4,iface=MIXER,name='EAR_PA Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=16,step=0
+  : values=0
+  | dBminmax-min=6.00dB,max=-18.00dB
+numid=33,iface=MIXER,name='RX_RX0 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=538,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- EAR playing: master port1/port2 ---
+0x1124: 0x03
+0x1134: 0x00
+0x1164: 0x03
+0x1174: 0x00
+0x1224: 0x1f
+0x1234: 0x63
+0x1264: 0x1f
+0x1274: 0x63
+--- EAR playing: slave DP1/DP2 ---
+DP1
+DP2
+DP3
+DP10
+DP11
+DP12
+DP13
+DP14
+--- EAR playing: codec ---
+3008: 00
+3009: 00
+300a: 00
+300b: 02
+340d: bc
+340e: bc
+3450: 00
+=== STEP2 HPH (headphone) ===
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=2
+numid=1250,iface=MIXER,name='RX_MACRO RX1 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
+numid=1273,iface=MIXER,name='RX INT1_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=6
+numid=1288,iface=MIXER,name='RX INT1 DEM MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'NORMAL_DSM_OUT'
+  ; Item #1 'CLSH_DSM_OUT'
+  : values=1
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=29,iface=MIXER,name='RX_RX1 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+numid=538,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- HPH playing: master port1/port2 ---
+0x1124: 0x03
+0x1134: 0x00
+0x1164: 0x03
+0x1174: 0x00
+0x1224: 0x1f
+0x1234: 0x63
+0x1264: 0x1f
+0x1274: 0x63
+--- HPH playing: slave DP1/DP2 ---
+DP1
+DP2
+DP3
+DP10
+DP11
+DP12
+DP13
+DP14
+--- HPH playing: codec ---
+3008: 00
+3009: 00
+300a: 00
+300b: 02
+340d: bc
+340e: bc
+3450: 00
+=== dmesg SWRTP ===
+[   12.364073] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.364210] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[   12.365823] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.366010] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[   12.366091] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.366224] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[   12.456244] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.456363] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[   12.456443] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.456526] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[   12.457888] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.457991] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[   12.458073] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.458162] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[   12.479052] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.479223] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[   12.479331] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.479447] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[   12.480879] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.481029] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[   12.481137] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.481255] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[   12.504881] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.505019] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[   12.505080] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.505189] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[   12.506664] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.506762] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[   12.506846] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.506934] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+=== dmesg tail ===
+[   21.338013] wlan0: associated
+[   21.391652] wlan0: Limiting TX power to 35 (35 - 0) dBm as advertised by 74:39:89:55:c0:06
+[   23.795020] novatek-nt36672c-spi spi0.0: bring-up retry 8: state=0xa3 ret=0 scanning=0
+[   23.821183] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=3 touches=0
+[   24.421252] [drm:dpu_crtc_get_vblank_counter] *ERROR* no encoder found for crtc 0
+[   28.071254] [drm:dpu_crtc_get_vblank_counter] *ERROR* no encoder found for crtc 0
+[   30.129737] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=3 touches=0
+[   33.762852] regulator: Not disabling unused regulators
+[   36.580510] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=3 touches=0
+[   36.650875] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   36.653659] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   36.656756] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   36.660335] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   41.796267] [drm:dpu_crtc_get_scanout_position] *ERROR* no encoder found for crtc 0
+[   43.158848] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=3 touches=0
+[   49.127521] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   49.129800] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   49.132496] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   49.135159] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   52.987632] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+=== DONE ===

@@ -1,0 +1,163 @@
+=== full window after 'couldn't setup required NMEA traces' ===
+Oct 16 03:30:06 gauguin ModemManager[5102]: <wrn> [modem0] couldn't setup required NMEA traces: Operation timed out
+Oct 16 03:30:16 gauguin ModemManager[5102]: <wrn> [modem0] couldn't setup required NMEA traces: Operation timed out
+Oct 16 03:35:30 gauguin ModemManager[5102]: <msg> caught signal, shutting down...
+Oct 16 03:35:30 gauguin ModemManager[5102]: <msg> [modem0] state changed (connected -> disabling)
+Oct 16 03:35:30 gauguin systemd[1]: Stopping ModemManager.service - Modem Manager...
+Oct 16 03:35:30 gauguin ModemManager[5102]: <wrn> Cannot read from istream: connection broken
+Oct 16 03:35:30 gauguin ModemManager[5102]: <msg> [modem0] port 'qrtr0' no longer controllable, reprobing
+Oct 16 03:35:30 gauguin ModemManager[5102]: <msg> [modem0] state changed (disabling -> connected)
+Oct 16 03:35:30 gauguin ModemManager[5102]: <msg> ModemManager is shut down
+Oct 16 03:35:30 gauguin systemd[1]: ModemManager.service: Deactivated successfully.
+Oct 16 03:35:30 gauguin systemd[1]: Stopped ModemManager.service - Modem Manager.
+Oct 16 03:39:41 gauguin systemd[1]: Starting ModemManager.service - Modem Manager...
+Oct 16 03:39:41 gauguin ModemManager[6736]: <msg> ModemManager (version 1.23.4) starting in system bus...
+Oct 16 03:39:41 gauguin systemd[1]: Started ModemManager.service - Modem Manager.
+Oct 16 03:39:45 gauguin ModemManager[6736]: <msg> [device qcom-soc] creating modem with plugin 'qcom-soc' and '2' ports
+Oct 16 03:39:45 gauguin ModemManager[6736]: <msg> [base-manager] modem for device 'qcom-soc' successfully created
+Oct 16 03:39:45 gauguin ModemManager[6736]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/18800000.wifi': not supported by any plugin
+Oct 16 03:39:45 gauguin ModemManager[6736]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb': not supported by any plugin
+Oct 16 03:39:50 gauguin ModemManager[6736]: <err> gsm_def_char_to_utf8: assertion 'gsm < GSM_DEF_ALPHABET_SIZE' failed
+Oct 16 03:40:00 gauguin ModemManager[6736]: <wrn> [modem0] couldn't load SUPL server: Failed to receive indication with the current server settings
+Oct 16 03:40:01 gauguin ModemManager[6736]: <msg> caught signal, shutting down...
+Oct 16 03:40:01 gauguin systemd[1]: Stopping ModemManager.service - Modem Manager...
+Oct 16 03:40:01 gauguin ModemManager[6736]: <msg> ModemManager is shut down
+Oct 16 03:40:01 gauguin systemd[1]: ModemManager.service: Deactivated successfully.
+Oct 16 03:40:01 gauguin systemd[1]: Stopped ModemManager.service - Modem Manager.
+Oct 16 03:42:24 gauguin systemd[1]: Starting ModemManager.service - Modem Manager...
+Oct 16 03:42:24 gauguin ModemManager[7182]: <msg> ModemManager (version 1.23.4) starting in system bus...
+Oct 16 03:42:24 gauguin systemd[1]: Started ModemManager.service - Modem Manager.
+Oct 16 03:42:28 gauguin ModemManager[7182]: <msg> [device qcom-soc] creating modem with plugin 'qcom-soc' and '2' ports
+Oct 16 03:42:28 gauguin ModemManager[7182]: <msg> [base-manager] modem for device 'qcom-soc' successfully created
+Oct 16 03:42:28 gauguin ModemManager[7182]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/18800000.wifi': not supported by any plugin
+Oct 16 03:42:28 gauguin ModemManager[7182]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb': not supported by any plugin
+Oct 16 03:42:33 gauguin ModemManager[7182]: <err> gsm_def_char_to_utf8: assertion 'gsm < GSM_DEF_ALPHABET_SIZE' failed
+Oct 16 03:42:39 gauguin ModemManager[7182]: <msg> caught signal, shutting down...
+Oct 16 03:42:39 gauguin systemd[1]: Stopping ModemManager.service - Modem Manager...
+Oct 16 03:42:39 gauguin ModemManager[7182]: <msg> ModemManager is shut down
+Oct 16 03:42:39 gauguin systemd[1]: ModemManager.service: Deactivated successfully.
+Oct 16 03:42:39 gauguin systemd[1]: Stopped ModemManager.service - Modem Manager.
+Oct 16 03:43:02 gauguin systemd[1]: Starting ModemManager.service - Modem Manager...
+Oct 16 03:43:02 gauguin ModemManager[7344]: <msg> ModemManager (version 1.23.4) starting in system bus...
+Oct 16 03:43:02 gauguin systemd[1]: Started ModemManager.service - Modem Manager.
+Oct 16 03:43:06 gauguin ModemManager[7344]: <msg> [device qcom-soc] creating modem with plugin 'qcom-soc' and '2' ports
+Oct 16 03:43:06 gauguin ModemManager[7344]: <msg> [base-manager] modem for device 'qcom-soc' successfully created
+Oct 16 03:43:06 gauguin ModemManager[7344]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/18800000.wifi': not supported by any plugin
+Oct 16 03:43:06 gauguin ModemManager[7344]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb': not supported by any plugin
+Oct 16 03:43:11 gauguin ModemManager[7344]: <err> gsm_def_char_to_utf8: assertion 'gsm < GSM_DEF_ALPHABET_SIZE' failed
+Oct 16 03:43:21 gauguin ModemManager[7344]: <wrn> [modem0] couldn't load SUPL server: Failed to receive indication with the current server settings
+Oct 16 03:43:31 gauguin ModemManager[7344]: <wrn> [modem0] couldn't load supported assistance data types: Failed to receive indication with the predicted orbits data source
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] state changed (unknown -> disabled)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] state changed (disabled -> enabling)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <wrn> [modem0] failed checking whether autoconnect is disabled or not: QMI protocol error (70): 'InvalidOperation'
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] power state updated: on
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect started...
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (4/10): wait to get fully enabled
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] 3GPP packet service state changed (unknown -> attached)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] state changed (enabling -> enabled)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (5/10): wait after enabled
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] 3GPP registration state changed (unknown -> registering)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] 3GPP registration state changed (registering -> home)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] state changed (enabled -> registered)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (6/10): register
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (7/10): wait to get packet service state attached
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (8/10): bearer
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (9/10): connect
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] state changed (registered -> connecting)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1] net link qmapmux0.0 created (mux id 1)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1] QMI IPv4 Settings:
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     address: 10.19.199.41/30
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     gateway: 10.19.199.42
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     DNS #1: 222.246.129.81
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     DNS #2: 59.51.78.211
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]        MTU: 1410
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1] QMI IPv6 Settings:
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     address: 240e:469:280:3da6:e2:de9c:d0be:6459/64
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     gateway: 240e:469:280:3da6:ecea:2e2a:e0c8:88f6/64
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     DNS #1: 240e:50:c800::210
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]     DNS #2: 240e:50:5000::80
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0/bearer1]        MTU: 1432
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] state changed (connecting -> connected)
+Oct 16 03:43:31 gauguin ModemManager[7344]: <msg> [modem0] simple connect state (10/10): all done
+Oct 16 03:44:17 gauguin ModemManager[7344]: <msg> caught signal, shutting down...
+Oct 16 03:44:17 gauguin ModemManager[7344]: <wrn> Cannot read from istream: connection broken
+Oct 16 03:44:17 gauguin systemd[1]: Stopping ModemManager.service - Modem Manager...
+Oct 16 03:44:17 gauguin ModemManager[7344]: <msg> [modem0] port 'qrtr0' no longer controllable, reprobing
+Oct 16 03:44:17 gauguin ModemManager[7344]: <msg> [modem0] state changed (connected -> disabling)
+Oct 16 03:44:17 gauguin ModemManager[7344]: <msg> [modem0] state changed (disabling -> connected)
+Oct 16 03:44:17 gauguin ModemManager[7344]: <msg> ModemManager is shut down
+Oct 16 03:44:17 gauguin systemd[1]: ModemManager.service: Deactivated successfully.
+Oct 16 03:44:17 gauguin systemd[1]: Stopped ModemManager.service - Modem Manager.
+Oct 16 03:44:22 gauguin systemd[1]: Starting ModemManager.service - Modem Manager...
+Oct 16 03:44:22 gauguin ModemManager[7591]: <msg> ModemManager (version 1.23.4) starting in system bus...
+Oct 16 03:44:22 gauguin systemd[1]: Started ModemManager.service - Modem Manager.
+Oct 16 03:44:26 gauguin ModemManager[7591]: <msg> [device qcom-soc] creating modem with plugin 'qcom-soc' and '2' ports
+Oct 16 03:44:26 gauguin ModemManager[7591]: <msg> [base-manager] modem for device 'qcom-soc' successfully created
+Oct 16 03:44:26 gauguin ModemManager[7591]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/18800000.wifi': not supported by any plugin
+Oct 16 03:44:26 gauguin ModemManager[7591]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb': not supported by any plugin
+Oct 16 03:44:31 gauguin ModemManager[7591]: <err> gsm_def_char_to_utf8: assertion 'gsm < GSM_DEF_ALPHABET_SIZE' failed
+Oct 16 03:44:41 gauguin ModemManager[7591]: <wrn> [modem0] couldn't load SUPL server: Failed to receive indication with the current server settings
+Oct 16 03:44:51 gauguin ModemManager[7591]: <wrn> [modem0] couldn't load supported assistance data types: Failed to receive indication with the predicted orbits data source
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] state changed (unknown -> disabled)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] state changed (disabled -> enabling)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <wrn> [modem0] failed checking whether autoconnect is disabled or not: QMI protocol error (70): 'InvalidOperation'
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] power state updated: on
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect started...
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect state (4/10): wait to get fully enabled
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] 3GPP packet service state changed (unknown -> attached)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] state changed (enabling -> enabled)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect state (5/10): wait after enabled
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] 3GPP registration state changed (unknown -> registering)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] 3GPP registration state changed (registering -> home)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] state changed (enabled -> registered)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect state (6/10): register
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect state (7/10): wait to get packet service state attached
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect state (8/10): bearer
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] simple connect state (9/10): connect
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0] state changed (registered -> connecting)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0/bearer1] net link qmapmux0.0 created (mux id 1)
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0/bearer1] QMI IPv4 Settings:
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0/bearer1]     address: 10.19.199.41/30
+Oct 16 03:44:51 gauguin ModemManager[7591]: <msg> [modem0/bearer1]     gateway: 10.19.199.42
+=== allocation of loc client around MM start ===
+1299:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.257589] [qrtr://0] allocating new client ID...
+1346:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.258828] [qrtr://0] allocating new client ID...
+1536:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.262682] [qrtr://0] allocating new client ID...
+1627:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.264221] [qrtr://0] allocating new client ID...
+1724:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.296773] [qrtr://0] allocating new client ID...
+1771:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.297845] [qrtr://0] allocating new client ID...
+1820:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.298899] [qrtr://0] allocating new client ID...
+1867:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.299687] [qrtr://0] allocating new client ID...
+1914:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.300633] [qrtr://0] allocating new client ID...
+1961:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.301485] [qrtr://0] allocating new client ID...
+2008:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.302218] [qrtr://0] allocating new client ID...
+2055:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.302911] [qrtr://0] allocating new client ID...
+2311:                                            <<<<<<   translated = [ max_tx_channel_rate = '1800000' max_rx_channel_rate = '3100000' data_service_capability = 'non-simultaneous-cs-ps' sim_capability = 'supported' radio_interface_list = '{ [0] = 'cdma20001x ' [1] = 'evdo ' [2] = 'gsm ' [3] = 'umts ' [4] = 'lte ' [5] = '5gnr '}' ]
+2372:Oct 16 03:46:23 gauguin ModemManager[8113]: <dbg> [1792122383.308190] [modem0] Current capabilities built: 'gsm-umts, lte, 5gnr'
+8513:Oct 16 03:46:28 gauguin ModemManager[8113]: <dbg> [1792122388.359873] [modem0] USSD capabilities supported
+8514:Oct 16 03:46:28 gauguin ModemManager[8113]: <dbg> [1792122388.360377] [modem0] messaging capabilities supported
+8522:Oct 16 03:46:28 gauguin ModemManager[8113]: <dbg> [1792122388.361285] [modem0] extended signal capabilities supported
+8523:Oct 16 03:46:28 gauguin ModemManager[8113]: <dbg> [1792122388.361665] [modem0] OMA capabilities not supported
+8525:Oct 16 03:46:28 gauguin ModemManager[8113]: <dbg> [1792122388.361945] [modem0] SAR capabilities supported
+8610:                                            <<<<<<   service = "loc"
+8635:                                            <<<<<<   service = "loc"
+8665:                                            <<<<<<   service = "loc"
+8686:                                            <<<<<<   service = "loc"
+8701:                                            <<<<<<   service = "loc"
+8726:                                            <<<<<<   service = "loc"
+8739:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.268676] [modem0] Voice capabilities supported
+8963:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.330766] [modem0] modem has 3GPP capabilities, enabling the Modem 3GPP interface...
+9264:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.337401] [modem0] modem has 3GPP profile management capabilities, enabling the Modem 3GPP Profile Manager interface...
+9393:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.340886] [modem0] modem has 3GPP/USSD capabilities, enabling the Modem 3GPP/USSD interface...
+9434:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.341757] [modem0] modem has location capabilities, enabling the Location interface...
+9456:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.342593] [modem0] modem has messaging capabilities, enabling the Messaging interface...
+9506:                                            <<<<<<   translated = [ domain_valid = 'yes' domain = 'ps' service_capability_valid = 'yes' service_capability = 'ps' roaming_status_valid = 'yes' roaming_status = 'off' forbidden_valid = 'yes' forbidden = 'no' lac_valid = 'no' lac = '65535' cid_valid = 'yes' cid = '147733523' registration_reject_info_valid = 'no' registration_reject_domain = 'none' registration_reject_cause = 'none' network_id_valid = 'yes' mcc = '460' mnc = '11' tac_valid = 'yes' tac = '61720' ]
+10274:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.353496] [modem0] modem has extended signal reporting capabilities, enabling the Signal interface...
+10359:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.354456] [modem0] modem has voice capabilities, enabling the Voice interface...
+10509:                                            <<<<<<   translated = [ domain_valid = 'yes' domain = 'ps' service_capability_valid = 'yes' service_capability = 'ps' roaming_status_valid = 'yes' roaming_status = 'off' forbidden_valid = 'yes' forbidden = 'no' lac_valid = 'no' lac = '65535' cid_valid = 'yes' cid = '147733523' registration_reject_info_valid = 'no' registration_reject_domain = 'none' registration_reject_cause = 'none' network_id_valid = 'yes' mcc = '460' mnc = '11' tac_valid = 'yes' tac = '61720' ]
+10859:                                            <<<<<<   translated = [ domain_valid = 'yes' domain = 'ps' service_capability_valid = 'yes' service_capability = 'ps' roaming_status_valid = 'yes' roaming_status = 'off' forbidden_valid = 'yes' forbidden = 'no' lac_valid = 'no' lac = '65535' cid_valid = 'yes' cid = '147733523' registration_reject_info_valid = 'no' registration_reject_domain = 'none' registration_reject_cause = 'none' network_id_valid = 'yes' mcc = '460' mnc = '11' tac_valid = 'yes' tac = '61720' ]
+11033:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.491693] [qrtr://0] allocating new client ID...
+11080:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.492624] [qrtr://0] allocating new client ID...
+11333:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.522874] [qrtr://0] allocating new client ID...
+11952:Oct 16 03:46:48 gauguin ModemManager[8113]: <dbg> [1792122408.591821] [qrtr://0] allocating new client ID...
+=== DONE ===

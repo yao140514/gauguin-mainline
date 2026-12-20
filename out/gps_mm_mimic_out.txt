@@ -1,0 +1,16 @@
+===== MIMIC lost =====
+[mimic lost] get_nmea_types RESP
+[mimic lost]   result ok
+[mimic lost] waiting 10.5s like MM timeout...
+[mimic lost] calling start (sid=16, mm tlvs)
+[mimic lost] START OK
+===== MIMIC consumed =====
+[mimic consumed] connected get-nmea-types handler 25
+[mimic consumed] get_nmea_types RESP
+[mimic consumed]   result ok
+[mimic consumed] get-nmea-types indication ARRIVED (consumed)
+[mimic consumed]   types: <flags QMI_LOC_NMEA_TYPE_GGA | QMI_LOC_NMEA_TYPE_RMC | QMI_LOC_NMEA_TYPE_GSV | QMI_LOC_NMEA_TYPE_GSA | QMI_LOC_NMEA_TYPE_VTG of type Qmi.LocNmeaType>
+[mimic consumed] calling start (sid=16, mm tlvs)
+[mimic consumed] START OK
+active
+=== DONE ===

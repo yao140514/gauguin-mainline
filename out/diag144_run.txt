@@ -1,0 +1,106 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== status ===
+state: RUNNING
+hw_ptr      : 112320
+=== codec key ===
+3008: cd
+3009: f4
+3098: 3a
+3099: 00
+30af: f0
+3133: 86
+3136: 86
+3138: 20
+346c: 9f
+346f: 00
+=== master ===
+0x101c: 0x0f
+0x1044: 0x00
+0x105c: 0x0f
+0x1090: 0x04
+0x1124: 0x3000003
+0x1134: 0x00
+0x1164: 0x03
+0x1224: 0x00
+0x1234: 0x00
+=== slave key ===
+102	 0
+103	 1
+120	 3
+122	 3
+130	 0
+132	 3
+220	 0
+222	 0
+230	 0
+=== rxmacro nonzero copied to /tmp/rxmacro_play_144.txt ===
+121
+=== DAPM base ===
+3000000.remoteproc:glink-edge:apr:service@4:dais
+3000000.remoteproc:glink-edge:apr:service@4:usbd
+3000000.remoteproc:glink-edge:apr:service@7:dais
+3000000.remoteproc:glink-edge:apr:service@8:routing
+3200000.rxmacro
+3210000.soundwire
+3220000.txmacro
+3230000.soundwire
+MultiMedia1
+audio-codec-0
+dapm
+--- codec-0 ---
+IN1_HPHL   IN1_HPHL: On  in 1 out 1
+IN2_HPHR   IN2_HPHR: On  in 1 out 1
+CLS_H_PORT CLS_H_PORT: On  in 0 out 0
+RX1        RX1: On  in 1 out 1
+RX2        RX2: On  in 1 out 1
+RDAC1      RDAC1: On  in 1 out 1
+RDAC3_MUX  RDAC3_MUX: Off  in 1 out 0
+RDAC3      RDAC3: Off  in 1 out 0
+EAR_RDAC   EAR_RDAC: Off  in 0 out 1
+EAR        EAR: Off  in 0 out 1
+HPHL_RDAC  HPHL_RDAC: On  in 1 out 1
+HPHL       HPHL: On  in 1 out 1
+HPHR_RDAC  HPHR_RDAC: On  in 1 out 1
+HPHR       HPHR: On  in 1 out 1
+--- rxmacro ---
+RX AIF1 PB           RX AIF1 PB: On  in 1 out 2
+RX_MACRO RX0 MUX     RX_MACRO RX0 MUX: On  in 1 out 1
+RX_MACRO RX1 MUX     RX_MACRO RX1 MUX: On  in 1 out 1
+RX_RX0               RX_RX0: On  in 1 out 1
+RX_RX1               RX_RX1: On  in 1 out 1
+RX INT0_1 MIX1 INP0  RX INT0_1 MIX1 INP0: On  in 1 out 1
+RX INT0_1 MIX1       RX INT0_1 MIX1: On  in 1 out 1
+RX INT0 DEM MUX      RX INT0 DEM MUX: On  in 1 out 1
+RX INT0_1 INTERP     RX INT0_1 INTERP: On  in 1 out 1
+HPHL_OUT             HPHL_OUT: On  in 1 out 1
+RX INT1_1 MIX1 INP0  RX INT1_1 MIX1 INP0: On  in 1 out 1
+RX INT1_1 MIX1       RX INT1_1 MIX1: On  in 1 out 1
+RX INT1 DEM MUX      RX INT1 DEM MUX: On  in 1 out 1
+RX INT1_1 INTERP     RX INT1_1 INTERP: On  in 1 out 1
+HPHR_OUT             HPHR_OUT: On  in 1 out 1
+RX_MCLK              RX_MCLK: On  in 0 out 0
+=== aplay ===
+Playing WAVE '/tmp/hpdiag.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== dmesg audio ===
+[  176.088925] Q6EV op=0x1009 state=2
+[  176.219645] Q6EV op=0x1009 state=2
+[  176.349661] Q6EV op=0x1009 state=2
+[  176.479031] Q6EV op=0x1009 state=2
+[  176.609041] Q6EV op=0x1009 state=2
+[  176.739663] Q6EV op=0x1009 state=2
+[  176.869623] Q6EV op=0x1009 state=2
+[  176.870515] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=1 en=0 ch_mask=0x3 reg=0x1164 before=0x3 after=0x3
+[  176.871155] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[  176.871388] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xf0
+[  176.872090] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=0 ch_mask=0x3 reg=0x1124 before=0x3000003 after=0x3
+[  176.872190] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=1 m_port=1 pidx=1 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} ch_mask=0x3
+[  176.872700] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[  176.872805] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xf0
+[  176.880928] Q6EV op=0x1004 state=2
+DIAG144_DONE
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+RC=0

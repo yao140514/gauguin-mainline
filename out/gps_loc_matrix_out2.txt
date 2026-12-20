@@ -1,0 +1,29 @@
+=== stop MM ===
+===== CASE: nmea mm =====
+[case nmea mm] nmea OK
+[case nmea mm] calling start mode=mm
+[case nmea mm] START OK mode=mm
+[case nmea mm] stop OK
+===== CASE: nmea qmicli =====
+[case nmea qmicli] nmea OK
+[case nmea qmicli] calling start mode=qmicli
+[case nmea qmicli] START OK mode=qmicli
+[case nmea qmicli] stop OK
+===== CASE: nmea periodic =====
+[case nmea periodic] nmea OK
+[case nmea periodic] calling start mode=periodic
+[case nmea periodic] START OK mode=periodic
+[case nmea periodic] stop OK
+===== CASE: nmea intermediate =====
+[case nmea intermediate] nmea OK
+[case nmea intermediate] calling start mode=intermediate
+[case nmea intermediate] START OK mode=intermediate
+[case nmea intermediate] stop OK
+===== CASE: nmea minint =====
+[case nmea minint] nmea OK
+[case nmea minint] calling start mode=minint
+[case nmea minint] START OK mode=minint
+[case nmea minint] stop OK
+=== start MM ===
+active
+=== DONE ===

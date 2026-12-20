@@ -1,0 +1,19 @@
+=== VolInfo / tools present ===
+BrotliCompress
+DevicePath
+EfiRom
+GenCrc32
+GenFfs
+GenFv
+GenFw
+GenSec
+LzmaCompress
+TianoCompress
+VfrCompile
+VolInfo
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+=== try pip install uefi_firmware via proxy ===
+pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10)
+OK /home/yao14/.local/lib/python3.10/site-packages/uefi_firmware/__init__.py
+VOLINFO_CHECK_DONE

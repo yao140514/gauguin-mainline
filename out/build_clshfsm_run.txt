@@ -1,0 +1,11 @@
+FSM_PATCHED
+=== verify fsm ===
+864:		if (ctrl->state & nstate)
+868:		 * configured once when the first PA is enabled; combined states
+875:		ctrl->state |= nstate;
+878:		if (!(ctrl->state & nstate))
+=== build ===
+BUILD_RC=0
+-rw-r--r-- 1 yao14 yao14 50085888 Dec 19 20:28 /home/yao14/gauguin/out/boot.img
+6b9c6404f267bcd291f99d4b55f6d9df980965eac91c963c3b2bc64e3904a787  /home/yao14/gauguin/out/boot.img
+BUILD_CLSHFSM_DONE

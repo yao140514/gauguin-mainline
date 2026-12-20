@@ -1,0 +1,12 @@
+#!/bin/sh
+# 查看最新 GNSS 定位结果（由 qmi-loc-gan 守护进程写入）
+if [ -r /run/qmi-loc/fix.json ]; then
+  cat /run/qmi-loc/fix.json
+  echo
+else
+  echo "no fix data yet (/run/qmi-loc/fix.json missing)"
+fi
+if [ -r /run/qmi-loc/nmea.txt ]; then
+  echo "--- last NMEA ---"
+  tail -5 /run/qmi-loc/nmea.txt
+fi

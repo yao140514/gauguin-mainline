@@ -1,0 +1,14 @@
+[Unit]
+Description=Provision USIM primary GW session (for ModemManager on mainline qcom)
+After=rmtfs.service tqftpserv.service modem-start.service
+Wants=modem-start.service
+Before=ModemManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gauguin-modem-uim.sh
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

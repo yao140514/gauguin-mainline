@@ -1,0 +1,202 @@
+=== vendor function names ===
+441:static int wcd937x_codec_hphl_dac_event(struct snd_soc_dapm_widget *w,
+530:static int wcd937x_codec_hphr_dac_event(struct snd_soc_dapm_widget *w,
+616:static int wcd937x_codec_ear_dac_event(struct snd_soc_dapm_widget *w,
+705:static int wcd937x_codec_aux_dac_event(struct snd_soc_dapm_widget *w,
+745:static int wcd937x_codec_enable_hphr_pa(struct snd_soc_dapm_widget *w,
+847:static int wcd937x_codec_enable_hphl_pa(struct snd_soc_dapm_widget *w,
+950:static int wcd937x_codec_enable_aux_pa(struct snd_soc_dapm_widget *w,
+1004:static int wcd937x_codec_enable_ear_pa(struct snd_soc_dapm_widget *w,
+=== vendor hphl_dac_event ===
+441: static int wcd937x_codec_hphl_dac_event(struct snd_soc_dapm_widget *w,
+442: 					struct snd_kcontrol *kcontrol,
+443: 					int event)
+444: {
+445: 	struct snd_soc_component *component =
+446: 			snd_soc_dapm_to_component(w->dapm);
+447: 	struct wcd937x_priv *wcd937x = snd_soc_component_get_drvdata(component);
+448: 	int hph_mode = wcd937x->hph_mode;
+449: 
+450: 	dev_dbg(component->dev, "%s wname: %s event: %d\n", __func__,
+451: 		w->name, event);
+452: 
+453: 	switch (event) {
+454: 	case SND_SOC_DAPM_PRE_PMU:
+455: 		wcd937x_rx_clk_enable(component);
+456: 		snd_soc_component_update_bits(component,
+457: 				WCD937X_DIGITAL_CDC_DIG_CLK_CTL,
+458: 				0x01, 0x01);
+459: 		snd_soc_component_update_bits(component,
+460: 				WCD937X_DIGITAL_CDC_HPH_GAIN_CTL,
+461: 				0x04, 0x04);
+462: 		snd_soc_component_update_bits(component,
+463: 				WCD937X_HPH_RDAC_CLK_CTL1,
+464: 				0x80, 0x00);
+465: 		set_bit(HPH_COMP_DELAY, &wcd937x->status_mask);
+466: 		break;
+467: 	case SND_SOC_DAPM_POST_PMU:
+468: 		if ((snd_soc_component_read32(component,
+469: 		   WCD937X_DIGITAL_EFUSE_REG_16) == 0x02) &&
+470: 		   ((snd_soc_component_read32(component,
+471: 			WCD937X_ANA_HPH) & 0x0C) == 0x0C))
+472: 			snd_soc_component_update_bits(component,
+473: 			WCD937X_RX_BIAS_HPH_LOWPOWER, 0xF0, 0x90);
+474: 		if (hph_mode == CLS_AB_HIFI || hph_mode == CLS_H_HIFI)
+475: 			snd_soc_component_update_bits(component,
+476: 				WCD937X_HPH_NEW_INT_RDAC_HD2_CTL_L,
+477: 				0x0F, 0x02);
+478: 		else if (hph_mode == CLS_H_LOHIFI)
+479: 			snd_soc_component_update_bits(component,
+480: 				WCD937X_HPH_NEW_INT_RDAC_HD2_CTL_L,
+481: 				0x0F, 0x06);
+482: 		if (wcd937x->comp1_enable) {
+483: 			snd_soc_component_update_bits(component,
+484: 					WCD937X_DIGITAL_CDC_COMP_CTL_0,
+485: 					0x02, 0x02);
+486: 			snd_soc_component_update_bits(component,
+487: 					WCD937X_HPH_L_EN, 0x20, 0x00);
+488: 			if (wcd937x->comp2_enable) {
+489: 				snd_soc_component_update_bits(component,
+490: 					WCD937X_DIGITAL_CDC_COMP_CTL_0,
+491: 					0x01, 0x01);
+492: 				snd_soc_component_update_bits(component,
+493: 					WCD937X_HPH_R_EN, 0x20, 0x00);
+494: 			}
+495: 			/*
+496: 			 * 5ms sleep is required after COMP is enabled as per
+497: 			 * HW requirement
+498: 			 */
+499: 			if (test_bit(HPH_COMP_DELAY, &wcd937x->status_mask)) {
+500: 				usleep_range(5000, 5100);
+501: 				clear_bit(HPH_COMP_DELAY,
+502: 					&wcd937x->status_mask);
+503: 			}
+504: 		} else {
+505: 			snd_soc_component_update_bits(component,
+506: 					WCD937X_DIGITAL_CDC_COMP_CTL_0,
+507: 					0x02, 0x00);
+508: 			snd_soc_component_update_bits(component,
+509: 					WCD937X_HPH_L_EN, 0x20, 0x20);
+510: 		}
+511: 		snd_soc_component_update_bits(component,
+512: 				WCD937X_HPH_NEW_INT_HPH_TIMER1, 0x02, 0x00);
+513: 		break;
+514: 	case SND_SOC_DAPM_POST_PMD:
+515: 		if ((snd_soc_component_read32(component,
+516: 		   WCD937X_DIGITAL_EFUSE_REG_16) == 0x02) &&
+517: 		   ((snd_soc_component_read32(component,
+518: 			WCD937X_ANA_HPH) & 0x0C) == 0x0C))
+519: 			snd_soc_component_update_bits(component,
+520: 			WCD937X_RX_BIAS_HPH_LOWPOWER, 0xF0, 0x80);
+521: 		snd_soc_component_update_bits(component,
+522: 			WCD937X_HPH_NEW_INT_RDAC_HD2_CTL_L,
+523: 			0x0F, 0x01);
+524: 		break;
+525: 	}
+526: 
+527: 	return 0;
+528: }
+=== vendor hphl_pa event ===
+847: static int wcd937x_codec_enable_hphl_pa(struct snd_soc_dapm_widget *w,
+848: 					struct snd_kcontrol *kcontrol,
+849: 					int event)
+850: {
+851: 	struct snd_soc_component *component =
+852: 			snd_soc_dapm_to_component(w->dapm);
+853: 	struct wcd937x_priv *wcd937x = snd_soc_component_get_drvdata(component);
+854: 	int ret = 0;
+855: 	int hph_mode = wcd937x->hph_mode;
+856: 
+857: 	dev_dbg(component->dev, "%s wname: %s event: %d\n", __func__,
+858: 		w->name, event);
+859: 
+860: 	switch (event) {
+861: 	case SND_SOC_DAPM_PRE_PMU:
+862: 		ret = swr_slvdev_datapath_control(wcd937x->rx_swr_dev,
+863: 				    wcd937x->rx_swr_dev->dev_num,
+864: 				    true);
+865: 		wcd_cls_h_fsm(component, &wcd937x->clsh_info,
+866: 			     WCD_CLSH_EVENT_PRE_DAC,
+867: 			     WCD_CLSH_STATE_HPHL,
+868: 			     hph_mode);
+869: 		snd_soc_component_update_bits(component, WCD937X_ANA_HPH,
+870: 				0x20, 0x20);
+871: 		usleep_range(100, 110);
+872: 		set_bit(HPH_PA_DELAY, &wcd937x->status_mask);
+873: 		snd_soc_component_update_bits(component,
+874: 				WCD937X_DIGITAL_PDM_WD_CTL0, 0x17, 0x13);
+875: 		set_bit(WCD_HPHL_EN, &wcd937x->status_mask);
+876: 		break;
+877: 	case SND_SOC_DAPM_POST_PMU:
+878: 		/*
+879: 		 * 7ms sleep is required after PA is enabled as per
+880: 		 * HW requirement. If compander is disabled, then
+881: 		 * 20ms delay is required.
+882: 		 */
+883: 		if (test_bit(HPH_PA_DELAY, &wcd937x->status_mask)) {
+884: 			if (!wcd937x->comp1_enable)
+885: 				usleep_range(20000, 20100);
+886: 			else
+887: 				usleep_range(7000, 7100);
+888: 			clear_bit(HPH_PA_DELAY, &wcd937x->status_mask);
+889: 		}
+890: 
+891: 		snd_soc_component_update_bits(component,
+892: 				WCD937X_HPH_NEW_INT_HPH_TIMER1,
+893: 				0x02, 0x02);
+894: 		if (hph_mode == CLS_AB || hph_mode == CLS_AB_HIFI)
+895: 			snd_soc_component_update_bits(component,
+896: 				WCD937X_ANA_RX_SUPPLIES,
+897: 				0x02, 0x02);
+898: 		if (wcd937x->update_wcd_event)
+899: 			wcd937x->update_wcd_event(wcd937x->handle,
+900: 						WCD_BOLERO_EVT_RX_MUTE,
+901: 						(WCD_RX1 << 0x10));
+902: 		wcd_enable_irq(&wcd937x->irq_info,
+903: 				WCD937X_IRQ_HPHL_PDM_WD_INT);
+904: 		break;
+905: 	case SND_SOC_DAPM_PRE_PMD:
+906: 		if (!test_bit(WCD_EAR_EN, &wcd937x->status_mask)) {
+907: 			wcd_disable_irq(&wcd937x->irq_info,
+908: 				WCD937X_IRQ_HPHL_PDM_WD_INT);
+909: 		if (wcd937x->update_wcd_event)
+910: 			wcd937x->update_wcd_event(wcd937x->handle,
+911: 						WCD_BOLERO_EVT_RX_MUTE,
+912: 						(WCD_RX1 << 0x10 | 0x1));
+913: 		}
+914: 		blocking_notifier_call_chain(&wcd937x->mbhc->notifier,
+915: 					     WCD_EVENT_PRE_HPHL_PA_OFF,
+916: 					     &wcd937x->mbhc->wcd_mbhc);
+917: 		set_bit(HPH_PA_DELAY, &wcd937x->status_mask);
+918: 		break;
+919: 	case SND_SOC_DAPM_POST_PMD:
+920: 		/*
+921: 		 * 7ms sleep is required after PA is disabled as per
+922: 		 * HW requirement. If compander is disabled, then
+923: 		 * 20ms delay is required.
+924: 		 */
+925: 		if (test_bit(HPH_PA_DELAY, &wcd937x->status_mask)) {
+926: 			if (!wcd937x->comp1_enable)
+927: 				usleep_range(20000, 20100);
+928: 			else
+929: 				usleep_range(7000, 7100);
+930: 			clear_bit(HPH_PA_DELAY, &wcd937x->status_mask);
+931: 		}
+932: 
+933: 		snd_soc_component_update_bits(component,
+934: 				WCD937X_DIGITAL_PDM_WD_CTL0, 0x17, 0x00);
+935: 		blocking_notifier_call_chain(&wcd937x->mbhc->notifier,
+936: 					     WCD_EVENT_POST_HPHL_PA_OFF,
+937: 					     &wcd937x->mbhc->wcd_mbhc);
+938: 		snd_soc_component_update_bits(component, WCD937X_ANA_HPH,
+939: 				0x20, 0x00);
+940: 		wcd_cls_h_fsm(component, &wcd937x->clsh_info,
+941: 			     WCD_CLSH_EVENT_POST_PA,
+942: 			     WCD_CLSH_STATE_HPHL,
+943: 			     hph_mode);
+944: 		clear_bit(WCD_HPHL_EN, &wcd937x->status_mask);
+945: 		break;
+946: 	};
+947: 	return ret;
+948: }
+V_HPHL_CMP_DONE

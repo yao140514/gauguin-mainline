@@ -1,0 +1,14 @@
+gcc: /usr/bin/gcc
+meson: /usr/local/bin/meson ver=1.6.1
+ninja: /usr/bin/ninja ver=1.11.1
+pkg-config: /usr/bin/pkg-config
+qmi-glib: 1.35.2
+mbim-glib: 1.31.2
+qrtr-glib: 1.2.2
+glib-2.0: 2.80.0
+gio-unix-2.0: 2.80.0
+dbus-1: MISSING
+systemd: 255
+libsystemd: MISSING
+gudev-1.0: 238
+polkit-gobject-1: 124

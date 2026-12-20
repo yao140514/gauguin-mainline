@@ -1,0 +1,54 @@
+=== timer ===
+328:				local-timer-stop;
+338:				local-timer-stop;
+348:				local-timer-stop;
+358:				local-timer-stop;
+2984:		timer@17c20000 {
+2985:			compatible = "arm,armv7-timer-mem";
+3654:	timer {
+3655:		compatible = "arm,armv8-timer";
+=== chosen/stdout ===
+952:			uart1: serial@884000 {
+1081:			uart9: serial@98c000 {
+=== imem/tcsr/qfprom/spmi/regulators ===
+793:			reg = <0x0 0x00100000 0x0 0x1f0000>;
+814:		qfprom: qfprom@784000 {
+894:			dma-channel-mask = <0x1f>;
+1146:			reg = <0x0 0x01700000 0x0 0x1f880>;
+1591:					opp-supported-hw = <0x1f>;
+1597:					opp-supported-hw = <0x1f>;
+1603:					opp-supported-hw = <0x1f>;
+1609:					opp-supported-hw = <0x1f>;
+2603:			reg = <0x0 0x0c263000 0x0 0x1ff>, /* TM */
+2614:			reg = <0x0 0x0c265000 0x0 0x1ff>, /* TM */
+2638:		spmi_bus: spmi@c440000 {
+2858:			reg = <0 0x14680000 0 0x2e000>;
+2863:			ranges = <0 0 0x14680000 0x2e000>;
+=== memory node ===
+371:	memory@80000000 {
+567:	reserved_memory: reserved-memory {
+572:		hyp_mem: memory@80000000 {
+577:		xbl_aop_mem: memory@80700000 {
+582:		cmd_db: memory@80860000 {
+588:		sec_apps_mem: memory@808ff000 {
+593:		smem_mem: memory@80900000 {
+598:		cdsp_sec_mem: memory@80b00000 {
+603:		pil_camera_mem: memory@86000000 {
+608:		pil_npu_mem: memory@86500000 {
+613:		pil_video_mem: memory@86a00000 {
+618:		pil_cdsp_mem: memory@86f00000 {
+623:		pil_adsp_mem: memory@88d00000 {
+628:		wlan_fw_mem: memory@8b500000 {
+633:		pil_ipa_fw_mem: memory@8b700000 {
+638:		pil_ipa_gsi_mem: memory@8b710000 {
+643:		pil_modem_mem: memory@8b800000 {
+648:		cont_splash_memory: memory@a0000000 {
+653:		dfps_data_memory: memory@a2300000 {
+658:		removed_region: memory@c0000000 {
+663:		pil_gpu_mem: memory@f0d00000 {
+668:		debug_region: memory@ffb00000 {
+673:		last_log_region: memory@ffbc0000 {
+688:		cmdline_region: memory@ffd00000 {
+=== pmic ===
+2638:		spmi_bus: spmi@c440000 {
+SM6350_LOOK_DONE

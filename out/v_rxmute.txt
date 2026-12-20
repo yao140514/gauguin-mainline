@@ -1,0 +1,63 @@
+=== WCD_BOLERO_EVT_RX_MUTE refs ===
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:673:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:683:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:755:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:765:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:841:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:851:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:906:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:916:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/internal.h:135:	WCD_BOLERO_EVT_RX_MUTE = 1,	/* for RX mute/unmute */
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:774:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:825:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:833:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:910:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:961:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:969:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1057:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1066:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1137:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1144:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1156:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1163:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/internal.h:151:	WCD_BOLERO_EVT_RX_MUTE = 1,	/* for RX mute/unmute */
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/bolero/bolero-cdc.c:206:	case WCD_BOLERO_EVT_RX_MUTE:
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/bolero/internal.h:31:	WCD_BOLERO_EVT_RX_MUTE = 1, /* for RX mute/unmute */
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x.c:800:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x.c:810:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x.c:900:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x.c:911:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x.c:979:						WCD_BOLERO_EVT_RX_MUTE,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x.c:987:						WCD_BOLERO_EVT_RX_MUTE,
+=== update_wcd_event implementations ===
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:654:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:671:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:672:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:681:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:682:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:702:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:736:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:753:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:754:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:763:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:764:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:783:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:827:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:839:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:840:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:849:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:850:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:857:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:904:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:905:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:914:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:915:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:1377:	if (rouleur->update_wcd_event) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:1379:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:1382:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:2101:		if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:2102:			rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:2120:			if (rouleur->update_wcd_event)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:2121:				rouleur->update_wcd_event(rouleur->handle,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:2577:	rouleur->update_wcd_event = plat_data->update_wcd_event;
+V_RXMUTE_DONE

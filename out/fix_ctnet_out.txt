@@ -1,0 +1,33 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+SRC=/run/NetworkManager/system-connections/netplan-NM-1970534d-807a-4f66-b624-5fc3e3bb37cd.nmconnection
+=== content ===
+[connection]
+id=ctnet
+type=gsm
+uuid=1970534d-807a-4f66-b624-5fc3e3bb37cd
+interface-name=qrtr0
+
+[gsm]
+apn=ctnet
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto
+#Netplan: passthrough setting
+addr-gen-mode=default
+
+[proxy]
+=== active connections ===
+ChinaNet-Yao:8a1f4b8e-2a3c-4d5e-9f6a-7b8c9d0e1f2a:wlan0:activated
+ctnet:1970534d-807a-4f66-b624-5fc3e3bb37cd:qrtr0:activated
+lo:4ef13ef9-a974-4c6b-8b5b-0816b24b1a79:lo:activated
+=== device ===
+wlan0:wifi:connected:ChinaNet-Yao
+qrtr0:gsm:connected:ctnet
+lo:loopback:connected (externally):lo
+p2p-dev-wlan0:wifi-p2p:disconnected:
+usb0:ethernet:unmanaged:
+usb1:ethernet:unmanaged:
+qmapmux0.0:rmnet:unmanaged:

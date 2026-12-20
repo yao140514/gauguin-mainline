@@ -1,0 +1,49 @@
+=== regmap entries ===
+3200000.rxmacro-rx_macro
+3370000.codec-va_macro
+=== soundwire debugfs: qualcomm-registers ===
+total 0
+-r-------- 1 root root 0 Oct 16 03:13 qualcomm-registers
+0x000: 0x1050001
+0x004: 0x03
+0x008: 0x00
+0x00c: 0x00
+0x010: 0x00
+0x014: 0x18c01
+0x018: 0x00
+0x01c: 0x00
+0x020: 0x00
+0x024: 0x00
+0x028: 0x00
+0x02c: 0x00
+0x030: 0x00
+0x034: 0x00
+0x038: 0x00
+0x03c: 0x00
+0x040: 0x00
+0x044: 0x00
+0x048: 0x00
+0x04c: 0x00
+
+=== sdw slave registers file? ===
+total 0
+--w------- 1 root root 0 Oct 16 03:13 command
+--w------- 1 root root 0 Oct 16 03:13 command_type
+--w------- 1 root root 0 Oct 16 03:13 firmware_file
+--w------- 1 root root 0 Oct 16 03:13 go
+--w------- 1 root root 0 Oct 16 03:13 num_bytes
+-r-------- 1 root root 0 Oct 16 03:13 read_buffer
+-r-------- 1 root root 0 Oct 16 03:13 registers
+--w------- 1 root root 0 Oct 16 03:13 start_address
+=== try read slave registers (head) ===
+Register  Value
+
+DP0
+  0	 0
+  1	 0
+  2	 0
+  3	 0
+  4	 0
+  5	 0
+Bank0
+=== DONE ===

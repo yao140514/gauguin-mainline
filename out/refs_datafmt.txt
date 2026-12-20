@@ -1,0 +1,87 @@
+=== mainline q6afe.c data_format refs ===
+460:	u16                  data_format;
+511:	u16	data_format;
+520:	u16	data_format;
+535:	u16	data_format;
+571:	u16	data_format;
+1382:	pcfg->slim_cfg.data_format = cfg->data_format;
+1407:	pcfg->tdm_cfg.data_format = cfg->data_format;
+1557:	pcfg->i2s_cfg.data_format = AFE_LINEAR_PCM_DATA;
+1700:	dma_cfg->data_format = cfg->data_format;
+1709:		 dma_cfg->data_format, dma_cfg->num_channels,
+=== mainline q6afe_cdc_dma_port_prepare ===
+1685:  * q6afe_cdc_dma_port_prepare() - Prepare dma afe port.
+1686:  *
+1687:  * @port: Instance of afe port
+1688:  * @cfg: DMA configuration for the afe port
+1689:  *
+1690:  */
+1691: void q6afe_cdc_dma_port_prepare(struct q6afe_port *port,
+1692: 				struct q6afe_cdc_dma_cfg *cfg)
+1693: {
+1694: 	union afe_port_config *pcfg = &port->port_cfg;
+1695: 	struct afe_param_id_cdc_dma_cfg *dma_cfg = &pcfg->dma_cfg;
+1696: 
+1697: 	dma_cfg->cdc_dma_cfg_minor_version = AFE_API_VERSION_CODEC_DMA_CONFIG;
+1698: 	dma_cfg->sample_rate = cfg->sample_rate;
+1699: 	dma_cfg->bit_width = cfg->bit_width;
+1700: 	dma_cfg->data_format = cfg->data_format;
+1701: 	dma_cfg->num_channels = cfg->num_channels;
+1702: 	if (!cfg->active_channels_mask)
+1703: 		dma_cfg->active_channels_mask = (1 << cfg->num_channels) - 1;
+1704: 	else
+1705: 		dma_cfg->active_channels_mask = cfg->active_channels_mask;
+1706: 	dev_info(port->afe->dev,
+1707: 		 "Q6DMA prep id=0x%x rate=%u bw=%u fmt=%u ch=%u mask cfg=0x%x dma=0x%x\n",
+1708: 		 port->id, dma_cfg->sample_rate, dma_cfg->bit_width,
+1709: 		 dma_cfg->data_format, dma_cfg->num_channels,
+1710: 		 cfg->active_channels_mask, dma_cfg->active_channels_mask);
+1711: }
+=== mainline q6afe-dai cdc dma hw_params ===
+285:static int q6dma_set_channel_map(struct snd_soc_dai *dai,
+293:	struct q6afe_cdc_dma_cfg *cfg = &dai_data->port_config[dai->id].dma_cfg;
+357:static int q6dma_hw_params(struct snd_pcm_substream *substream,
+362:	struct q6afe_cdc_dma_cfg *cfg = &dai_data->port_config[dai->id].dma_cfg;
+434:		q6afe_cdc_dma_port_prepare(dai_data->port[dai->id],
+772:static const struct snd_soc_dai_ops q6dma_ops = {
+778:	.set_channel_map	= q6dma_set_channel_map,
+779:	.hw_params		= q6dma_hw_params,
+1181:	cfg.q6dma_ops = &q6dma_ops;
+=== vendor q6afe.c data_format refs ===
+5007:	media_type.data_format = AFE_PORT_DATA_FORMAT_PCM;
+5443:	media_type.data_format = AFE_PORT_DATA_FORMAT_PCM;
+5804:		port_cfg.slim_sch.data_format =
+=== vendor q6afe_cdc_dma_port_prepare ===
+=== mainline rxmacro hph_pwr_mode usage 2670-2700 ===
+
+	if (hph_lut_bypass_reg && SND_SOC_DAPM_EVENT_ON(event)) {
+		if (interp_idx == INTERP_HPHL) {
+			if (rx->is_ear_mode_on)
+				snd_soc_component_write_field(component,
+					CDC_RX_RXn_RX_PATH_CFG1(rx, 0),
+					CDC_RX_RX0_HPH_L_EAR_SEL_MASK, 0x1);
+			else
+				snd_soc_component_write_field(component,
+					hph_lut_bypass_reg,
+					CDC_RX_TOP_HPH_LUT_BYPASS_MASK, 1);
+		} else {
+			snd_soc_component_write_field(component, hph_lut_bypass_reg,
+					CDC_RX_TOP_HPH_LUT_BYPASS_MASK, 1);
+		}
+		if (rx->hph_pwr_mode)
+			snd_soc_component_write_field(component, hph_comp_ctrl7,
+					CDC_RX_COMPANDER1_HPH_LOW_PWR_MODE_MASK, 0x0);
+	}
+
+	if (hph_lut_bypass_reg && SND_SOC_DAPM_EVENT_OFF(event)) {
+		snd_soc_component_write_field(component,
+					CDC_RX_RXn_RX_PATH_CFG1(rx, 0),
+					CDC_RX_RX0_HPH_L_EAR_SEL_MASK, 0x0);
+		snd_soc_component_update_bits(component, hph_lut_bypass_reg,
+					CDC_RX_TOP_HPH_LUT_BYPASS_MASK, 0);
+		snd_soc_component_write_field(component, hph_comp_ctrl7,
+					CDC_RX_COMPANDER1_HPH_LOW_PWR_MODE_MASK, 0x1);
+	}
+
+	return 0;
+REFS_DATAFMT_DONE

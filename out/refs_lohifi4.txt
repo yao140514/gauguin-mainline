@@ -1,0 +1,65 @@
+=== vendor xml 3634-3652 ===
+    <path name="headphones">
+        <ctl name="RX_MACRO RX0 MUX" value="AIF1_PB" />
+        <ctl name="RX_MACRO RX1 MUX" value="AIF1_PB" />
+        <ctl name="RX_CDC_DMA_RX_0 Channels" value="Two" />
+        <ctl name="RX INT0_1 MIX1 INP0" value="RX0" />
+        <ctl name="RX INT1_1 MIX1 INP0" value="RX1" />
+        <ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
+        <ctl name="RX INT1 DEM MUX" value="CLSH_DSM_OUT" />
+        <ctl name="RX_COMP1 Switch" value="0" />
+        <ctl name="RX_COMP2 Switch" value="0" />
+        <ctl name="HPHL_COMP Switch" value="0" />
+        <ctl name="HPHR_COMP Switch" value="0" />
+        <ctl name="HPHL_RDAC Switch" value="1" />
+        <ctl name="HPHR_RDAC Switch" value="1" />
+    </path>
+
+    <path name="headphones-44.1">
+        <path name="headphones" />
+    </path>
+=== wcd937x.h selected defs ===
+14:#define WCD937X_ANA_RX_SUPPLIES			0x3008
+15:#define WCD937X_ANA_HPH				0x3009
+189:#define WCD937X_HPH_L_EN			0x30D3
+192:#define WCD937X_HPH_R_EN			0x30D6
+197:#define WCD937X_HPH_RDAC_CLK_CTL1		0x30D9
+252:#define WCD937X_HPH_NEW_INT_RDAC_HD2_CTL_L	0x3133
+303:#define WCD937X_DIGITAL_CDC_ANA_CLK_CTL		0x3408
+304:#define WCD937X_DIGITAL_CDC_DIG_CLK_CTL		0x3409
+392:#define WCD937X_DIGITAL_PDM_WD_CTL0		0x3465
+401:#define WCD937X_DIGITAL_INTR_MASK_1		0x346C
+404:#define WCD937X_DIGITAL_INTR_STATUS_1		0x346F
+=== 0x3009 ANA_HPH bits in wcd937x.h ===
+15:#define WCD937X_ANA_HPH				0x3009
+221:#define WCD937X_HPH_NEW_ANA_HPH2		0x3101
+222:#define WCD937X_HPH_NEW_ANA_HPH3		0x3102
+=== HPH_L_EN bits ===
+189:#define WCD937X_HPH_L_EN			0x30D3
+192:#define WCD937X_HPH_R_EN			0x30D6
+=== rxmacro 0x408/0x488 path ctl bits ===
+163:#define CDC_RX_RXn_RX_PATH_CTL(rx, n)	(0x0400  + rx->rxn_reg_stride * n)
+164:#define CDC_RX_RX0_RX_PATH_CTL		(0x0400)
+223:#define CDC_RX_RX1_RX_PATH_CTL		(0x0480)
+247:#define CDC_RX_RX2_RX_PATH_CTL		(0x0500)
+271:#define CDC_2_5_RX_RX1_RX_PATH_CTL		(0x04c0)
+295:#define CDC_2_5_RX_RX2_RX_PATH_CTL		(0x0580)
+458:	HPH_ULP,
+459:	HPH_LOHIFI,
+1010:	{ CDC_RX_RX0_RX_PATH_CTL, 0x04 },
+1136:	{ CDC_2_5_RX_RX1_RX_PATH_CTL, 0x04 },
+1159:	{ CDC_2_5_RX_RX2_RX_PATH_CTL, 0x04 },
+1182:	{ CDC_RX_RX1_RX_PATH_CTL, 0x04 },
+1205:	{ CDC_RX_RX2_RX_PATH_CTL, 0x04 },
+1285:	case CDC_RX_RX1_RX_PATH_CTL:
+1308:	case CDC_RX_RX2_RX_PATH_CTL:
+1337:	case CDC_2_5_RX_RX1_RX_PATH_CTL:
+1360:	case CDC_2_5_RX_RX2_RX_PATH_CTL:
+1496:	case CDC_RX_RX0_RX_PATH_CTL:
+1756:				int_fs_reg = CDC_RX_RXn_RX_PATH_CTL(rx, j);
+1917:		reg = CDC_RX_RXn_RX_PATH_CTL(rx, j);
+2145:	reg = CDC_RX_RXn_RX_PATH_CTL(rx, w->shift);
+2178:	pcm_rate = snd_soc_component_read(component, CDC_RX_RXn_RX_PATH_CTL(rx, comp)) & 0x0F;
+2709:	main_reg = CDC_RX_RXn_RX_PATH_CTL(rx, interp_idx);
+2820:		snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CTL(rx, w->shift),
+REFS_LOHIFI4_DONE

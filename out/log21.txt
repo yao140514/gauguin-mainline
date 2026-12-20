@@ -1,0 +1,12 @@
+
+### 续21：#132~#137 与 RX 侧确认（2026-12-19 15:40~16:05）
+
+- #132 boot-apps68-frame48（out/patch_frame48.py）：v1.5 data 改 rows=48/cols=16、ssp_period 返回 1（SSP_PERIOD 字段 0）→ boot SWR-FRAME val=0x7；RX 播放 ADSP 正常（DATA_WRITE_DONE），TX 仍 EIO。
+- #133 boot-apps69-row50（out/patch_row50.py）：rows 回 50（50/16/ssp0，对齐 kodiak upstream）→ TX 仍 EIO；ADC1 单声道（TX SMIC MUX1=ADC0、ADC1 通路）也 EIO。
+- #134 boot-apps70-dinport2（out/patch_swr_din_port2.py）：尝试硬件真实端口数 din=6/dout=1（DTS 数组仍 5 项 → swr2 probe 失败 → 声卡未注册，无 card0）。
+- #135 boot-apps71-dinport2b（out/patch_din_fix.py）：din/dout 回 5/0，保留 tx-port-mapping=<2 2 3 4>（slave port2→master port2，即 DIN 端口 1 假设）、pconfig 恢复上游默认（port2: si=1,o1=1,o2=0,lane=0）、swr2 dai 0→1 → TX 仍 EIO。
+- #136 boot-apps72-resync（out/patch_swr_resync.py）：在 wcd937x `wcd937x_tx_swr_ctrl` PRE_PMU 加 slave 端口 CHANNELEN 双 bank 重写（模拟 vendor swr_slvdev_datapath_control）→ 仍 EIO（WCDFX resync 日志出现）。
+- #137 boot-apps73-hctrl0（out/patch_hctrl0.py）：撤销 HCTRL=0xF0 补丁（回 upstream 0x00）→ TX 仍 EIO。
+- 用户已插耳机；#137 上跑 hp_full.sh 播放 30 秒 440Hz：aplay RUNNING/hw_ptr 推进、codec 3008=cf 上电、ADSP DATA_WRITE_DONE 正常；**用户反馈"刚开始的时候有一下，但也可能是没插好的杂音"→ RX 播放仍无声**。
+- 结论：TX 数据未从 WCD9370 经 SWR 到 AFE（ASM RUN_DONE 后无 DATA_READ_DONE）；RX 播放 ADSP 正常但耳机无声。下一步：核查 WCD9370 TX/RX 寄存器上电序列与 vendor 差异、txmacro AIF 输出、SWR1 的 hstart/hstop 0xb8 等。
+- 关键工具：tx_log_test.sh（2ch + Q6EV/SWRPE 日志）、tx_adc1_test.sh、tx_rx_test131.sh、hp_full.sh（耳机放 30s 440Hz）；测试前 kill -STOP wireplumber/pipewire/pipewire-pulse。

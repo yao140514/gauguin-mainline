@@ -1,0 +1,83 @@
+total 533316
+drwxr-xr-x 41 yao14 yao14      4096 Dec 20 07:06 .
+drwxr-x--- 33 yao14 yao14      4096 Dec 19 21:20 ..
+-rw-r--r--  1 yao14 yao14    163750 Nov  1 16:08 .config.bak_before_susfs
+-rw-r--r--  1 yao14 yao14    163750 Nov  1 15:35 .config.bak_susfs2
+drwxr-xr-x  3 yao14 yao14      4096 Dec  4 21:12 ack
+drwxr-xr-x  3 yao14 yao14      4096 Dec  5 19:04 backup_KernelSU_4.2.1_20261205
+-rw-r--r--  1 yao14 yao14      2312 Oct 25 02:08 backup_gauguin.config_20261205
+-rw-r--r--  1 yao14 yao14    166310 Dec  5 19:04 backup_out.config_20261205
+-rw-r--r--  1 yao14 yao14    166644 Dec  5 19:51 backup_out.config_before_419fix
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 19:11 backup_repack_final_20261205
+-rw-r--r--  1 yao14 yao14      1766 Oct 24 16:47 build10.log
+-rw-r--r--  1 yao14 yao14       612 Oct 18 15:09 build9.log
+-rw-r--r--  1 yao14 yao14    113761 Oct 18 15:54 build9b.log
+-rw-r--r--  1 yao14 yao14      3930 Nov  1 16:20 build_susfs.log
+-rw-r--r--  1 yao14 yao14      1101 Nov  1 16:30 build_susfs2.log
+-rw-r--r--  1 yao14 yao14      1056 Nov  1 16:49 build_susfs3.log
+drwxr-xr-x 16 yao14 yao14      4096 Dec 19 08:25 dl
+drwxr-xr-x 11 yao14 yao14      4096 Dec 20 07:56 edk2-msm
+drwxr-xr-x 26 yao14 yao14      4096 Dec  5 10:04 fork-7.2
+-rw-r--r--  1 yao14 yao14  16777216 Dec 12 17:43 fw.img
+drwxr-xr-x  4 yao14 yao14      4096 Dec  4 21:13 gauguin-mainline-notes
+drwxr-xr-x  9 yao14 yao14      4096 Dec  5 07:37 initramfs
+drwxr-xr-x 10 yao14 yao14      4096 Dec 19 20:28 initramfs-build
+drwxr-xr-x  4 yao14 yao14      4096 Oct 24 09:39 k419-src
+drwxrwxrwx 27 yao14 yao14      4096 Nov 20 22:12 kernel
+-rw-r--r--  1 yao14 yao14    936381 Dec  5 20:10 kernel-integration.patch
+drwxr-xr-x 10 yao14 yao14      4096 Dec 19 08:05 libssc
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 13:49 lineage24
+drwxr-xr-x 26 yao14 yao14      4096 Dec 19 20:28 linux-7.3.7
+drwxr-xr-x 26 yao14 yao14      4096 Dec 12 16:30 linux-7.3.8
+drwxr-xr-x 30 yao14 yao14      4096 Dec  5 20:10 los24
+drwxr-xr-x 29 yao14 yao14      4096 Dec  5 20:22 los24-builtin
+drwxr-xr-x 28 yao14 yao14      4096 Dec  5 20:22 los24-export
+drwxr-xr-x 26 yao14 yao14      4096 Aug 17 05:32 mainline
+drwxr-xr-x  2 yao14 yao14      4096 Dec 18 22:35 mm-src
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 18:07 mnt_o
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 18:05 mnt_wlfw3
+-rw-r--r--  1 yao14 yao14 335544320 Dec 18 22:26 modem_part.img
+drwxr-xr-x  4 yao14 yao14      4096 Dec 18 22:27 modem_pr_dump
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 10:01 out
+drwxr-xr-x  4 yao14 yao14      4096 Dec 19 18:12 patches
+drwxr-xr-x  3 yao14 yao14      4096 Dec 18 22:15 pd-mapper
+drwxr-xr-x 13 yao14 yao14      4096 Oct 12 22:13 pmaports
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 19:11 repack_final
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 20:25 repack_nova
+drwxr-xr-x  2 yao14 yao14      4096 Nov  1 16:33 repack_susfs
+drwxr-xr-x  2 yao14 yao14      4096 Nov  1 16:52 repack_susfs2
+drwxr-xr-x  3 yao14 yao14      4096 Dec  5 10:29 rootfs-mnt
+drwxr-xr-x  3 yao14 yao14      4096 Dec 19 13:28 scripts
+===
+acdbdata.tar.gz
+audio_platform_info.xml
+audiodiag-varb.log
+audiodiag-varb2.log
+gauguin-audio-overlay.dtsi
+gauguin-dts-apps39-stable.dts
+gauguin-full-v4.dts
+gauguin-v4-new.dts
+gauguin-variant-b.dts
+gauguin-variant-b2.dts
+lagoon-audio-overlay.dtsi
+lagoon-audio.dtsi
+lagoon-lpi.dtsi
+lagoon.dtsi
+mixer_paths_lagoonqrd.xml
+mixer_paths_overlay_static.xml
+msm-audio-lpass.dtsi
+ssc-vendor-files.tar.gz
+super_meta.bin
+vendor-extract
+vendor-gauguin.img
+===
+/home/yao14/gauguin/src/firmware
+/home/yao14/gauguin/tmp/gauguin-dts-apps39-stable.dts
+/home/yao14/gauguin/src_bak_before_sukisu/firmware
+/home/yao14/gauguin/los24/firmware
+/home/yao14/gauguin/los24/build-stable.log
+/home/yao14/gauguin/los24-builtin/firmware
+/home/yao14/gauguin/patches/firmware
+/home/yao14/gauguin/repack_nova/boot-sukisu-nova-stable.img
+/home/yao14/gauguin/los24-export/firmware
+/home/yao14/gauguin/src_bak_before_susfs/firmware

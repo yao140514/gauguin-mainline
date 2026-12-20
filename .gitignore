@@ -27,3 +27,33 @@ patches/firmware/*.bin
 # ===== 系统文件 =====
 .DS_Store
 Thumbs.db
+
+# ===== 大文件：备份/归档/音频样本（不入库）=====
+backup/
+out/**/*.img
+out/*.gz
+out/*.tar.gz
+out/*.wav
+
+# ===== UEFI 相关（暂不上传）=====
+UEFI_RESEARCH.md
+out/edk2_*
+out/uefi_*
+out/efi_binaries_layout.*
+out/audit_efi_bins_refs.*
+out/clone_edk2msm.*
+out/dump_abl.*
+out/dump_xbl_imagefv.*
+out/extract_abl_fv.*
+out/extract_xbl_fv.*
+out/fix_sm7225_memmap_align.py
+out/inspect_abl_elf.*
+out/inspect_missing_drivers_ctx.*
+out/inspect_xbl_out.*
+out/list_xbl_extracted.*
+out/map_xbl_drivers.*
+out/replace_sm7225_bins.py
+out/run_replace_sm7225_bins.*
+out/sm7225_PlatformMemoryMapLib.c
+out/sm7225_look*.txt
+out/ssh_find_abl.*

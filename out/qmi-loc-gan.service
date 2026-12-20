@@ -1,0 +1,15 @@
+[Unit]
+Description=Qualcomm QMI LOC GNSS daemon (gauguin mainline GPS)
+After=ModemManager.service
+Wants=ModemManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/bin/qmi-loc-gan.py
+RuntimeDirectory=qmi-loc
+RuntimeDirectoryMode=0755
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,49 @@
+=== 3. 删除旧的 modem-data 残留 (sudo) ===
+=== 4. 安装新文件 (sudo) ===
+=== 5. 验证 rootfs 树 ===
+-rwxr-xr-x 1 root root 594 Dec 19 20:14 /home/yao14/gauguin/ubuntu/root/usr/local/bin/modem-boot-fix
+-rwxr-xr-x 1 root root 421 Dec 19 20:14 /home/yao14/gauguin/ubuntu/root/usr/local/bin/wait-iio-accel
+-rw-r--r-- 1 root root 281 Dec 19 20:14 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/modem-boot-fix.service
+lrwxrwxrwx 1 root root  25 Dec 19 20:14 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/multi-user.target.wants/modem-boot-fix.service -> ../modem-boot-fix.service
+-rw-r--r-- 1 root root 89 Dec 19 20:14 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/iio-sensor-proxy.service.d/after-hexagon.conf
+-rw-r--r-- 1 root root 53 Dec 19 20:14 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/phosh.service.d/wait-iio.conf
+total 16
+drwxr-xr-x 2 root root 4096 Dec 19 20:14 .
+drwxr-xr-x 8 root root 4096 Dec 19 19:27 ..
+-rw------- 1 root root  325 Dec 19 19:33 ChinaNet-Yao.nmconnection
+-rw------- 1 root root  212 Dec 19 20:14 ctnet.nmconnection
+--- modem-data residue check ---
+ls: cannot access '/home/yao14/gauguin/ubuntu/root/etc/systemd/system/modem-data.service': No such file or directory
+ls: cannot access '/home/yao14/gauguin/ubuntu/root/usr/local/bin/modem-data-up': No such file or directory
+ls: cannot access '/home/yao14/gauguin/ubuntu/root/etc/systemd/system/multi-user.target.wants/modem-data.service': No such file or directory
+--- modem_pr count ---
+258
+--- symlink target ---
+../modem-boot-fix.service
+--- ctnet content ---
+[connection]
+id=ctnet
+type=gsm
+uuid=1970534d-807a-4f66-b624-5fc3e3bb37cd
+interface-name=qrtr0
+
+[gsm]
+apn=ctnet
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto
+#Netplan: passthrough setting
+addr-gen-mode=default
+
+[proxy]
+--- owner check ---
+root:root 755 /home/yao14/gauguin/ubuntu/root/usr/local/bin/modem-boot-fix
+root:root 755 /home/yao14/gauguin/ubuntu/root/usr/local/bin/wait-iio-accel
+root:root 644 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/modem-boot-fix.service
+root:root 600 /home/yao14/gauguin/ubuntu/root/etc/NetworkManager/system-connections/ctnet.nmconnection
+root:root 644 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/phosh.service.d/wait-iio.conf
+root:root 644 /home/yao14/gauguin/ubuntu/root/etc/systemd/system/iio-sensor-proxy.service.d/after-hexagon.conf
+SYNC_TREE2_DONE

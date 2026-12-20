@@ -1,0 +1,5 @@
+userdata resume: size=1753219072 time=64.934231s speed=26999920
+curl_rc=0
+-rwxrwxrwx 1 yao14 yao14 4831838208 Dec 19  2026 userdata_ubuntu_1219c_20261219.img
+8c595ea95ce5a256d314ca1d3644f9f67703e776b2c23638f414ee25f27dcbdf  userdata_ubuntu_1219c_20261219.img
+RESUME_DL_DONE

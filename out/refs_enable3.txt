@@ -1,0 +1,196 @@
+=== stream.c 280-395 ===
+ * @m_rt: Master stream runtime
+ */
+static int sdw_program_port_params(struct sdw_master_runtime *m_rt)
+{
+	struct sdw_slave_runtime *s_rt;
+	struct sdw_bus *bus = m_rt->bus;
+	struct sdw_port_runtime *p_rt;
+	int ret = 0;
+
+	/* Program transport & port parameters for Slave(s) */
+	list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
+		list_for_each_entry(p_rt, &s_rt->port_list, port_node) {
+			ret = sdw_program_slave_port_params(bus, s_rt, p_rt);
+			if (ret < 0)
+				return ret;
+		}
+	}
+
+	/* Program transport & port parameters for Master(s) */
+	list_for_each_entry(p_rt, &m_rt->port_list, port_node) {
+		ret = sdw_program_master_port_params(bus, p_rt);
+		if (ret < 0)
+			return ret;
+	}
+
+	return 0;
+}
+
+/**
+ * sdw_enable_disable_slave_ports: Enable/disable slave data port
+ *
+ * @bus: bus instance
+ * @s_rt: slave runtime
+ * @p_rt: port runtime
+ * @en: enable or disable operation
+ *
+ * This function only sets the enable/disable bits in the relevant bank, the
+ * actual enable/disable is done with a bank switch
+ */
+static int sdw_enable_disable_slave_ports(struct sdw_bus *bus,
+					  struct sdw_slave_runtime *s_rt,
+					  struct sdw_port_runtime *p_rt,
+					  bool en)
+{
+	struct sdw_transport_params *t_params = &p_rt->transport_params;
+	u32 addr;
+	int ret;
+
+	if (bus->params.next_bank)
+		addr = SDW_DPN_CHANNELEN_B1(p_rt->num);
+	else
+		addr = SDW_DPN_CHANNELEN_B0(p_rt->num);
+
+	/*
+	 * Since bus doesn't support sharing a port across two streams,
+	 * it is safe to reset this register
+	 */
+	if (en)
+		ret = sdw_write_no_pm(s_rt->slave, addr, p_rt->ch_mask);
+	else
+		ret = sdw_write_no_pm(s_rt->slave, addr, 0x0);
+
+	if (ret < 0)
+		dev_err(&s_rt->slave->dev,
+			"Slave chn_en reg write failed:%d port:%d\n",
+			ret, t_params->port_num);
+
+	return ret;
+}
+
+static int sdw_enable_disable_master_ports(struct sdw_master_runtime *m_rt,
+					   struct sdw_port_runtime *p_rt,
+					   bool en)
+{
+	struct sdw_transport_params *t_params = &p_rt->transport_params;
+	struct sdw_bus *bus = m_rt->bus;
+	struct sdw_enable_ch enable_ch;
+	int ret;
+
+	enable_ch.port_num = p_rt->num;
+	enable_ch.ch_mask = p_rt->ch_mask;
+	enable_ch.enable = en;
+
+	/* Perform Master port channel(s) enable/disable */
+	if (bus->port_ops->dpn_port_enable_ch) {
+		ret = bus->port_ops->dpn_port_enable_ch(bus,
+							&enable_ch,
+							bus->params.next_bank);
+		if (ret < 0) {
+			dev_err(bus->dev,
+				"Master chn_en write failed:%d port:%d\n",
+				ret, t_params->port_num);
+			return ret;
+		}
+	} else {
+		dev_err(bus->dev,
+			"dpn_port_enable_ch not supported, %s failed\n",
+			str_enable_disable(en));
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+/**
+ * sdw_enable_disable_ports() - Enable/disable port(s) for Master and
+ * Slave(s)
+ *
+ * @m_rt: Master stream runtime
+ * @en: mode (enable/disable)
+ */
+static int sdw_enable_disable_ports(struct sdw_master_runtime *m_rt, bool en)
+{
+	struct sdw_port_runtime *s_port, *m_port;
+	struct sdw_slave_runtime *s_rt;
+	int ret = 0;
+=== _sdw_enable_stream ===
+1597: static int _sdw_enable_stream(struct sdw_stream_runtime *stream)
+1598: {
+1599: 	struct sdw_master_runtime *m_rt;
+1600: 	struct sdw_bus *bus;
+1601: 	int ret;
+1602: 
+1603: 	/* Enable Master(s) and Slave(s) port(s) associated with stream */
+1604: 	list_for_each_entry(m_rt, &stream->master_list, stream_node) {
+1605: 		bus = m_rt->bus;
+1606: 
+1607: 		/* Program params */
+1608: 		ret = sdw_program_params(bus, false);
+1609: 		if (ret < 0) {
+1610: 			dev_err(bus->dev, "%s: Program params failed: %d\n", __func__, ret);
+1611: 			return ret;
+1612: 		}
+1613: 
+1614: 		/* Enable port(s) */
+1615: 		ret = sdw_enable_disable_ports(m_rt, true);
+1616: 		if (ret < 0) {
+1617: 			dev_err(bus->dev,
+1618: 				"Enable port(s) failed ret: %d\n", ret);
+1619: 			return ret;
+1620: 		}
+1621: 	}
+1622: 
+1623: 	ret = do_bank_switch(stream);
+1624: 	if (ret < 0) {
+1625: 		pr_err("%s: do_bank_switch failed: %d\n", __func__, ret);
+1626: 		return ret;
+1627: 	}
+1628: 
+1629: 	stream->state = SDW_STREAM_ENABLED;
+1630: 	return 0;
+1631: }
+=== sdw_prepare_stream (core) part ===
+1554: int sdw_prepare_stream(struct sdw_stream_runtime *stream)
+1555: {
+1556: 	bool update_params = true;
+1557: 	int ret;
+1558: 
+1559: 	if (!stream) {
+1560: 		pr_err("SoundWire: Handle not found for stream\n");
+1561: 		return -EINVAL;
+1562: 	}
+1563: 
+1564: 	sdw_acquire_bus_lock(stream);
+1565: 
+1566: 	if (stream->state == SDW_STREAM_PREPARED) {
+1567: 		ret = 0;
+1568: 		goto state_err;
+1569: 	}
+1570: 
+1571: 	if (stream->state != SDW_STREAM_CONFIGURED &&
+1572: 	    stream->state != SDW_STREAM_DEPREPARED &&
+1573: 	    stream->state != SDW_STREAM_DISABLED) {
+1574: 		pr_err("%s: %s: inconsistent state state %d\n",
+1575: 		       __func__, stream->name, stream->state);
+1576: 		ret = -EINVAL;
+1577: 		goto state_err;
+1578: 	}
+1579: 
+1580: 	/*
+1581: 	 * when the stream is DISABLED, this means sdw_prepare_stream()
+1582: 	 * is called as a result of an underflow or a resume operation.
+1583: 	 * In this case, the bus parameters shall not be recomputed, but
+1584: 	 * still need to be re-applied
+1585: 	 */
+1586: 	if (stream->state == SDW_STREAM_DISABLED)
+1587: 		update_params = false;
+1588: 
+1589: 	ret = _sdw_prepare_stream(stream, update_params);
+1590: 
+1591: state_err:
+1592: 	sdw_release_bus_lock(stream);
+1593: 	return ret;
+1594: }
+REFS_ENABLE3_DONE

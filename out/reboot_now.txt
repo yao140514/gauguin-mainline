@@ -1,0 +1,14 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+ls: cannot access '/sbin/reboot': Structure needs cleaning
+ls: cannot access '/usr/sbin/reboot': Structure needs cleaning
+bash: line 1: /sbin/reboot: Structure needs cleaning
+reboot cmd sent rc=0
+ping ok at 4s
+ping ok at 8s
+ping ok at 12s
+ping ok at 16s
+ping ok at 20s
+ping ok at 24s
+ping ok at 28s
+ping ok at 32s
+RUN_REBOOT_NOW_DONE

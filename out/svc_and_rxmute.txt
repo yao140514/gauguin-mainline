@@ -1,0 +1,21 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+ssh                          active
+NetworkManager               active
+phosh                        activating
+iio-sensor-proxy             active
+hexagonrpcd-adsp-sensorspd   active
+modem-boot-fix               activating
+wdt-feed                     active
+STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN    
+connected  full          enabled  enabled  missing  enabled 
+**** List of PLAYBACK Hardware Devices ****
+card 0: X5G [Xiaomi Redmi Note 9 Pro 5G], device 0: MultiMedia1 (*) []
+CHK_SVC_DONE
+=== files containing BOLERO_MACRO_EVT_RX_MUTE ===
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/bolero/bolero-cdc.c:210:				BOLERO_MACRO_EVT_RX_MUTE, data);
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/bolero/rx-macro.c:1358:	case BOLERO_MACRO_EVT_RX_MUTE:
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/bolero/bolero-cdc.h:46:	BOLERO_MACRO_EVT_RX_MUTE = 1, /* for RX mute/unmute */
+=== handler in lpass-rx-macro.c ===
+grep: /home/yao14/gauguin/los24/techpack/audio/asoc/codecs/lpass-rx-macro.c: No such file or directory
+=== context around case ===
+REFS_RXMUTE2_DONE

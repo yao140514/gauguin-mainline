@@ -1,0 +1,29 @@
+=== 1. 拉取设备端最终文件 ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+total 1
+drwxrwxrwx 1 yao14 yao14 512 Dec 19  2026 .
+drwxrwxrwx 1 yao14 yao14 512 Dec 19 20:14 ..
+-rwxrwxrwx 1 yao14 yao14  89 Dec 19  2026 after-hexagon.conf
+-rwxrwxrwx 1 yao14 yao14 212 Dec 19 20:14 ctnet.nmconnection
+-rwxrwxrwx 1 yao14 yao14 594 Dec 19 20:14 modem-boot-fix
+-rwxrwxrwx 1 yao14 yao14 421 Dec 19 20:14 wait-iio-accel
+-rwxrwxrwx 1 yao14 yao14  53 Dec 19 20:14 wait-iio.conf
+=== 2. 备份 rootfs 树中将要改动的文件 ===
+EXIST+BAK etc/systemd/system/modem-data.service
+EXIST+BAK usr/local/bin/modem-data-up
+EXIST+BAK etc/systemd/system/multi-user.target.wants/modem-data.service
+MISSING   usr/local/bin/modem-boot-fix
+MISSING   usr/local/bin/wait-iio-accel
+MISSING   etc/systemd/system/modem-boot-fix.service
+MISSING   etc/systemd/system/multi-user.target.wants/modem-boot-fix.service
+MISSING   etc/systemd/system/phosh.service.d/wait-iio.conf
+MISSING   etc/systemd/system/iio-sensor-proxy.service.d/after-hexagon.conf
+MISSING   etc/NetworkManager/system-connections/ctnet.nmconnection
+=== 3. 删除旧的 modem-data 残留 ===
+rm: cannot remove '/home/yao14/gauguin/ubuntu/root/etc/systemd/system/modem-data.service': Permission denied
+rm: cannot remove '/home/yao14/gauguin/ubuntu/root/usr/local/bin/modem-data-up': Permission denied
+rm: cannot remove '/home/yao14/gauguin/ubuntu/root/etc/systemd/system/multi-user.target.wants/modem-data.service': Permission denied

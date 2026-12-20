@@ -1,0 +1,41 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uptime
+359.50 2742.62
+=== mmcli -L
+No modems were found
+=== MM journal last 25
+Oct 15 16:04:48 gauguin ModemManager[549]: <msg> [modem0] state changed (connecting -> connected)
+Oct 15 16:04:48 gauguin ModemManager[549]: <msg> [modem0] simple connect state (10/10): all done
+Oct 15 16:06:04 gauguin systemd[1]: Stopping ModemManager.service - Modem Manager...
+Oct 15 16:06:04 gauguin ModemManager[549]: <msg> caught signal, shutting down...
+Oct 15 16:06:04 gauguin ModemManager[549]: <wrn> Cannot read from istream: connection broken
+Oct 15 16:06:04 gauguin ModemManager[549]: <msg> [modem0] port 'qrtr0' no longer controllable, reprobing
+Oct 15 16:06:04 gauguin ModemManager[549]: <msg> [modem0] state changed (connected -> disabling)
+Oct 15 16:06:04 gauguin ModemManager[549]: <msg> [modem0] state changed (disabling -> connected)
+Oct 15 16:06:04 gauguin ModemManager[549]: <msg> ModemManager is shut down
+Oct 15 16:06:04 gauguin systemd[1]: ModemManager.service: Deactivated successfully.
+Oct 15 16:06:04 gauguin systemd[1]: Stopped ModemManager.service - Modem Manager.
+-- Boot 526a4f6fc7374b7aaa25dd78f5a88c9f --
+Oct 15 16:06:22 gauguin systemd[1]: Starting ModemManager.service - Modem Manager...
+Oct 15 16:06:22 gauguin ModemManager[557]: <msg> ModemManager (version 1.23.4) starting in system bus...
+Oct 15 16:06:22 gauguin systemd[1]: Started ModemManager.service - Modem Manager.
+Oct 15 16:06:26 gauguin ModemManager[557]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb': not supported by any plugin
+Oct 15 16:06:30 gauguin ModemManager[557]: <msg> [base-manager] couldn't check support for device 'qcom-soc': not supported by any plugin
+Oct 15 16:06:35 gauguin ModemManager[557]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/18800000.wifi': not supported by any plugin
+=== svc
+ModemManager=active
+modem-start=active
+rmtfs=active
+tqftpserv=active
+modem-data=activating
+=== dmesg modem
+[    2.576185] ipa 1e40000.ipa: IPA driver initialized
+[    2.610644] ipa 1e40000.ipa: IPA driver setup completed successfully
+[    6.635023] systemd[1]: Configuration file /etc/systemd/system/modem-data.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+[    7.927968] remoteproc remoteproc1: powering up modem
+[    7.929277] remoteproc remoteproc1: Booting fw image qcom/modem.mdt, size 9420
+[    7.933486] ipa 1e40000.ipa: received modem starting event
+[   11.760583] ipa 1e40000.ipa: received modem running event
+[   11.761980] remoteproc remoteproc1: remote processor modem is now up
+=== data svc log
+Oct 15 16:06:22 gauguin systemd[1]: Starting modem-data.service - Mobile data up (QMI simple-connect ctnet + qmapmux0.0)...

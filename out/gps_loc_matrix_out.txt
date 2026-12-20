@@ -1,0 +1,62 @@
+=== stop MM ===
+===== CASE: nmea default =====
+[case nmea default] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case nmea default] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case nmea default] nmea OK
+[case nmea default] calling start mode=default
+[case nmea default] START OK mode=default
+[case nmea default] stop OK
+===== CASE: nmea events default =====
+[case nmea events default] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case nmea events default] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case nmea events default] nmea OK
+[case nmea events default] events OK
+[case nmea events default] calling start mode=default
+[case nmea events default] START OK mode=default
+[case nmea events default] stop OK
+===== CASE: nmea mm =====
+[case nmea mm] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case nmea mm] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case nmea mm] nmea OK
+Traceback (most recent call last):
+AttributeError: type object 'LocFixRecurrenceType' has no attribute 'REQUEST_PERIODIC_FIXES'
+[case nmea mm] overall timeout quit
+===== CASE: nmea events mm =====
+[case nmea events mm] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case nmea events mm] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case nmea events mm] nmea OK
+[case nmea events mm] events OK
+Traceback (most recent call last):
+AttributeError: type object 'LocFixRecurrenceType' has no attribute 'REQUEST_PERIODIC_FIXES'
+[case nmea events mm] overall timeout quit
+===== CASE: nmea qmicli =====
+[case nmea qmicli] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case nmea qmicli] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case nmea qmicli] nmea OK
+Traceback (most recent call last):
+AttributeError: type object 'LocFixRecurrenceType' has no attribute 'REQUEST_PERIODIC_FIXES'
+[case nmea qmicli] overall timeout quit
+===== CASE: nmea events qmicli =====
+[case nmea events qmicli] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case nmea events qmicli] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case nmea events qmicli] nmea OK
+[case nmea events qmicli] events OK
+Traceback (most recent call last):
+AttributeError: type object 'LocFixRecurrenceType' has no attribute 'REQUEST_PERIODIC_FIXES'
+[case nmea events qmicli] overall timeout quit
+===== CASE: events default =====
+[case events default] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case events default] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case events default] events OK
+[case events default] calling start mode=default
+[case events default] START OK mode=default
+[case events default] stop OK
+===== CASE: default =====
+[case default] fix_recurrence enum: {1: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_PERIODIC_FIXES of type Qmi.LocFixRecurrenceType>, 2: <enum QMI_LOC_FIX_RECURRENCE_TYPE_REQUEST_SINGLE_FIX of type Qmi.LocFixRecurrenceType>}
+[case default] intermediate enum: {0: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_UNKNOWN of type Qmi.LocIntermediateReportState>, 1: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_ENABLE of type Qmi.LocIntermediateReportState>, 2: <enum QMI_LOC_INTERMEDIATE_REPORT_STATE_DISABLE of type Qmi.LocIntermediateReportState>}
+[case default] calling start mode=default
+[case default] START OK mode=default
+[case default] stop OK
+=== start MM ===
+active
+=== DONE ===

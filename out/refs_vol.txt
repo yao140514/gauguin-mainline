@@ -1,0 +1,81 @@
+=== lpass-rx-macro.c volume controls ===
+189:#define CDC_RX_RXn_RX_VOL_CTL(rx, n)	(0x0414  + rx->rxn_reg_stride * n)
+190:#define CDC_RX_RX0_RX_VOL_CTL		(0x0414)
+198:#define CDC_RX_RXn_RX_VOL_MIX_CTL(rx, n)	(0x0420  + rx->rxn_reg_stride * n)
+199:#define CDC_RX_RX0_RX_VOL_MIX_CTL	(0x0420)
+228:#define CDC_RX_RX1_RX_VOL_CTL		(0x0494)
+231:#define CDC_RX_RX1_RX_VOL_MIX_CTL	(0x04A0)
+254:#define CDC_RX_RX2_RX_VOL_CTL		(0x0514)
+257:#define CDC_RX_RX2_RX_VOL_MIX_CTL	(0x0520)
+276:#define CDC_2_5_RX_RX1_RX_VOL_CTL		(0x04d4)
+279:#define CDC_2_5_RX_RX1_RX_VOL_MIX_CTL		(0x04e0)
+300:#define CDC_2_5_RX_RX2_RX_VOL_CTL		(0x0594)
+303:#define CDC_2_5_RX_RX2_RX_VOL_MIX_CTL		(0x05a0)
+1015:	{ CDC_RX_RX0_RX_VOL_CTL, 0x00 },
+1018:	{ CDC_RX_RX0_RX_VOL_MIX_CTL, 0x00 },
+1141:	{ CDC_2_5_RX_RX1_RX_VOL_CTL, 0x00 },
+1144:	{ CDC_2_5_RX_RX1_RX_VOL_MIX_CTL, 0x00 },
+1164:	{ CDC_2_5_RX_RX2_RX_VOL_CTL, 0x00 },
+1167:	{ CDC_2_5_RX_RX2_RX_VOL_MIX_CTL, 0x00 },
+1187:	{ CDC_RX_RX1_RX_VOL_CTL, 0x00 },
+1190:	{ CDC_RX_RX1_RX_VOL_MIX_CTL, 0x00 },
+1210:	{ CDC_RX_RX2_RX_VOL_CTL, 0x00 },
+1213:	{ CDC_RX_RX2_RX_VOL_MIX_CTL, 0x00 },
+1290:	case CDC_RX_RX1_RX_VOL_CTL:
+1293:	case CDC_RX_RX1_RX_VOL_MIX_CTL:
+1313:	case CDC_RX_RX2_RX_VOL_CTL:
+1316:	case CDC_RX_RX2_RX_VOL_MIX_CTL:
+1342:	case CDC_2_5_RX_RX1_RX_VOL_CTL:
+1345:	case CDC_2_5_RX_RX1_RX_VOL_MIX_CTL:
+1365:	case CDC_2_5_RX_RX2_RX_VOL_CTL:
+1368:	case CDC_2_5_RX_RX2_RX_VOL_MIX_CTL:
+=== define regs ===
+190:#define CDC_RX_RX0_RX_VOL_CTL		(0x0414)
+199:#define CDC_RX_RX0_RX_VOL_MIX_CTL	(0x0420)
+=== defaults in lpass-rx-macro reg_defaults (RX_VOL) ===
+189:#define CDC_RX_RXn_RX_VOL_CTL(rx, n)	(0x0414  + rx->rxn_reg_stride * n)
+190:#define CDC_RX_RX0_RX_VOL_CTL		(0x0414)
+198:#define CDC_RX_RXn_RX_VOL_MIX_CTL(rx, n)	(0x0420  + rx->rxn_reg_stride * n)
+199:#define CDC_RX_RX0_RX_VOL_MIX_CTL	(0x0420)
+228:#define CDC_RX_RX1_RX_VOL_CTL		(0x0494)
+231:#define CDC_RX_RX1_RX_VOL_MIX_CTL	(0x04A0)
+254:#define CDC_RX_RX2_RX_VOL_CTL		(0x0514)
+257:#define CDC_RX_RX2_RX_VOL_MIX_CTL	(0x0520)
+276:#define CDC_2_5_RX_RX1_RX_VOL_CTL		(0x04d4)
+279:#define CDC_2_5_RX_RX1_RX_VOL_MIX_CTL		(0x04e0)
+300:#define CDC_2_5_RX_RX2_RX_VOL_CTL		(0x0594)
+303:#define CDC_2_5_RX_RX2_RX_VOL_MIX_CTL		(0x05a0)
+1015:	{ CDC_RX_RX0_RX_VOL_CTL, 0x00 },
+1018:	{ CDC_RX_RX0_RX_VOL_MIX_CTL, 0x00 },
+1141:	{ CDC_2_5_RX_RX1_RX_VOL_CTL, 0x00 },
+1144:	{ CDC_2_5_RX_RX1_RX_VOL_MIX_CTL, 0x00 },
+1164:	{ CDC_2_5_RX_RX2_RX_VOL_CTL, 0x00 },
+1167:	{ CDC_2_5_RX_RX2_RX_VOL_MIX_CTL, 0x00 },
+1187:	{ CDC_RX_RX1_RX_VOL_CTL, 0x00 },
+1190:	{ CDC_RX_RX1_RX_VOL_MIX_CTL, 0x00 },
+1210:	{ CDC_RX_RX2_RX_VOL_CTL, 0x00 },
+1213:	{ CDC_RX_RX2_RX_VOL_MIX_CTL, 0x00 },
+1290:	case CDC_RX_RX1_RX_VOL_CTL:
+1293:	case CDC_RX_RX1_RX_VOL_MIX_CTL:
+1313:	case CDC_RX_RX2_RX_VOL_CTL:
+1316:	case CDC_RX_RX2_RX_VOL_MIX_CTL:
+1342:	case CDC_2_5_RX_RX1_RX_VOL_CTL:
+1345:	case CDC_2_5_RX_RX1_RX_VOL_MIX_CTL:
+1365:	case CDC_2_5_RX_RX2_RX_VOL_CTL:
+1368:	case CDC_2_5_RX_RX2_RX_VOL_MIX_CTL:
+=== device amixer values ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+RX_RX0 Digital Volume        values=84
+RX_RX0 Mix Digital Volume    values=84
+RX_RX1 Digital Volume        values=84
+RX_RX1 Mix Digital Volume    values=84
+RX_RX2 Digital Volume        values=84
+RX_RX2 Mix Digital Volume    values=84
+HPH Type                     values=2
+HPHL Impedance               values=563
+HPHR Impedance               values=581
+HPHL Volume                  values=0
+HPHR Volume                  values=0
+RX HPH Mode                  values=4
+RX_HPH PWR Mode              values=1
+REFS_VOL_DONE

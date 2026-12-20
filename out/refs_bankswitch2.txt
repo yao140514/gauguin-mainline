@@ -1,0 +1,33 @@
+=== vendor enable_bank_switch ===
+1060: static void enable_bank_switch(struct swr_mstr_ctrl *swrm, u8 bank,
+1061: 				u8 row, u8 col)
+1062: {
+1063: 	swrm_cmd_fifo_wr_cmd(swrm, ((row << 3) | col), 0xF, 0xF,
+1064: 			SWRS_SCP_FRAME_CTRL_BANK(bank));
+1065: }
+=== vendor div2 refs ===
+110:static u8 swrm_get_clk_div(int mclk_freq, int bus_clk_freq)
+112:	int clk_div = 0;
+118:	clk_div = (mclk_freq / bus_clk_freq);
+120:	switch (clk_div) {
+1139:int swrm_get_clk_div_rate(int mclk_freq, int bus_clk_freq)
+1171:		swrm->bus_clk = swrm_get_clk_div_rate(swrm->mclk_freq,
+1438:	if (!swrm->disable_div2_clk_switch)
+1440:				SWRS_SCP_HOST_CLK_DIV2_CTL_BANK(bank));
+1450:	int bus_clk_div_factor;
+1553:	bus_clk_div_factor = swrm_get_clk_div(swrm->mclk_freq, swrm->bus_clk);
+1554:	dev_dbg(swrm->dev, "%s: ssp_period: %d, bus_clk_div:%d \n", __func__,
+1555:					ssp_period, bus_clk_div_factor);
+1560:		  (bus_clk_div_factor <<
+2772:	swrm->disable_div2_clk_switch = FALSE;
+2795:			"qcom,disable-div2-clk-switch",
+2796:			&swrm->disable_div2_clk_switch)) {
+2797:		swrm->disable_div2_clk_switch = FALSE;
+=== mainline div2 refs ===
+=== mainline sdw_bank_switch/sdw_transfer write SCP_FRAMECTRL ===
+754:static int sdw_bank_switch(struct sdw_bus *bus, int m_rt_count)
+779:		addr = SDW_SCP_FRAMECTRL_B1;
+781:		addr = SDW_SCP_FRAMECTRL_B0;
+783:	sdw_fill_msg(wr_msg, NULL, addr, 1, SDW_BROADCAST_DEV_NUM,
+893:		ret = sdw_bank_switch(bus, m_rt_count);
+REFS_BANKSWITCH2_DONE

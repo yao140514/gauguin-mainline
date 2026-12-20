@@ -1,0 +1,25 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== MM
+           |                   state: registered
+           |             power state: on
+           |             access tech: lte
+           |             operator id: 46011
+           |           operator name: CHN-CT
+           |            registration: home
+           |    packet service state: attached
+  3GPP EPS |     initial bearer path: /org/freedesktop/ModemManager1/Bearer/0
+           |      initial bearer apn: ctnet
+           |  initial bearer ip type: ipv4v6
+           |     initial bearer user: ctnet@mycdma.cn
+           | initial bearer password: vnet.mobi
+=== IP
+rmnet_ipa0       DOWN           
+=== route
+default via 192.168.0.1 dev wlan0 proto static metric 600 
+172.16.42.0/24 dev usb0 proto kernel scope link src 172.16.42.1 
+172.16.42.0/24 dev usb1 proto kernel scope link src 172.16.42.1 linkdown 
+192.168.0.0/24 dev wlan0 proto kernel scope link src 192.168.0.56 metric 600 
+192.168.137.0/24 dev usb0 proto kernel scope link src 192.168.137.2 
+192.168.137.0/24 dev usb1 proto kernel scope link src 192.168.137.2 linkdown 
+=== bearer
+error: no actions specified

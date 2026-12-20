@@ -1,0 +1,13 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Running as unit: pyhttp.service; invocation ID: 46d1d2a81a21423a8a16d16a84b6e12e
+active=active
+
+Oct 15 16:59:21 gauguin systemd[1]: Started pyhttp.service - /usr/bin/ionice -c 3 /usr/bin/nice -n 10 /usr/bin/python3 /tmp/pyhttp_dev.py 8899.
+Oct 15 16:59:21 gauguin ionice[2350]: serving on 0.0.0.0:8899
+2350 /usr/bin/python3 /tmp/pyhttp_dev.py 8899
+ 16:59:22 up 4 min,  4 users,  load average: 0.58, 0.53, 0.24
+REMOTE_START_DONE
+--- probe from WSL ---
+PROBE status 200 len 134217728
+START4_DONE

@@ -1,0 +1,56 @@
+=== iomem tail ===
+  aa0c6000-aa0d7fff : reserved
+  aa2c7000-aa3fefff : reserved
+c0000000-c38fffff : reserved
+c3900000-efe00fff : System RAM
+efe01000-f0400fff : reserved
+f0401000-f0cfffff : System RAM
+f0d00000-f0d00fff : reserved
+f0d01000-ffafffff : System RAM
+  faa00000-ff9fffff : reserved
+ffb00000-ffd00fff : reserved
+ffd01000-1ffffffff : System RAM
+  1f8638000-1ff3fffff : reserved
+  1ff46b000-1ff46bfff : reserved
+  1ff46e000-1ff46efff : reserved
+  1ff46f000-1ff471fff : reserved
+  1ff472000-1ff485fff : reserved
+  1ff486000-1ff4fbfff : reserved
+  1ff4fc000-1ffffffff : reserved
+=== los24 dts locate ===
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-cdp-overlay.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-mtp.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-rumi-overlay.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-thermal.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-mtp-usbc-overlay.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-gpu.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/msm-arm-smmu-lagoon.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/ipcc-test-lagoon.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-atp-overlay.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-bus.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-rumi.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-qrd-overlay.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-mtp-usbc.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-mtp.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-cdp.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-npu.dtsi
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-cdp.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350-overlay.dts
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-usb.dtsi
+=== mainline gauguin dts reserved-memory ===
+-rw-r--r-- 1 yao14 yao14 24902 Dec 19 20:28 /home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts
+457:		reg = <0x5a>;
+558:	reg = <0x0 0x80000000 0x0 0x3cc00000>,
+567:		reg = <0x0 0xefe01000 0x0 0x600000>;
+588:			reg = <0x1100>;
+628:			reg = <0x3100>;
+796:		reg = <0x0 0x03370000 0x0 0x1000>;
+808:		reg = <0x0 0x03200000 0x0 0x1000>;
+824:		reg = <0x0 0x03220000 0x0 0x1000>;
+840:		reg = <0x0 0x03210000 0x0 0x2000>;
+871:		reg = <0x0 0x03230000 0x0 0x2000>;
+977:		reg = <0x28>;
+=== mainline sm6350 dtsi top nodes ===
+784:	soc: soc@0 {
+HW_INFO3_DONE

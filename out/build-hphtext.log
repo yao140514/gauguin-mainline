@@ -1,0 +1,244 @@
+
+[1;36m==> 1/6 源码 linux-7.3.7[0m
+
+[1;36m==> 2/6 应用 gauguin 补丁[0m
+arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts: 已打补丁，跳过
+arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts: wcn3991 已配置，跳过
+arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts: 已配置，跳过
+arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts: serial alias 已存在，跳过
+arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts: uart1 偏置已修正，跳过
+arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts: 已配置，跳过
+memory/rmtfs already applied
+
+[1;36m==> 2.6/6 面板唤醒补丁[0m
+panel-csot-nt36672c.c: already applied
+panel-csot-nt36672c.c: already applied
+panel-csot-nt36672c.c: already applied
+panel-csot-nt36672c.c: already applied
+panel-csot-nt36672c.c: already applied
+panel-csot-nt36672c.c: already applied
+panel-tianma-nt36672c.c: already applied
+panel-tianma-nt36672c.c: already applied
+panel-tianma-nt36672c.c: already applied
+panel-tianma-nt36672c.c: already applied
+panel-tianma-nt36672c.c: already applied
+panel-tianma-nt36672c.c: already applied
+dsi keep-on already applied
+dsi clock trace already applied
+
+[1;36m==> 2.5/6 lagoon DSI PLL 补丁[0m
+
+[1;36m==> lagoon PLL 补丁已在位[0m
+ALREADY PATCHED (v2)
+
+[1;36m==> 2.7/6 集成触摸驱动[0m
+
+[1;36m==> 触摸固件: novatek_nt36672c_j17_fw01.bin[0m
+part0 bin=0x000100 sram=0x000000 size=0x013607 crc=0x15FE9C6D
+part1 bin=0x018100 sram=0x027140 size=0x00439F crc=0x90FE20F8
+part2 bin=0x019F30 sram=0x028F70 size=0x000000 crc=0x021964C4
+part3 bin=0x018B30 sram=0x027B70 size=0x000000 crc=0x59CDD4DF
+part4 bin=0x01A930 sram=0x029970 size=0x000000 crc=0x59CDD4DF
+part5 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part6 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part7 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part8 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part9 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part10 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part11 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part12 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part13 bin=0x000000 sram=0x000000 size=0x000000 crc=0x00000000
+part14 bin=0x000000 sram=0x027040 size=0x0000FF crc=0xB0183DB6
+wrote drivers/input/touchscreen/nvt-fw-gauguin.h (15 partitions, 139264 bytes blob)
+sm6350.dtsi: spi0 已存在
+sm6350.dtsi: 触摸引脚 pinctrl 已存在
+gauguin DTS: spi0 已启用
+gauguin DTS: 触摸节点配置已是最新
+Kconfig: 已存在
+Makefile: 已存在
+DONE
+touch resume v3 patch applied
+
+[1;36m==> 2.8/6 集成 AW8624 触觉[0m
+aw8624 dts already applied
+qupv3_id_1 already enabled
+
+[1;36m==> 2.9/6 集成 PM7250B 充电/OTG[0m
+otg dts already applied
+
+[1;36m==> 2.10/6 启用 microSD（sdhc_2）[0m
+sdhc2 already applied
+
+[1;36m==> 2.11/6 USB 双角色[0m
+usb dual role already applied
+
+[1;36m==> 2.12/6 启用 IPA[0m
+ipa already applied
+
+[1;36m==> 2.13/6 电池电压采样 + 电量上报[0m
+battery psy already applied
+源文件已复制到 drivers/input/misc
+aw8624.c: 移植改造完成
+aw8624.h: 头文件改造完成
+Kconfig: 已注册
+Makefile: 已注册
+AW8624 移植补丁完成
+
+[1;36m==> 2.13b/6 音量键[0m
+volume keys patch: already applied
+
+[1;36m==> 2.14/6 声音 sound 卡[0m
+sound card v2 already applied
+gauguin sndcard already registered
+
+[1;36m==> 3/6 生成 .config（pmOS 基线 + gauguin 选项）[0m
+
+[1;36m==> 4/6 编译 Image + dtb（18 线程）[0m
+  SYNC    include/config/auto.conf.cmd
+  DESCEND bpf/resolve_btfids
+  DTC     arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dtb
+  CC      sound/soc/codecs/wcd937x.o
+  CC      drivers/input/touchscreen/novatek-nt36672c-spi.o
+  CC      drivers/input/misc/aw8624.o
+  CC      drivers/power/supply/gauguin_battery.o
+  AR      drivers/power/supply/built-in.a
+  AR      drivers/power/built-in.a
+drivers/input/touchscreen/novatek-nt36672c-spi.c:695:6: warning: no previous prototype for ‘novatek_nt36672c_display_event’ [-Wmissing-prototypes]
+  695 | void novatek_nt36672c_display_event(bool on)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  AR      drivers/input/touchscreen/built-in.a
+  AR      sound/soc/codecs/built-in.a
+  AR      sound/soc/built-in.a
+  AR      sound/built-in.a
+  AR      drivers/input/misc/built-in.a
+  AR      drivers/input/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  BTF     .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  BTFIDS  vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+
+[1;36m==> 5/6 打包 initramfs[0m
+
+[1;36m==> 固件已打包: ./ath10k/WCN3990/hw1.0/board-2.bin ./ath10k/WCN3990/hw1.0/firmware-5.bin ./qca/crnv21.bin ./qca/crbtfw32.tlv ./qca/crbtfw21.tlv ./qca/crnv32.bin ./qcom/lagoon_ipa_fws.elf ./qcom/lagoon_ipa_fws.b01 ./qcom/lagoon_ipa_fws.b02 ./qcom/lagoon_ipa_fws.mdt ./qcom/a630_sqe.fw ./qcom/a619_gmu.bin ./qcom/lagoon_ipa_fws.b00 ./qcom/lagoon_ipa_fws.b04 ./qcom/sm7225/gauguin/a615_zap.b01 ./qcom/sm7225/gauguin/a615_zap.b00 ./qcom/sm7225/gauguin/a615_zap.mdt ./qcom/sm7225/gauguin/a615_zap.b02 ./qcom/lagoon_ipa_fws.b03 [0m
+
+[1;36m==> AW8624 固件已打包[0m
+
+[1;36m==> 6/6 打包 boot.img[0m
+kernel : 48726528 bytes
+ramdisk: 1277559 bytes
+dtb    : 71891 bytes
+boot.img: 50085888 bytes -> /home/yao14/gauguin/out/boot.img
+
+[1;36m==> 完成[0m
+total 3394812
+-rw-r--r-- 1 yao14 yao14   48726528 Dec 19 20:20 Image
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 20:52 boot-apps1.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 13 07:29 boot-apps10.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 13 07:34 boot-apps11.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 13 07:40 boot-apps12.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 13 07:53 boot-apps13.img
+-rw-r--r-- 1 yao14 yao14   43851776 Dec 13 08:26 boot-apps14.img
+-rw-r--r-- 1 yao14 yao14   43855872 Dec 13 08:40 boot-apps15.img
+-rw-r--r-- 1 yao14 yao14   43855872 Dec 13 08:52 boot-apps16.img
+-rw-r--r-- 1 yao14 yao14   43790336 Dec 13 09:28 boot-apps17.img
+-rw-r--r-- 1 yao14 yao14   43790336 Dec 13 09:33 boot-apps18.img
+-rw-r--r-- 1 yao14 yao14   43790336 Dec 13 09:45 boot-apps19.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 20:55 boot-apps2.img
+-rw-r--r-- 1 yao14 yao14   43786240 Dec 13 09:51 boot-apps20.img
+-rw-r--r-- 1 yao14 yao14   43790336 Dec 13 09:57 boot-apps21.img
+-rw-r--r-- 1 yao14 yao14   43790336 Dec 13 10:02 boot-apps22.img
+-rw-r--r-- 1 yao14 yao14   43790336 Dec 13 10:05 boot-apps23.img
+-rw-r--r-- 1 yao14 yao14   46493696 Dec 13 10:18 boot-apps24.img
+-rw-r--r-- 1 yao14 yao14   46493696 Dec 13 10:23 boot-apps25.img
+-rw-r--r-- 1 yao14 yao14   46624768 Dec 13 10:26 boot-apps26.img
+-rw-r--r-- 1 yao14 yao14   48238592 Dec 13 10:39 boot-apps27.img
+-rw-r--r-- 1 yao14 yao14   48246784 Dec 13 10:44 boot-apps28.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:02 boot-apps3.img
+-rw-r--r-- 1 yao14 yao14   48246784 Dec 13 10:53 boot-apps30-battpsy.img
+-rw-r--r-- 1 yao14 yao14   49258496 Dec 18 20:03 boot-apps31-sound.img
+-rw-r--r-- 1 yao14 yao14   49258496 Dec 18 20:06 boot-apps32-sound2.img
+-rw-r--r-- 1 yao14 yao14   49741824 Dec 18 20:37 boot-apps33-codec.img
+-rw-r--r-- 1 yao14 yao14   49741824 Dec 18 20:40 boot-apps34-codec2.img
+-rw-r--r-- 1 yao14 yao14   49872896 Dec 18 20:52 boot-apps35-pstore.img
+-rw-r--r-- 1 yao14 yao14   49868800 Dec 18 21:14 boot-apps36-macros.img
+-rw-r--r-- 1 yao14 yao14   49872896 Dec 18 21:23 boot-apps37-swr.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:05 boot-apps4.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:10 boot-apps5.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:13 boot-apps6.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:16 boot-apps7.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:19 boot-apps8.img
+-rw-r--r-- 1 yao14 yao14   43769856 Dec 12 21:24 boot-apps9.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec  5 10:09 boot-csot-fix.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec  5 13:32 boot-diag.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec 12 11:55 boot-display-ok.img
+-rw-r--r-- 1 yao14 yao14   35037184 Dec  5 10:04 boot-fork72.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec  5 10:21 boot-gdsc.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec 12 08:42 boot-lagoon1.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec 12 11:38 boot-lagoon2.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec 12 11:41 boot-lagoon3.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec 12 11:48 boot-lagoon4.img
+-rw-r--r-- 1 yao14 yao14   35835904 Dec  5 10:15 boot-nofb.img
+-rw-r--r-- 1 yao14 yao14   42696704 Dec 12 20:48 boot-panel1.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:02 boot-touch1.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 13:11 boot-touch10.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 13:15 boot-touch11.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:19 boot-touch12.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:23 boot-touch13.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:30 boot-touch14.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:34 boot-touch15.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:39 boot-touch16-csot.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:42 boot-touch17.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:45 boot-touch18.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:47 boot-touch19.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:06 boot-touch2.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:50 boot-touch20.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:55 boot-touch21.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 13:58 boot-touch22.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:12 boot-touch3.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:14 boot-touch4.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:17 boot-touch5.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:28 boot-touch6.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:31 boot-touch7.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:35 boot-touch8.img
+-rw-r--r-- 1 yao14 yao14   35905536 Dec 12 12:46 boot-touch9.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 14:27 boot-ubuntu1.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 14:33 boot-ubuntu2-loop.img
+-rw-r--r-- 1 yao14 yao14   36036608 Dec 12 14:38 boot-ubuntu3-loop.img
+-rw-r--r-- 1 yao14 yao14   36339712 Dec 12 14:47 boot-ubuntu4-telnet.img
+-rw-r--r-- 1 yao14 yao14   36339712 Dec 12 14:50 boot-ubuntu5-diag.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 14:54 boot-ubuntu6-f2fs.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 14:58 boot-ubuntu7-part.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 15:19 boot-ubuntu8-touch.img
+-rw-r--r-- 1 yao14 yao14   37335040 Dec 12 15:24 boot-ubuntu9-touch.img
+-rw-r--r-- 1 yao14 yao14   50085888 Dec 19 20:20 boot.img
+-rw-r--r-- 1 yao14 yao14      11467 Dec 19 09:01 build-audio-varb.log
+-rw-r--r-- 1 yao14 yao14      11670 Dec 19 09:48 build-chmask.log
+-rw-r--r-- 1 yao14 yao14      11597 Dec 19 09:58 build-echo.log
+-rw-r--r-- 1 yao14 yao14      11608 Dec 19 08:07 build-fastrpc.log
+-rw-r--r-- 1 yao14 yao14      11663 Dec 19 10:02 build-revert.log
+-rw-r--r-- 1 yao14 yao14    1277559 Dec 19 20:20 initramfs.cpio.gz
+-rw-r--r-- 1 yao14 yao14 6442450944 Dec  5 10:36 rootfs.img
+-rw-r--r-- 1 yao14 yao14      71891 Dec 19 20:20 sm7225-xiaomi-gauguin.dtb

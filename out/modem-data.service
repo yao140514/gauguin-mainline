@@ -1,0 +1,13 @@
+[Unit]
+Description=Mobile data up (QMI simple-connect ctnet + qmapmux0.0)
+After=ModemManager.service
+Wants=ModemManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/modem-data-up
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,229 @@
+=== vendor rx_hph_mode_mux_text ===
+2124:static const char * const rx_hph_mode_mux_text[] = {
+2125-	"CLS_H_INVALID", "CLS_H_HIFI", "CLS_H_LP", "CLS_AB", "CLS_H_LOHIFI",
+2126-	"CLS_H_ULP", "CLS_AB_HIFI",
+2127-};
+2128-
+2129-static const char * const wcd937x_tx_ch_pwr_level_text[] = {
+2130-	"L0", "L1", "L2", "L3",
+2131-};
+2132-
+2133-static const char * const wcd937x_ear_pa_gain_text[] = {
+2134-	"G_6_DB", "G_4P5_DB", "G_3_DB", "G_1P5_DB", "G_0_DB",
+--
+2142:	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(rx_hph_mode_mux_text),
+2143:			    rx_hph_mode_mux_text);
+2144-
+2145-static SOC_ENUM_SINGLE_EXT_DECL(wcd937x_ear_pa_gain_enum,
+2146-				wcd937x_ear_pa_gain_text);
+2147-
+2148-static SOC_ENUM_SINGLE_EXT_DECL(wcd937x_tx_ch_pwr_level_enum,
+2149-				wcd937x_tx_ch_pwr_level_text);
+2150-
+2151-static const struct snd_kcontrol_new wcd937x_snd_controls[] = {
+2152-	SOC_ENUM_EXT("EAR PA GAIN", wcd937x_ear_pa_gain_enum,
+2153-		wcd937x_ear_pa_gain_get, wcd937x_ear_pa_gain_put),
+=== vendor rx_hph_mode_put ===
+1928:static int wcd937x_rx_hph_mode_put(struct snd_kcontrol *kcontrol,
+1929-				 struct snd_ctl_elem_value *ucontrol)
+1930-{
+1931-	struct snd_soc_component *component =
+1932-				snd_soc_kcontrol_component(kcontrol);
+1933-	struct wcd937x_priv *wcd937x = snd_soc_component_get_drvdata(component);
+1934-	u32 mode_val;
+1935-
+1936-	mode_val = ucontrol->value.enumerated.item[0];
+1937-
+1938-	dev_dbg(component->dev, "%s: mode: %d\n", __func__, mode_val);
+1939-
+1940-	if (mode_val == 0) {
+1941-		dev_warn(component->dev, "%s:Invalid HPH Mode, default to class_AB\n",
+1942-			__func__);
+1943-		mode_val = 3; /* enum will be updated later */
+1944-	}
+1945-	wcd937x->hph_mode = mode_val;
+1946-	return 0;
+1947-}
+1948-
+1949-static int wcd937x_tx_ch_pwr_level_get(struct snd_kcontrol *kcontrol,
+1950-				 struct snd_ctl_elem_value *ucontrol)
+1951-{
+1952-	struct snd_soc_component *component =
+1953-			snd_soc_kcontrol_component(kcontrol);
+1954-	struct wcd937x_priv *wcd937x = snd_soc_component_get_drvdata(component);
+1955-
+1956-	if (strnstr(kcontrol->id.name, "CH1", sizeof(kcontrol->id.name)))
+1957-		ucontrol->value.integer.value[0] = wcd937x->tx_ch_pwr[0];
+1958-	else if (strnstr(kcontrol->id.name, "CH3", sizeof(kcontrol->id.name)))
+1959-		ucontrol->value.integer.value[0] = wcd937x->tx_ch_pwr[1];
+1960-
+1961-	return 0;
+1962-}
+1963-
+--
+2155:		wcd937x_rx_hph_mode_get, wcd937x_rx_hph_mode_put),
+2156-	SOC_SINGLE_EXT("HPHL_COMP Switch", SND_SOC_NOPM, 0, 1, 0,
+2157-		wcd937x_get_compander, wcd937x_set_compander),
+2158-	SOC_SINGLE_EXT("HPHR_COMP Switch", SND_SOC_NOPM, 1, 1, 0,
+2159-		wcd937x_get_compander, wcd937x_set_compander),
+2160-
+2161-	SOC_SINGLE_TLV("HPHL Volume", WCD937X_HPH_L_EN, 0, 24, 1, line_gain),
+2162-	SOC_SINGLE_TLV("HPHR Volume", WCD937X_HPH_R_EN, 0, 24, 1, line_gain),
+2163-	SOC_SINGLE_TLV("ADC1 Volume", WCD937X_ANA_TX_CH1, 0, 20, 0,
+2164-			analog_gain),
+2165-	SOC_SINGLE_TLV("ADC2 Volume", WCD937X_ANA_TX_CH2, 0, 20, 0,
+2166-			analog_gain),
+2167-	SOC_SINGLE_TLV("ADC3 Volume", WCD937X_ANA_TX_CH3, 0, 20, 0,
+=== find vendor clsh header ===
+/home/yao14/gauguin/los24/out/techpack/audio/asoc/codecs/.wcd-clsh.o.d
+/home/yao14/gauguin/los24/out/techpack/audio/asoc/codecs/wcd-clsh.o
+/home/yao14/gauguin/los24/out/techpack/audio/asoc/codecs/wcd-clsh.o.symversions
+/home/yao14/gauguin/los24/out/techpack/audio/asoc/codecs/.wcd-clsh.o.cmd
+/home/yao14/gauguin/los24/techpack/audio/include/asoc/wcd-clsh.h
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-clsh.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-clsh.h
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c
+=== vendor enum wcd_clsh_mode ===
+=== mainline build script head ===
+#!/usr/bin/env bash
+# =============================================================
+# Xiaomi Redmi Note 9 Pro 5G (gauguin / SM7225) 主线内核一键构建
+#
+# 用法:
+#   bash build-gauguin.sh              # 默认构建 7.3.7
+#   bash build-gauguin.sh 7.3.8        # 升级到新版本时只改这个参数
+#
+# 依赖: gcc-aarch64-linux-gnu bison flex bc libssl-dev libelf-dev \
+#       cpio python3 curl
+# 产物: out/Image  out/sm7225-xiaomi-gauguin.dtb  out/initramfs.cpio.gz  out/boot.img
+# =============================================================
+set -euo pipefail
+
+VER="${1:-7.3.7}"
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SRC="$BASE/linux-$VER"
+DL="$BASE/dl"
+OUT="$BASE/out"
+PATCH="$BASE/patches"
+CROSS="aarch64-linux-gnu-"
+JOBS="$(nproc)"
+CMDLINE="arm-smmu.disable_bypass=0 ignore_loglevel clk_ignore_unused pd_ignore_unused regulator_ignore_unused console=tty0 panic=0"
+
+log() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
+
+# ---------- 1. 源码 ----------
+log "1/6 源码 linux-$VER"
+if [ ! -d "$SRC" ]; then
+    mkdir -p "$DL"
+    MAJOR="${VER%%.*}"
+    URL1="https://mirrors.tuna.tsinghua.edu.cn/kernel/v${MAJOR}.x/linux-$VER.tar.xz"
+    URL2="https://mirrors.aliyun.com/linux-kernel/v${MAJOR}.x/linux-$VER.tar.xz"
+    if ! curl -fsS --retry 3 -o "$DL/linux-$VER.tar.xz" "$URL1"; then
+        log "清华源失败，改阿里云"
+        curl -fsS --retry 5 -o "$DL/linux-$VER.tar.xz" "$URL2"
+    fi
+    xz -t "$DL/linux-$VER.tar.xz"
+    tar -xf "$DL/linux-$VER.tar.xz" -C "$BASE"
+fi
+cd "$SRC"
+
+# ---------- 2. 补丁 ----------
+log "2/6 应用 gauguin 补丁"
+DTS="arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts"
+if [ ! -f "$DTS" ]; then
+    cp "$PATCH/sm7225-xiaomi-gauguin.dts" "$DTS"
+    printf "dtb-\$(CONFIG_ARCH_QCOM)\t+= sm7225-xiaomi-gauguin.dtb\n" >> arch/arm64/boot/dts/qcom/Makefile
+fi
+# GPU 与 WiFi/BT 节点（幂等，升级内核版本后自动重放）
+python3 "$PATCH/patch_gpu_dts.py" "$DTS"
+python3 "$PATCH/patch_wifi_bt_dts.py" "$DTS"
+python3 "$PATCH/patch_modem_dts.py" "$DTS"
+python3 "$PATCH/patch_alias_dts.py" "$DTS"
+python3 "$PATCH/patch_uart_bias_dts.py" "$DTS"
+python3 "$PATCH/patch_wifi_ldo_dts.py" "$DTS"
+# 内存布局 + rmtfs（ADSP/modem 共享内存，缺失会让 WiFi/USB 等依赖 ADSP 的功能全挂）
+python3 "$PATCH/patch_memory_dts.py" "$DTS"
+grep -q "gauguin memory + rmtfs v1" "$DTS" || { echo "!! 内存/rmtfs DTS 补丁失败"; exit 1; }
+
+=== mainline build script tail ===
+DSI_MGR="drivers/gpu/drm/msm/dsi/dsi_manager.c"
+python3 "$PATCH/patch_dsi_keep_on.py" "$DSI_MGR"
+grep -q "gauguin dsi keep on" "$DSI_MGR" || { echo "!! DSI 保活补丁失败"; exit 1; }
+DSI_PHY="drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c"
+python3 "$PATCH/patch_dsi_clock_trace.py" "$DSI_PHY"
+grep -q "gauguin dsi clock trace" "$DSI_PHY" || { echo "!! DSI 时钟日志补丁失败"; exit 1; }
+
+# ---------- 3. lagoon DSI PLL 修复（内核 .c 补丁，升级版本后自动重放） ----------
+log "2.5/6 lagoon DSI PLL 补丁"
+PHY10NM="$SRC/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c"
+if ! grep -q "dsi_pll_lagoon_init_val" "$PHY10NM"; then
+    cp "$PHY10NM" "$PHY10NM.bak"
+    python3 "$PATCH/patch_lagoon_pll.py" "$PHY10NM"
+    grep -q "dsi_pll_lagoon_init_val" "$PHY10NM" || { echo "!! lagoon PLL 补丁失败"; exit 1; }
+else
+    log "lagoon PLL 补丁已在位"
+fi
+python3 "$PATCH/patch_lagoon_pll_v2.py" "$PHY10NM"
+grep -q "gauguin PLL reset-release rewrite" "$PHY10NM" || { echo "!! lagoon PLL v2 补丁失败"; exit 1; }
+
+# ---------- 2.7 触摸（Novatek NT36672C SPI）----------
+log "2.7/6 集成触摸驱动"
+cp "$PATCH/novatek-nt36672c-spi.c" drivers/input/touchscreen/novatek-nt36672c-spi.c
+FWBIN="${FWBIN:-$PATCH/firmware/novatek_nt36672c_j17_fw01.bin}"
+log "触摸固件: $(basename "$FWBIN")"
+python3 "$PATCH/gen_fw_header.py" "$FWBIN" \
+    drivers/input/touchscreen/nvt-fw-gauguin.h || { echo "!! 固件头生成失败"; exit 1; }
+python3 "$PATCH/apply_touch.py" . || { echo "!! 触摸集成失败"; exit 1; }
+python3 "$PATCH/patch_touch_resume.py" drivers/input/touchscreen/novatek-nt36672c-spi.c
+grep -q "gauguin touch resume" drivers/input/touchscreen/novatek-nt36672c-spi.c || { echo "!! 触摸唤醒补丁失败"; exit 1; }
+
+# ---------- 2.8 AW8624 触觉（i2c10@0x5a）----------
+log "2.8/6 集成 AW8624 触觉"
+python3 "$PATCH/patch_aw8624_dts.py" "$DTS"
+grep -q "awinic,aw8624_haptic" "$DTS" || { echo "!! AW8624 DTS 补丁失败"; exit 1; }
+python3 "$PATCH/patch_qupv3_i2c_dts.py" "$DTS"
+grep -q "&qupv3_id_1 {" "$DTS" || { echo "!! qupv3_id_1 启用失败"; exit 1; }
+
+# ---------- 2.9 PM7250B 充电 / OTG（i2c10 之外的 SPMI 器件）----------
+log "2.9/6 集成 PM7250B 充电/OTG"
+python3 "$PATCH/patch_charger_dts.py" "$DTS"
+grep -q "gauguin pm7250b otg v5" "$DTS" || { echo "!! PM7250B OTG DTS 补丁失败"; exit 1; }
+
+# ---------- 2.10 microSD 卡槽 ----------
+log "2.10/6 启用 microSD（sdhc_2）"
+python3 "$PATCH/patch_sdcard_dts.py" "$DTS"
+grep -q "gauguin sdhc2 microsd v1" "$DTS" || { echo "!! SD 卡 DTS 补丁失败"; exit 1; }
+
+# ---------- 2.11 USB 双角色（host/peripheral 运行时切换）----------
+log "2.11/6 USB 双角色"
+python3 "$PATCH/patch_usb_host_dts.py" "$DTS"
+grep -q "gauguin usb dual role v1" "$DTS" || { echo "!! USB 双角色 DTS 补丁失败"; exit 1; }
+
+# ---------- 2.12 IPA（移动网络数据通路）----------
+log "2.12/6 启用 IPA"
+python3 "$PATCH/patch_ipa_dts.py" "$DTS"
+grep -q "gauguin ipa modem v1" "$DTS" || { echo "!! IPA DTS 补丁失败"; exit 1; }
+
+# ---------- 2.13 电池（PM7250B ADC VBAT + power_supply）----------
+log "2.13/6 电池电压采样 + 电量上报"
+python3 "$PATCH/patch_battery_dts.py" "$DTS"
+grep -q "gauguin battery psy v2" "$DTS" || { echo "!! 电池 DTS 补丁失败"; exit 1; }
+cp "$PATCH/gauguin_battery.c" drivers/power/supply/gauguin_battery.c
+python3 - <<'PY'
+import pathlib
+p = pathlib.Path("drivers/power/supply/Kconfig")
+s = p.read_text()
+if "BATTERY_GAUGUIN" not in s:
+    anchor = "config BATTERY_GOLDFISH"
+    i = s.index(anchor)
+    block = (
+        "config BATTERY_GAUGUIN\n"
+        "\ttristate \"Xiaomi gauguin (SM7225) battery via PM7250B ADC\"\n"
+        "\tdepends on IIO\n"
+        "\thelp\n"
+        "\t  Say Y to expose battery voltage/capacity from the PM7250B\n"
+        "\t  VBAT_SNS ADC channel on Xiaomi Redmi Note 9 Pro 5G (gauguin).\n"
+        "\n"
+    )
+    s = s[:i] + block + s[i:]
+REFS_ENUM2_DONE

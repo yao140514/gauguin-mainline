@@ -1,0 +1,49 @@
+=== 1. scp boot img ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== 2. backup + flash + verify ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+IMG_SIZE=50085888
+sha256 img: 6567faaf9dcfcbb9967543514c90ed1f03f31364e5774073f92b3897f310e67c  /root/boot-apps78-hphtext.img
+part=/dev/sde55 size=262144
+backup: -rw-r--r-- 1 root root 134217728 Oct 15 16:32 /root/boot-sde55-backup-1219-2020.img bf2179cb4ec3f359068a9135e0a63089441d641219c7bc3b36e4077e220d023c
+50085888 bytes (50 MB, 48 MiB) copied, 0.253811 s, 197 MB/s
+verify:
+VERIFY_OK
+=== 3. reboot ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== 4. wait ssh back ===
+wait 1 ...
+wait 2 ...
+wait 3 ...
+wait 4 ...
+wait 5 ...
+wait 6 ...
+wait 7 ...
+wait 8 ...
+wait 9 ...
+wait 10 ...
+wait 11 ...
+wait 12 ...
+wait 13 ...
+wait 14 ...
+BACK: Linux gauguin 7.3.7 #142 SMP PREEMPT Sat Dec 19 20:20:26 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== 5. post reboot check ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Linux gauguin 7.3.7 #142 SMP PREEMPT Sat Dec 19 20:20:26 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+ 16:31:57 up 0 min,  3 users,  load average: 0.44, 0.10, 0.03
+by-path controlC0 pcmC0D0c pcmC0D0p timer 
+**** List of PLAYBACK Hardware Devices ****
+card 0: X5G [Xiaomi Redmi Note 9 Pro 5G], device 0: MultiMedia1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+[   13.180021] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=1 ch_mask=0x3 reg=0x1124 before=0x3 after=0x3000003
+[   13.204496] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=1 en=0 ch_mask=0x3 reg=0x1164 before=0x3 after=0x3
+[   13.206508] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[   13.209648] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xf0
+[   13.211754] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=0 ch_mask=0x3 reg=0x1124 before=0x3000003 after=0x3
+[   13.213351] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=1 m_port=1 pidx=1 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} ch_mask=0x3
+[   13.216968] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[   13.220153] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xf0
+  ; Item #8 'CLS_AB_LOHIFI'
+  : values=4
+FLASH_HPHTEXT_DONE

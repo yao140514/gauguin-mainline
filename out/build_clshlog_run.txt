@@ -1,0 +1,20 @@
+CLSH_LOG_PATCHED
+=== verify ===
+199:	dev_info(component->dev, "CLSH3 buck_ctrl en=%d mode=%d users=%d\n", enable, mode, ctrl->buck_users);
+417:	dev_info(component->dev, "CLSH3 force_iq en=%d mode=%d\n", enable, mode);
+459:	dev_info(component->dev, "CLSH3 fb_ctrl en=%d mode=%d users=%d\n", enable, mode, ctrl->flyback_users);
+632:	dev_info(ctrl->comp->dev, "CLSH3 hph_l req=%d en=%d mode=%d users b=%d f=%d\n", req_state, is_enable, mode, ctrl->buck_users, ctrl->flyback_users);
+784:	dev_info(ctrl->comp->dev, "CLSH3 set_state req=%d en=%d mode=%d\n", req_state, is_enable, mode);
+=== build ===
+BUILD_RC=0
+-rw-r--r-- 1 yao14 yao14      11467 Dec 19 09:01 build-audio-varb.log
+-rw-r--r-- 1 yao14 yao14      11670 Dec 19 09:48 build-chmask.log
+-rw-r--r-- 1 yao14 yao14      11597 Dec 19 09:58 build-echo.log
+-rw-r--r-- 1 yao14 yao14      11608 Dec 19 08:07 build-fastrpc.log
+-rw-r--r-- 1 yao14 yao14      11663 Dec 19 10:02 build-revert.log
+-rw-r--r-- 1 yao14 yao14    1277574 Dec 19 20:25 initramfs.cpio.gz
+-rw-r--r-- 1 yao14 yao14 6442450944 Dec  5 10:36 rootfs.img
+-rw-r--r-- 1 yao14 yao14      71891 Dec 19 20:25 sm7225-xiaomi-gauguin.dtb
+-rw-r--r-- 1 yao14 yao14 50020352 Dec 19 20:25 /home/yao14/gauguin/out/boot.img
+f0fcf952313115c10e97c048b4642d4fe7754bd5acf4dd9ed52966cc4a8f26d9  /home/yao14/gauguin/out/boot.img
+BUILD_CLSHLOG_DONE

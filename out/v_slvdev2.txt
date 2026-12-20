@@ -1,0 +1,146 @@
+=== swrm_slvdev_datapath_control ===
+1445:static int swrm_slvdev_datapath_control(struct swr_master *master, bool enable)
+2751:	swrm->master.slvdev_datapath_control = swrm_slvdev_datapath_control;
+1445: static int swrm_slvdev_datapath_control(struct swr_master *master, bool enable)
+1446: {
+1447: 	u8 bank;
+1448: 	u32 value = 0, n_row = 0, n_col = 0;
+1449: 	u32 row = 0, col = 0;
+1450: 	int bus_clk_div_factor;
+1451: 	int ret;
+1452: 	u8 ssp_period = 0;
+1453: 	struct swr_mstr_ctrl *swrm = swr_get_ctrl_data(master);
+1454: 	int mask = (SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK |
+1455: 		    SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK |
+1456: 		    SWRM_MCP_FRAME_CTRL_BANK_CLK_DIV_VALUE_BMSK |
+1457: 		    SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+1458: 	u8 inactive_bank;
+1459: 	int frame_sync = SWRM_FRAME_SYNC_SEL;
+1460: 
+1461: 	if (!swrm) {
+1462: 		pr_err("%s: swrm is null\n", __func__);
+1463: 		return -EFAULT;
+1464: 	}
+1465: 
+1466: 	mutex_lock(&swrm->mlock);
+1467: 
+1468: 	/*
+1469: 	 * During disable if master is already down, which implies an ssr/pdr
+1470: 	 * scenario, just mark ports as disabled and exit
+1471: 	 */
+1472: 	if (swrm->state == SWR_MSTR_SSR && !enable) {
+1473: 		if (!test_bit(DISABLE_PENDING, &swrm->port_req_pending)) {
+1474: 			dev_dbg(swrm->dev, "%s:No pending disconn port req\n",
+1475: 				__func__);
+1476: 			goto exit;
+1477: 		}
+1478: 		clear_bit(DISABLE_PENDING, &swrm->port_req_pending);
+1479: 		swrm_cleanup_disabled_port_reqs(master);
+1480: 		if (!swrm_is_port_en(master)) {
+1481: 			dev_dbg(&master->dev, "%s: pm_runtime auto suspend triggered\n",
+1482: 				__func__);
+1483: 			pm_runtime_mark_last_busy(swrm->dev);
+1484: 			pm_runtime_put_autosuspend(swrm->dev);
+1485: 		}
+1486: 		goto exit;
+1487: 	}
+1488: 	bank = get_inactive_bank_num(swrm);
+1489: 
+1490: 	if (enable) {
+1491: 		if (!test_bit(ENABLE_PENDING, &swrm->port_req_pending)) {
+1492: 			dev_dbg(swrm->dev, "%s:No pending connect port req\n",
+1493: 				__func__);
+1494: 			goto exit;
+1495: 		}
+1496: 		clear_bit(ENABLE_PENDING, &swrm->port_req_pending);
+1497: 		ret = swrm_get_port_config(swrm);
+1498: 		if (ret) {
+1499: 			/* cannot accommodate ports */
+1500: 			swrm_cleanup_disabled_port_reqs(master);
+1501: 			mutex_unlock(&swrm->mlock);
+1502: 			return -EINVAL;
+1503: 		}
+1504: 		swr_master_write(swrm, SWR_MSTR_RX_SWRM_CPU_INTERRUPT_EN,
+1505: 				 SWRM_INTERRUPT_STATUS_MASK);
+1506: 		/* apply the new port config*/
+1507: 		swrm_apply_port_config(master);
+1508: 	} else {
+1509: 		if (!test_bit(DISABLE_PENDING, &swrm->port_req_pending)) {
+1510: 			dev_dbg(swrm->dev, "%s:No pending disconn port req\n",
+1511: 				__func__);
+1512: 			goto exit;
+1513: 		}
+1514: 		clear_bit(DISABLE_PENDING, &swrm->port_req_pending);
+1515: 		swrm_disable_ports(master, bank);
+1516: 	}
+1517: 	dev_dbg(swrm->dev, "%s: enable: %d, cfg_devs: %d freq %d\n",
+1518: 		__func__, enable, swrm->num_cfg_devs, swrm->mclk_freq);
+1519: 
+1520: 	if (enable) {
+1521: 		/* set col = 16 */
+1522: 		n_col = SWR_MAX_COL;
+1523: 		col = SWRM_COL_16;
+1524: 		if (swrm->bus_clk == MCLK_FREQ_LP) {
+1525: 			n_col = SWR_MIN_COL;
+1526: 			col = SWRM_COL_02;
+1527: 		}
+1528: 	} else {
+1529: 		/*
+1530: 		 * Do not change to col = 2 if there are still active ports
+1531: 		 */
+1532: 		if (!master->num_port) {
+1533: 			n_col = SWR_MIN_COL;
+1534: 			col = SWRM_COL_02;
+1535: 		} else {
+1536: 			n_col = SWR_MAX_COL;
+1537: 			col = SWRM_COL_16;
+1538: 		}
+1539: 	}
+1540: 	/* Use default 50 * x, frame shape. Change based on mclk */
+1541: 	if (swrm->mclk_freq == MCLK_FREQ_NATIVE) {
+1542: 		dev_dbg(swrm->dev, "setting 64 x %d frameshape\n", col);
+1543: 		n_row = SWR_ROW_64;
+1544: 		row = SWRM_ROW_64;
+1545: 		frame_sync = SWRM_FRAME_SYNC_SEL_NATIVE;
+1546: 	} else {
+1547: 		dev_dbg(swrm->dev, "setting 50 x %d frameshape\n", col);
+1548: 		n_row = SWR_ROW_50;
+1549: 		row = SWRM_ROW_50;
+1550: 		frame_sync = SWRM_FRAME_SYNC_SEL;
+1551: 	}
+1552: 	ssp_period = swrm_get_ssp_period(swrm, row, col, frame_sync);
+1553: 	bus_clk_div_factor = swrm_get_clk_div(swrm->mclk_freq, swrm->bus_clk);
+1554: 	dev_dbg(swrm->dev, "%s: ssp_period: %d, bus_clk_div:%d \n", __func__,
+1555: 					ssp_period, bus_clk_div_factor);
+1556: 	value = swr_master_read(swrm, SWRM_MCP_FRAME_CTRL_BANK_ADDR(bank));
+1557: 	value &= (~mask);
+1558: 	value |= ((n_row << SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_SHFT) |
+1559: 		  (n_col << SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_SHFT) |
+1560: 		  (bus_clk_div_factor <<
+1561: 			SWRM_MCP_FRAME_CTRL_BANK_CLK_DIV_VALUE_SHFT) |
+1562: 		  ((ssp_period - 1) << SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_SHFT));
+1563: 	swr_master_write(swrm, SWRM_MCP_FRAME_CTRL_BANK_ADDR(bank), value);
+1564: 
+1565: 	dev_dbg(swrm->dev, "%s: regaddr: 0x%x, value: 0x%x\n", __func__,
+1566: 		SWRM_MCP_FRAME_CTRL_BANK_ADDR(bank), value);
+1567: 
+1568: 	enable_bank_switch(swrm, bank, n_row, n_col);
+1569: 	inactive_bank = bank ? 0 : 1;
+1570: 
+1571: 	if (enable)
+1572: 		swrm_copy_data_port_config(master, inactive_bank);
+1573: 	else {
+1574: 		swrm_disable_ports(master, inactive_bank);
+1575: 		swrm_cleanup_disabled_port_reqs(master);
+1576: 	}
+1577: 	if (!swrm_is_port_en(master)) {
+1578: 		dev_dbg(&master->dev, "%s: pm_runtime auto suspend triggered\n",
+1579: 			__func__);
+1580: 		pm_runtime_mark_last_busy(swrm->dev);
+1581: 		pm_runtime_put_autosuspend(swrm->dev);
+1582: 	}
+1583: exit:
+1584: 	mutex_unlock(&swrm->mlock);
+1585: return 0;
+1586: }
+V_SLVDEV2_DONE

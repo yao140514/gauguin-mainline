@@ -1,0 +1,41 @@
+=== total lines ===
+21397 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/los_golden/trace_play1.txt
+=== top regmap names ===
+  13578 spmi0-05
+   5926 spmi0-02
+   1185 100000.qcom,gcc
+    284 9200000.cache-controller
+    140 3d90000.qcom,gpucc
+    106 3d9106c.qcom,gdsc
+     65 soc:qcom,msm-audio-apr:qcom,q6core-audio:bolero-cdc
+     54 wcd937x-slave.a01170223
+     48 13a004.qcom,gdsc
+=== lines mentioning wcd ===
+54
+=== lines mentioning macro ===
+0
+=== lines mentioning swr/soundwire ===
+3
+=== sample wcd lines ===
+          writer-6645  [006] ....  1051.924400: regmap_reg_write: wcd937x-slave.a01170223 reg=3408 val=1
+          writer-6645  [006] ....  1051.925018: regmap_reg_write: wcd937x-slave.a01170223 reg=3008 val=1
+          writer-6645  [007] ....  1051.925216: regmap_reg_write: wcd937x-slave.a01170223 reg=3408 val=3
+          writer-6645  [007] ....  1051.925405: regmap_reg_write: wcd937x-slave.a01170223 reg=3409 val=f9
+          writer-6645  [006] ....  1051.925606: regmap_reg_write: wcd937x-slave.a01170223 reg=3409 val=fb
+          writer-6645  [002] ....  1051.926843: regmap_reg_write: wcd937x-slave.a01170223 reg=3133 val=86
+          writer-6645  [005] ....  1051.927146: regmap_reg_write: wcd937x-slave.a01170223 reg=313a val=fc
+          writer-6645  [001] ....  1051.927828: regmap_reg_write: wcd937x-slave.a01170223 reg=3136 val=86
+          writer-6645  [006] ....  1051.932490: regmap_reg_write: wcd937x-slave.a01170223 reg=3008 val=5
+          writer-6645  [006] ....  1051.932674: regmap_reg_write: wcd937x-slave.a01170223 reg=30a8 val=8f
+=== sample macro lines ===
+=== sample swr lines ===
+ irq/400-swr_mas-1301  [001] ....  1052.960545: regmap_reg_write: soc:qcom,msm-audio-apr:qcom,q6core-audio:bolero-cdc reg=8 val=0
+ irq/400-swr_mas-1301  [001] ....  1052.960583: regmap_reg_write: soc:qcom,msm-audio-apr:qcom,q6core-audio:bolero-cdc reg=4 val=0
+ irq/400-swr_mas-1301  [001] ....  1052.960593: regmap_reg_write: soc:qcom,msm-audio-apr:qcom,q6core-audio:bolero-cdc reg=0 val=0
+=== timestamps range ===
+     kworker/3:2-527   [003] d..1  1070.502312: regmap_reg_write: spmi0-05 reg=b347 val=1
+     kworker/3:2-527   [003] d..1  1070.502325: regmap_reg_write: spmi0-05 reg=b347 val=1
+     kworker/3:2-527   [003] d..1  1070.502348: regmap_reg_write: spmi0-05 reg=b343 val=20
+     kworker/3:2-527   [003] d..1  1070.502372: regmap_reg_write: spmi0-05 reg=b346 val=84
+     kworker/3:2-527   [003] d..1  1070.502396: regmap_reg_write: spmi0-05 reg=d046 val=20
+LOS_A1_DONE

@@ -1,0 +1,14 @@
+=== manual test 20s (MM running) ===
+[qmi-loc-gan] starting (node 0 LOC, session 0)
+[qmi-loc-gan] LOC client created: ClientLoc
+[qmi-loc-gan] calling set_nmea_types
+[qmi-loc-gan] set_nmea_types OK
+[qmi-loc-gan] register_events OK
+[qmi-loc-gan] calling loc start
+[qmi-loc-gan] GNSS engine STARTED (session 0)
+[qmi-loc-gan] position-report status=7 lat=None lon=None valid=False
+[qmi-loc-gan] teardown: SIGTERM
+[qmi-loc-gan] exit
+=== fix.json after test ===
+{"ts": 1792124023.844107, "session_id": 0, "session_status": 7, "valid": false, "latitude": null, "longitude": null, "altitude": null, "speed": null, "heading": null, "accuracy": null, "utc": null, "sats_used": null, "fix_count": null}
+=== DONE ===

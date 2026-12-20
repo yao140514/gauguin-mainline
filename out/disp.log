@@ -1,0 +1,157 @@
+=== uname/uptime ===
+7.3.7 #113 SMP PREEMPT Sat Dec 19 12:13:39 CST 2026
+ 12:51:15 up 35 min,  3 users,  load average: 0.01, 0.03, 0.06
+=== dmesg dpu/dsi/panel ===
+[ 1308.858516] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1308.858695] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1308.910322] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1308.918340] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1308.918474] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1308.986525] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1308.986642] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.034307] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1309.042603] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.042773] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.102377] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.102496] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.150319] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1309.158366] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.158542] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.218429] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.219442] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.270492] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1309.278521] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.278688] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.502712] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.502899] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.550461] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1309.558500] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.558602] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1322.067167] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1322.067371] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1322.114835] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1322.123051] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1322.123166] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1344.555883] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1344.556065] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1344.604307] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1344.611832] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1344.612013] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1345.127775] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1345.127896] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1345.176264] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1345.183568] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1345.183737] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1404.546145] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1404.546350] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1404.593359] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1404.601561] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1404.601745] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1414.242244] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1414.242377] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1414.289904] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1414.297907] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1414.298077] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1444.959437] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1444.959628] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1445.007084] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1445.015317] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1445.015428] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1464.548786] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1464.548919] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1464.595707] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1464.603766] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1464.603946] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+=== dmesg errors ===
+[ 1309.502712] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.502899] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1309.550461] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1309.558500] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1309.558602] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1322.067167] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1322.067371] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1322.114835] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1322.123051] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1322.123166] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1344.555883] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1344.556065] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1344.604307] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1344.611832] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1344.612013] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1345.127775] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1345.127896] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1345.176264] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1345.183568] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1345.183737] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1404.546145] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1404.546350] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1404.593359] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1404.601561] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1404.601745] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1414.242244] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1414.242377] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1414.289904] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1414.297907] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1414.298077] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1444.959437] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1444.959628] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1445.007084] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1445.015317] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1445.015428] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1464.548786] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1464.548919] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+[ 1464.595707] [drm:dpu_encoder_frame_done_timeout:2728] [dpu error]enc35 frame done timeout
+[ 1464.603766] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 80422840
+[ 1464.603946] [drm:dpu_kms_wait_for_commit_done:527] [dpu error]wait for commit done returned -110
+=== drm state ===
+总计 0
+lrwxrwxrwx 1 root root    0 10月 15 23:58 card1 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card1
+lrwxrwxrwx 1 root root    0 10月 15 23:58 card1-DSI-1 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card1/card1-DSI-1
+lrwxrwxrwx 1 root root    0 10月 15 23:58 card1-Writeback-1 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card1/card1-Writeback-1
+lrwxrwxrwx 1 root root    0 10月 15 23:58 renderD128 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/renderD128
+-r--r--r-- 1 root root 4096 12月 19 12:31 version
+/sys/class/drm/card1-DSI-1/status: connected
+/sys/class/drm/card1-Writeback-1/status: unknown
+/sys/class/drm/card1-DSI-1/enabled: enabled
+/sys/class/drm/card1-Writeback-1/enabled: disabled
+=== backlight ===
+backlight
+/sys/class/backlight/backlight/brightness: 3365
+/sys/class/backlight/backlight/actual_brightness: 3365
+/sys/class/backlight/backlight/bl_power: 0
+/sys/class/backlight/backlight/power/control: auto
+=== fb/console blank ===
+0
+4	4	1	7
+crw-rw---- 1 root video 29, 0 10月 15 23:58 /dev/fb0
+=== input devices (power key) ===
+N: Name="pm8941_pwrkey"
+H: Handlers=kbd event0 
+B: EV=3
+N: Name="pm8941_resin"
+H: Handlers=kbd event1 
+B: EV=3
+N: Name="novatek-nt36672c-touch"
+H: Handlers=event2 
+B: EV=b
+N: Name="qti-haptics"
+H: Handlers=event3 
+B: EV=200001
+N: Name="gpio-keys"
+H: Handlers=kbd event4 
+B: EV=3
+N: Name="Xiaomi Redmi Note 9 Pro 5G USB Offload Jack"
+H: Handlers=event5 
+B: EV=21
+N: Name="Xiaomi Redmi Note 9 Pro 5G Headset Jack"
+H: Handlers=kbd event6 
+B: EV=23
+=== processes (compositor/session) ===
+gnome-r+     628  0.0  0.2 593196 15944 ?        Ssl  12:15   0:00 /usr/libexec/gnome-remote-desktop-daemon --system
+gauguin      947  0.7  2.9 1300072 161292 tty7   Ssl+ 12:15   0:15 /usr/bin/phoc -S -C /usr/share/phosh/phoc.ini -E bash -lc 'exec gnome-session --disable-acceleration-check --session=phosh '
+gauguin     1032  0.0  0.3 311724 17092 tty7     Sl+  12:15   0:00 /usr/libexec/gnome-session-binary --disable-acceleration-check --session=phosh
+gauguin     1098  0.0  0.1 317916  9400 ?        Ssl  12:15   0:00 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+gauguin     1099  0.0  0.0  92192  4860 ?        Ssl  12:15   0:00 /usr/libexec/gnome-session-ctl --monitor
+gauguin     1127  0.0  0.3 607888 20684 ?        Ssl  12:15   0:00 /usr/libexec/gnome-session-binary --systemd-service --session=phosh
+gauguin     1230  0.0  0.1 237820  7192 ?        Sl   12:15   0:00 /usr/libexec/at-spi2-registryd --use-gnome-session
+=== DONE ===

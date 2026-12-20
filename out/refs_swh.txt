@@ -1,0 +1,53 @@
+=== hphl-swh / gnd-swh parsing ===
+/home/yao14/gauguin/los24/techpack/audio/include/asoc/wcd-mbhc-v2.h:550:	bool hphl_swh; /*track HPHL switch NC / NO */
+/home/yao14/gauguin/los24/techpack/audio/include/asoc/wcd-mbhc-v2.h:551:	bool gnd_swh; /*track GND switch NC / NO */
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-mbhc.c:560:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-mbhc.c:689:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-mbhc.c:746:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd934x/wcd934x-mbhc.c:631:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd934x/wcd934x-mbhc.c:762:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd934x/wcd934x-mbhc.c:816:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1405:	WCD_MBHC_REG_UPDATE_BITS(WCD_MBHC_HPHL_PLUG_TYPE, mbhc->hphl_swh);
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1406:	WCD_MBHC_REG_UPDATE_BITS(WCD_MBHC_GND_PLUG_TYPE, mbhc->gnd_swh);
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1742:	int gnd_swh = 0;
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1745:	const char *hph_switch = "qcom,msm-mbhc-hphl-swh";
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1746:	const char *gnd_switch = "qcom,msm-mbhc-gnd-swh";
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1759:	ret = of_property_read_u32(card->dev->of_node, gnd_switch, &gnd_swh);
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1799:	mbhc->hphl_swh = hph_swh;
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-mbhc-v2.c:1800:	mbhc->gnd_swh = gnd_swh;
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur-mbhc.c:593:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur-mbhc.c:663:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur-mbhc.c:724:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur-mbhc.c:761:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-mbhc.c:542:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-mbhc.c:679:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-mbhc.c:734:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-mbhc.c:771:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x-mbhc.c:542:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x-mbhc.c:686:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x-mbhc.c:741:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd937x/wcd937x-mbhc.c:778:	if (!mbhc->hphl_swh) {
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd9335.c:1860:	if (mbhc->hphl_swh)
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd9335.c:1994:	if (mbhc->hphl_swh)
+=== mainline wcd937x/mbhc swh ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:347:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:422:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:491:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:546:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:588:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:657:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:726:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:784:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:942:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:972:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1027:	switch (w->shift) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1045:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1073:	switch (micb_num) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1089:	switch (req) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1180:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1212:	switch (event) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1281:	switch (mode_val) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1495:	switch (micb_num) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1733:	if (wcd937x->mbhc_cfg.hphl_swh)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1862:	if (wcd937x->mbhc_cfg.hphl_swh)
+REFS_SWH_DONE

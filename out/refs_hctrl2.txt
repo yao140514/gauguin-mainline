@@ -1,0 +1,176 @@
+=== mainline enum SWRM_OFFSET ===
+181:	SWRM_OFFSET_DP_PORT_CTRL_BANK,
+182:	SWRM_OFFSET_DP_PORT_CTRL_2_BANK,
+183:	SWRM_OFFSET_DP_BLOCK_CTRL_1,
+184:	SWRM_OFFSET_DP_BLOCK_CTRL2_BANK,
+185:	SWRM_OFFSET_DP_PORT_HCTRL_BANK,
+186:	SWRM_OFFSET_DP_BLOCK_CTRL3_BANK,
+187:	SWRM_OFFSET_DP_SAMPLECTRL2_BANK,
+247:	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1124,
+248:	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1128,
+249:	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x112c,
+250:	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1130,
+251:	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1134,
+252:	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1138,
+253:	[SWRM_OFFSET_DP_SAMPLECTRL2_BANK]	= 0x113c,
+289:	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1124,
+290:	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1128,
+291:	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x112c,
+292:	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1130,
+293:	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1134,
+294:	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1138,
+295:	[SWRM_OFFSET_DP_SAMPLECTRL2_BANK]	= 0x113c,
+316:	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1224,
+317:	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1228,
+318:	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x122c,
+319:	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1230,
+320:	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1234,
+321:	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1238,
+322:	[SWRM_OFFSET_DP_SAMPLECTRL2_BANK]	= 0x123c,
+1064:	u32 offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL_1];
+1077:	int reg, offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_BANK];
+=== mainline layout arrays ===
+=== debugfs qualcomm-registers ===
+222:	int (*reg_read)(struct qcom_swrm_ctrl *ctrl, int reg, u32 *val);
+334:static int qcom_swrm_ahb_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
+374:static int qcom_swrm_cpu_reg_read(struct qcom_swrm_ctrl *ctrl, int reg,
+413:		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_STATUS],
+439:		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_STATUS],
+464:	ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_STATUS], &value);
+470:			ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_STATUS], &value);
+556:		ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_CMD_FIFO_RD_FIFO_ADDR],
+590:	ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &val);
+609:	ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &val);
+627:	ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &status);
+657:		ctrl->reg_read(ctrl, SWRM_ENUMERATOR_SLAVE_DEV_ID_1(i), &val1);
+660:		ctrl->reg_read(ctrl, SWRM_ENUMERATOR_SLAVE_DEV_ID_2(i), &val2);
+728:	ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_STATUS],
+752:				ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &slave_status);
+772:				ctrl->reg_read(ctrl,
+780:				ctrl->reg_read(ctrl,
+788:				ctrl->reg_read(ctrl,
+797:				ctrl->reg_read(ctrl,
+834:				ctrl->reg_read(ctrl,
+=== vendor 1320-1440 ===
+
+			if (mport->offset2 != SWR_INVALID_PARAM) {
+				reg[len] = SWRM_CMD_FIFO_WR_CMD;
+				val[len++] = SWR_REG_VAL_PACK(mport->offset2,
+						port_req->dev_num, 0x00,
+						SWRS_DP_OFFSET_CONTROL_2_BANK(
+							slv_id, bank));
+			}
+			if (mport->hstart != SWR_INVALID_PARAM
+				&& mport->hstop != SWR_INVALID_PARAM) {
+				hparams = (mport->hstart << 4) | mport->hstop;
+
+				reg[len] = SWRM_CMD_FIFO_WR_CMD;
+				val[len++] = SWR_REG_VAL_PACK(hparams,
+						port_req->dev_num, 0x00,
+						SWRS_DP_HCONTROL_BANK(slv_id,
+									bank));
+			}
+			if (mport->word_length != SWR_INVALID_PARAM) {
+				reg[len] = SWRM_CMD_FIFO_WR_CMD;
+				val[len++] =
+					SWR_REG_VAL_PACK(mport->word_length,
+						port_req->dev_num, 0x00,
+						SWRS_DP_BLOCK_CONTROL_1(slv_id));
+			}
+			if (mport->blk_pack_mode != SWR_INVALID_PARAM
+					&& swrm->master_id != MASTER_ID_WSA) {
+				reg[len] = SWRM_CMD_FIFO_WR_CMD;
+				val[len++] =
+					SWR_REG_VAL_PACK(mport->blk_pack_mode,
+					port_req->dev_num, 0x00,
+					SWRS_DP_BLOCK_CONTROL_3_BANK(slv_id,
+									bank));
+			}
+			if (mport->blk_grp_count != SWR_INVALID_PARAM) {
+				reg[len] = SWRM_CMD_FIFO_WR_CMD;
+				val[len++] =
+					 SWR_REG_VAL_PACK(mport->blk_grp_count,
+						port_req->dev_num, 0x00,
+						SWRS_DP_BLOCK_CONTROL_2_BANK(slv_id,
+									bank));
+			}
+			if (mport->lane_ctrl != SWR_INVALID_PARAM) {
+				reg[len] = SWRM_CMD_FIFO_WR_CMD;
+				val[len++] =
+					SWR_REG_VAL_PACK(mport->lane_ctrl,
+						port_req->dev_num, 0x00,
+						SWRS_DP_LANE_CONTROL_BANK(slv_id,
+									bank));
+			}
+			port_req->ch_en = port_req->req_ch;
+		}
+		value = ((mport->req_ch)
+				<< SWRM_DP_PORT_CTRL_EN_CHAN_SHFT);
+
+		if (mport->offset2 != SWR_INVALID_PARAM)
+			value |= ((mport->offset2)
+					<< SWRM_DP_PORT_CTRL_OFFSET2_SHFT);
+		value |= ((mport->offset1)
+				<< SWRM_DP_PORT_CTRL_OFFSET1_SHFT);
+		value |= mport->sinterval;
+
+
+		reg[len] = SWRM_DP_PORT_CTRL_BANK(i + 1, bank);
+		val[len++] = value;
+		dev_dbg(swrm->dev, "%s: mport :%d, reg: 0x%x, val: 0x%x\n",
+			__func__, i,
+			(SWRM_DP_PORT_CTRL_BANK(i + 1, bank)), value);
+
+		if (mport->lane_ctrl != SWR_INVALID_PARAM) {
+			reg[len] = SWRM_DP_PORT_CTRL_2_BANK(i + 1, bank);
+			val[len++] = mport->lane_ctrl;
+		}
+		if (mport->word_length != SWR_INVALID_PARAM) {
+			reg[len] = SWRM_DP_BLOCK_CTRL_1(i + 1);
+			val[len++] = mport->word_length;
+		}
+
+		if (mport->blk_grp_count != SWR_INVALID_PARAM) {
+			reg[len] = SWRM_DP_BLOCK_CTRL2_BANK(i + 1, bank);
+			val[len++] = mport->blk_grp_count;
+		}
+		if (mport->hstart != SWR_INVALID_PARAM
+				&& mport->hstop != SWR_INVALID_PARAM) {
+			reg[len] = SWRM_DP_PORT_HCTRL_BANK(i + 1, bank);
+			hparams = (mport->hstop << 4) | mport->hstart;
+			val[len++] = hparams;
+		} else {
+			reg[len] = SWRM_DP_PORT_HCTRL_BANK(i + 1, bank);
+			hparams = (SWR_HSTOP_MAX_VAL << 4) | SWR_HSTART_MIN_VAL;
+			val[len++] = hparams;
+		}
+		if (mport->blk_pack_mode != SWR_INVALID_PARAM) {
+			reg[len] = SWRM_DP_BLOCK_CTRL3_BANK(i + 1, bank);
+			val[len++] = mport->blk_pack_mode;
+		}
+		mport->ch_en = mport->req_ch;
+
+	}
+	swrm_reg_dump(swrm, reg, val, len, __func__);
+	swr_master_bulk_write(swrm, reg, val, len);
+}
+
+static void swrm_apply_port_config(struct swr_master *master)
+{
+	u8 bank;
+	struct swr_mstr_ctrl *swrm = swr_get_ctrl_data(master);
+
+	if (!swrm) {
+		pr_err("%s: Invalid handle to swr controller\n",
+			__func__);
+		return;
+	}
+
+	bank = get_inactive_bank_num(swrm);
+	dev_dbg(swrm->dev, "%s: enter bank: %d master_ports: %d\n",
+		__func__, bank, master->num_port);
+
+	if (!swrm->disable_div2_clk_switch)
+		swrm_cmd_fifo_wr_cmd(swrm, 0x01, 0xF, 0x00,
+				SWRS_SCP_HOST_CLK_DIV2_CTL_BANK(bank));
+REFS_HCTRL2_DONE

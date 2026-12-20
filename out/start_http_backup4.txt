@@ -1,0 +1,12 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Running as unit: pyhttp.service; invocation ID: dcc4ce58e3c84286913337d4b39d6e93
+active=active
+             └─4559 /usr/bin/python3 /tmp/pyhttp_dev.py 8899
+
+Oct 15 16:53:40 gauguin systemd[1]: Started pyhttp.service - /usr/bin/python3 /tmp/pyhttp_dev.py 8899.
+Oct 15 16:53:40 gauguin python3[4559]: serving on 0.0.0.0:8899
+4559 /usr/bin/python3 /tmp/pyhttp_dev.py 8899
+REMOTE_START_DONE
+--- probe from WSL ---
+PROBE status 200 len 134217728
+START4_DONE

@@ -1,0 +1,130 @@
+REG=/sys/kernel/debug/regmap/sdw:3:0:0217:010a:00:3-wcd937x_csr/registers
+=== cards ===
+ 0 [X5G            ]: sm7225 - Xiaomi Redmi Note 9 Pro 5G
+                      Xiaomi Redmi Note 9 Pro 5G
+=== dt cs35l41? ===
+=== dmesg tail ===
+[   12.473535] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[   12.473639] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.473744] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[   12.477216] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.477366] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[   12.477479] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.477592] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[   12.523111] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.523234] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xb8
+[   12.523328] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.523425] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x63
+[   12.524889] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=8,he=11,si=3,o1=0,o2=0,wl=1} params{hs=0,he=0}
+[   12.525015] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xb8
+[   12.525114] qcom-soundwire 3210000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=3,he=6,si=31,o1=0,o2=0,wl=7} params{hs=0,he=0}
+[   12.525212] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x63
+[   12.560669] wcd937x_codec audio-codec-0: clk already disabled
+[   12.636537] wcd937x_codec audio-codec-0: Impedance detect ramp error, c1=2, x1=0x0
+[   12.638857] wcd937x_codec audio-codec-0: Impedance detect ramp error, c1=2, x1=0x0
+[   12.641349] wcd937x_codec audio-codec-0: Impedance detect ramp error, c1=2, x1=0x0
+[   12.643852] wcd937x_codec audio-codec-0: Impedance detect ramp error, c1=2, x1=0x0
+=== HPH Mode ===
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=6
+=== pcm ===
+state: RUNNING
+hw_ptr      : 218400
+=== codec key regs ===
+codec 3001: 80
+codec 3008: 02
+codec 3009: 00
+codec 3082: 38
+codec 3083: ff
+codec 3084: 00
+codec 30a4: 4e
+codec 30b7: 77
+codec 30bf: 82
+codec 30d0: 83
+codec 30d1: 46
+codec 30d3: b4
+codec 30d6: b4
+codec 30dd: a8
+codec 3446: 55
+codec 3447: a9
+codec 344e: 0c
+codec 344f: 00
+codec 3450: 00
+codec 3451: 00
+codec 3452: 00
+codec 3465: 00
+codec 3466: 00
+=== classh/ana (regmap path guess) ===
+0-00
+0-01
+0-02
+0-04
+0-05
+100000.clock-controller
+1620000.interconnect
+16e0000.interconnect
+1700000.interconnect
+1740000.interconnect
+1f40000.hwlock
+3200000.rxmacro-rx_macro
+3220000.txmacro-tx_macro
+3370000.codec-va_macro
+3d90000.clock-controller
+88e7000.regulator
+9160000.interconnect
+9200000.system-cache-controller-llcc0_base
+9200000.system-cache-controller-llcc_broadcast_base
+9680000.interconnect
+aaf0000.clock-controller
+ad00000.clock-controller
+af00000.clock-controller
+c263000.thermal-sensor-srot
+c263000.thermal-sensor-tm
+c265000.thermal-sensor-srot
+c265000.thermal-sensor-tm
+sdw:3:0:0217:010a:00:3-wcd937x_csr
+=== master dp1 ===
+0x1124: 0x03
+0x1128: 0x01
+0x1134: 0x00
+0x1164: 0x03
+0x1174: 0x00
+=== slave DP1 ===
+DP1
+100	 0
+101	 0
+102	 0
+103	 1
+104	 0
+105	 0
+Bank0
+120	 0
+121	 0
+122	 3
+123	 0
+124	 0
+125	 0
+126	 0
+127	 0
+128	 1
+Bank1
+130	 0
+131	 0
+132	 3
+133	 0
+134	 0
+135	 0
+136	 0
+正在播放 WAVE '/tmp/hp.wav' : Signed 16 bit Little Endian, 频率48000Hz， Stereo
+aplay: pcm_write:2146: 写入错误：输入/输出错误
+=== DONE ===

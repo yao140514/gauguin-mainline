@@ -1,0 +1,47 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== phosh proc
+914 /usr/libexec/phosh
+1063 /usr/bin/phosh-osk-stub --allow-replacement
+719 /usr/bin/phoc -S -C /usr/share/phosh/phoc.ini -E bash -lc 'exec gnome-session --disable-acceleration-check --session=phosh '
+=== journal orient/sensor (boot)
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:08 gauguin hexagonrpcd[704]: Could not open /mnt/vendor/persist/sensors/registry/registry/../temp.json for writing: No such file or directory
+Oct 15 16:14:09 gauguin iio-sensor-prox[588]: Mount matrix provided by firmware is all 0, falling back to identity matrix!
+Oct 15 16:14:09 gauguin iio-sensor-prox[588]: Mount matrix provided by firmware is all 0, falling back to identity matrix!
+=== gsettings (gauguin)
+Schema “org.gnome.desktop.peripherals.touchscreen” is relocatable (path must be specified)
+sm.puri.phosh app-filter-mode ['adaptive']
+sm.puri.phosh automatic-high-contrast false
+sm.puri.phosh automatic-high-contrast-threshold uint32 500
+sm.puri.phosh enable-suspend false
+sm.puri.phosh favorites ['org.gnome.Calls.desktop', 'sm.puri.Chatty.desktop', 'org.gnome.Epiphany.desktop', 'org.gnome.Contacts.desktop']
+sm.puri.phosh force-adaptive @as []
+sm.puri.phosh osk-unfold-delay 1.0
+sm.puri.phosh shell-layout 'device'
+sm.puri.phosh wwan-backend 'modemmanager'
+=== iio log
+Oct 15 16:13:29 gauguin systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+Oct 15 16:13:29 gauguin systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+Oct 15 16:14:00 gauguin iio-sensor-prox[588]: 'registry' sensor timed out after 30s, is hexagonrpcd running?
+Oct 15 16:14:09 gauguin iio-sensor-prox[588]: Mount matrix provided by firmware is all 0, falling back to identity matrix!
+Oct 15 16:14:09 gauguin iio-sensor-prox[588]: Mount matrix provided by firmware is all 0, falling back to identity matrix!
+=== sensor state
+s "undefined"
+s "undefined"
+=== phoc

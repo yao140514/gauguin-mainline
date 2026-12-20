@@ -1,0 +1,66 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== nmcli general
+STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN    
+connected  full          enabled  enabled  enabled  enabled 
+=== nmcli device
+DEVICE         TYPE      STATE                   CONNECTION   
+wlan0          wifi      connected               ChinaNet-Yao 
+lo             loopback  connected (externally)  lo           
+qrtr0          gsm       disconnected            --           
+p2p-dev-wlan0  wifi-p2p  disconnected            --           
+usb0           ethernet  unmanaged               --           
+usb1           ethernet  unmanaged               --           
+qmapmux0.0     rmnet     unmanaged               --           
+=== NM conf.d
+/etc/NetworkManager/conf.d/99-unmanaged-usb.conf:[keyfile]
+/etc/NetworkManager/conf.d/99-unmanaged-usb.conf:unmanaged-devices=interface-name:usb0
+/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf:[connection]
+/etc/NetworkManager/conf.d/default-wifi-powersave-on.conf:wifi.powersave = 3
+=== NM connectivity/qmap logs
+Oct 15 16:13:30 gauguin NetworkManager[615]: <info>  [1792080810.0191] ifupdown: management mode: unmanaged
+Oct 15 16:13:31 gauguin NetworkManager[615]: <info>  [1792080811.2987] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', sys-iface-state: 'external')
+Oct 15 16:13:31 gauguin NetworkManager[615]: <info>  [1792080811.3266] modem-manager: ModemManager available
+Oct 15 16:13:35 gauguin NetworkManager[615]: <info>  [1792080815.6627] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')
+Oct 15 16:13:36 gauguin NetworkManager[615]: <info>  [1792080816.0790] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')
+Oct 15 16:13:36 gauguin NetworkManager[615]: <info>  [1792080816.0831] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', sys-iface-state: 'managed')
+Oct 15 16:13:36 gauguin NetworkManager[615]: <info>  [1792080816.0855] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.0194] device (wlan0): state change: disconnected -> prepare (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.0222] device (wlan0): state change: prepare -> config (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.0248] device (wlan0): state change: config -> need-auth (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.0294] device (wlan0): state change: need-auth -> prepare (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.0305] device (wlan0): state change: prepare -> config (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.2608] device (wlan0): state change: config -> ip-config (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.4495] device (wlan0): state change: ip-config -> ip-check (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.4566] device (wlan0): state change: ip-check -> secondaries (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:41 gauguin NetworkManager[615]: <info>  [1792080821.4574] device (wlan0): state change: secondaries -> activated (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:13:58 gauguin NetworkManager[615]: <info>  [1792080838.9183] device (qrtr0): state change: unmanaged -> unavailable (reason 'managed', sys-iface-state: 'external')
+Oct 15 16:13:58 gauguin NetworkManager[615]: <info>  [1792080838.9191] device (qrtr0): modem state 'enabling'
+Oct 15 16:13:58 gauguin NetworkManager[615]: <info>  [1792080838.9200] device (qrtr0): state change: unavailable -> disconnected (reason 'none', sys-iface-state: 'managed')
+Oct 15 16:14:01 gauguin NetworkManager[615]: <info>  [1792080841.8646] manager: (qmapmux0.0): new Generic device (/org/freedesktop/NetworkManager/Devices/7)
+=== route
+default via 192.168.0.1 dev wlan0 proto static metric 600 
+default via 10.128.61.12 dev qmapmux0.0 metric 700 
+10.128.61.8/29 dev qmapmux0.0 proto kernel scope link src 10.128.61.11 
+172.16.42.0/24 dev usb0 proto kernel scope link src 172.16.42.1 
+172.16.42.0/24 dev usb1 proto kernel scope link src 172.16.42.1 linkdown 
+192.168.0.0/24 dev wlan0 proto kernel scope link src 192.168.0.56 metric 600 
+192.168.137.0/24 dev usb0 proto kernel scope link src 192.168.137.2 
+192.168.137.0/24 dev usb1 proto kernel scope link src 192.168.137.2 linkdown 
+=== gsettings orientation-lock
+No such key “orientation-lock”
+org.gnome.desktop.peripherals.touchscreen output ['', '', '']
+=== phosh service/orient logs
+Oct 15 16:13:31 gauguin systemd[1]: Starting phosh.service - Phosh, a shell for mobile phones...
+Oct 15 16:13:31 gauguin (chvt)[683]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:13:31 gauguin (chvt)[683]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:13:31 gauguin (chvt)[683]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+Oct 15 16:13:32 gauguin systemd[1]: Started phosh.service - Phosh, a shell for mobile phones.
+Oct 15 16:13:32 gauguin (capsh)[719]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:13:32 gauguin (capsh)[719]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:13:32 gauguin (capsh)[719]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+=== iio claims
+Oct 15 16:13:29 gauguin systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+Oct 15 16:13:29 gauguin systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+Oct 15 16:14:00 gauguin iio-sensor-prox[588]: 'registry' sensor timed out after 30s, is hexagonrpcd running?
+Oct 15 16:14:09 gauguin iio-sensor-prox[588]: Mount matrix provided by firmware is all 0, falling back to identity matrix!
+Oct 15 16:14:09 gauguin iio-sensor-prox[588]: Mount matrix provided by firmware is all 0, falling back to identity matrix!

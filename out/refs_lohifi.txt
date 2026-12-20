@@ -1,0 +1,167 @@
+=== CLS_H enums (wcd-clsh-v2.h) ===
+32:	CLS_H_NORMAL = 0, /* Class-H Default */
+33:	CLS_H_HIFI, /* Class-H HiFi */
+34:	CLS_H_LP, /* Class-H Low Power */
+36:	CLS_H_LOHIFI, /* LoHIFI */
+37:	CLS_H_ULP, /* Ultra Low power */
+=== wcd-clsh-v2.c mode handling ===
+137:	if (mode == CLS_H_HIFI)
+150:	if (mode == CLS_H_HIFI || mode == CLS_H_LOHIFI ||
+165:	if (mode == CLS_H_HIFI)
+210:		if (mode == CLS_H_LOHIFI || mode == CLS_H_ULP ||
+211:			mode == CLS_H_HIFI || mode == CLS_H_LP)
+252:	case CLS_H_NORMAL:
+256:	case CLS_H_HIFI:
+259:	case CLS_H_LP:
+280:	case CLS_H_NORMAL:
+291:	case CLS_H_HIFI:
+296:	case CLS_H_LP:
+307:	if (mode != CLS_H_LP)
+323:	case CLS_H_NORMAL:
+327:	case CLS_H_ULP:
+331:	case CLS_H_HIFI:
+334:	case CLS_H_LP:
+335:	case CLS_H_LOHIFI:
+395:	if (mode == CLS_H_HIFI || mode == CLS_H_LOHIFI ||
+428:		if (mode == CLS_H_LOHIFI || mode == CLS_AB_LOHIFI) {
+504:		wcd_clsh_v3_set_flyback_mode(component, CLS_H_NORMAL);
+505:		wcd_clsh_v3_set_buck_mode(component, CLS_H_NORMAL);
+530:		wcd_clsh_set_flyback_mode(comp, CLS_H_NORMAL);
+531:		wcd_clsh_set_buck_mode(comp, CLS_H_NORMAL);
+532:		wcd_clsh_set_buck_regulator_mode(comp, CLS_H_NORMAL);
+541:	if (mode == CLS_H_NORMAL) {
+557:		wcd_clsh_v3_set_hph_mode(component, CLS_H_NORMAL);
+560:		wcd_clsh_v3_flyback_ctrl(component, ctrl, CLS_H_NORMAL, false);
+561:		wcd_clsh_v3_buck_ctrl(component, ctrl, CLS_H_NORMAL, false);
+562:		wcd_clsh_v3_force_iq_ctl(component, CLS_H_NORMAL, false);
+563:		wcd_clsh_v3_set_flyback_mode(component, CLS_H_NORMAL);
+564:		wcd_clsh_v3_set_buck_mode(component, CLS_H_NORMAL);
+573:	if (mode == CLS_H_NORMAL) {
+608:		wcd_clsh_v2_set_hph_mode(comp, CLS_H_NORMAL);
+618:		wcd_clsh_buck_ctrl(ctrl, CLS_H_NORMAL, false);
+619:		wcd_clsh_flyback_ctrl(ctrl, CLS_H_NORMAL, false);
+620:		wcd_clsh_set_flyback_mode(comp, CLS_H_NORMAL);
+621:		wcd_clsh_set_buck_mode(comp, CLS_H_NORMAL);
+622:		wcd_clsh_set_buck_regulator_mode(comp, CLS_H_NORMAL);
+631:	if (mode == CLS_H_NORMAL) {
+647:		wcd_clsh_v3_set_hph_mode(component, CLS_H_NORMAL);
+650:		wcd_clsh_v3_flyback_ctrl(component, ctrl, CLS_H_NORMAL, false);
+651:		wcd_clsh_v3_buck_ctrl(component, ctrl, CLS_H_NORMAL, false);
+652:		wcd_clsh_v3_force_iq_ctl(component, CLS_H_NORMAL, false);
+653:		wcd_clsh_v3_set_flyback_mode(component, CLS_H_NORMAL);
+654:		wcd_clsh_v3_set_buck_mode(component, CLS_H_NORMAL);
+663:	if (mode == CLS_H_NORMAL) {
+698:		wcd_clsh_v2_set_hph_mode(comp, CLS_H_NORMAL);
+708:		wcd_clsh_buck_ctrl(ctrl, CLS_H_NORMAL, false);
+709:		wcd_clsh_flyback_ctrl(ctrl, CLS_H_NORMAL, false);
+710:		wcd_clsh_set_flyback_mode(comp, CLS_H_NORMAL);
+711:		wcd_clsh_set_buck_mode(comp, CLS_H_NORMAL);
+712:		wcd_clsh_set_buck_regulator_mode(comp, CLS_H_NORMAL);
+731:		wcd_clsh_v3_set_hph_mode(component, CLS_H_NORMAL);
+734:		wcd_clsh_v3_flyback_ctrl(component, ctrl, CLS_H_NORMAL, false);
+735:		wcd_clsh_v3_buck_ctrl(component, ctrl, CLS_H_NORMAL, false);
+736:		wcd_clsh_v3_force_iq_ctl(component, CLS_H_NORMAL, false);
+737:		wcd_clsh_v3_set_flyback_mode(component, CLS_H_NORMAL);
+738:		wcd_clsh_v3_set_buck_mode(component, CLS_H_NORMAL);
+747:	if (mode != CLS_H_NORMAL) {
+772:		wcd_clsh_set_flyback_mode(comp, CLS_H_NORMAL);
+=== RX HPH Mode enum in wcd937x.c ===
+2075-	SOC_SINGLE_TLV("EAR_PA Volume", WCD937X_ANA_EAR_COMPANDER_CTL,
+2076-		       2, 0x10, 0, ear_pa_gain),
+2077:	SOC_ENUM_EXT("RX HPH Mode", rx_hph_mode_mux_enum,
+2078-		     wcd937x_rx_hph_mode_get, wcd937x_rx_hph_mode_put),
+2079-
+2080-	SOC_SINGLE_EXT("HPHL_COMP Switch", WCD937X_COMP_L, 0, 1, 0,
+2081-		       wcd937x_get_compander, wcd937x_set_compander),
+2082-	SOC_SINGLE_EXT("HPHR_COMP Switch", WCD937X_COMP_R, 1, 1, 0,
+2083-		       wcd937x_get_compander, wcd937x_set_compander),
+=== hph mode put/get ===
+99:	u32 hph_mode;
+345:	int hph_mode = wcd937x->hph_mode;
+362:		if (hph_mode == CLS_AB_HIFI || hph_mode == CLS_H_HIFI)
+366:		else if (hph_mode == CLS_H_LOHIFI)
+420:	int hph_mode = wcd937x->hph_mode;
+434:		if (hph_mode == CLS_AB_HIFI || hph_mode == CLS_H_HIFI)
+438:		else if (hph_mode == CLS_H_LOHIFI)
+489:	int hph_mode = wcd937x->hph_mode;
+501:		if (hph_mode == CLS_AB_HIFI || hph_mode == CLS_H_HIFI)
+505:		else if (hph_mode == CLS_H_LOHIFI)
+519:					hph_mode);
+523:		if (hph_mode == CLS_AB_HIFI || hph_mode == CLS_H_LOHIFI ||
+524:		    hph_mode == CLS_H_HIFI)
+544:	int hph_mode = wcd937x->hph_mode;
+564:					hph_mode);
+586:	int hph_mode = wcd937x->hph_mode;
+593:					hph_mode);
+614:		if (hph_mode == CLS_AB || hph_mode == CLS_AB_HIFI)
+642:					hph_mode);
+655:	int hph_mode = wcd937x->hph_mode;
+662:					hph_mode);
+682:		if (hph_mode == CLS_AB || hph_mode == CLS_AB_HIFI)
+710:					hph_mode);
+723:	int hph_mode = wcd937x->hph_mode;
+738:		if (hph_mode == CLS_AB || hph_mode == CLS_AB_HIFI)
+765:					hph_mode);
+782:	int hph_mode = wcd937x->hph_mode;
+805:		if (hph_mode == CLS_AB || hph_mode == CLS_AB_HIFI)
+830:					hph_mode);
+1259:static int wcd937x_rx_hph_mode_get(struct snd_kcontrol *kcontrol,
+=== wcd937x.c clsh mode usage ===
+517:					WCD_CLSH_EVENT_PRE_DAC,
+518:					WCD_CLSH_STATE_EAR,
+562:					WCD_CLSH_EVENT_PRE_DAC,
+563:					WCD_CLSH_STATE_AUX,
+591:					WCD_CLSH_EVENT_PRE_DAC,
+592:					WCD_CLSH_STATE_HPHR,
+640:					WCD_CLSH_EVENT_POST_PA,
+641:					WCD_CLSH_STATE_HPHR,
+660:					WCD_CLSH_EVENT_PRE_DAC,
+661:					WCD_CLSH_STATE_HPHL,
+708:					WCD_CLSH_EVENT_POST_PA,
+709:					WCD_CLSH_STATE_HPHL,
+763:					WCD_CLSH_EVENT_POST_PA,
+764:					WCD_CLSH_STATE_AUX,
+828:					WCD_CLSH_EVENT_POST_PA,
+829:					WCD_CLSH_STATE_EAR,
+=== vendor mixer xml CLS_H refs ===
+461:    <ctl name="RX HPH Mode" value="CLS_H_ULP" />
+3660:        <ctl name="RX HPH Mode" value="CLS_H_HIFI" />
+3665:        <ctl name="RX HPH Mode" value="CLS_H_LOHIFI" />
+3670:        <ctl name="RX HPH Mode" value="CLS_H_ULP" />
+3674:        <ctl name="RX HPH Mode" value="CLS_AB" />
+3720:        <ctl name="RX HPH Mode" value="CLS_H_ULP" />
+--- count ---
+4079 /home/yao14/gauguin/tmp/mixer_paths_lagoonqrd.xml
+=== wcd937x.c RX HPH mode related defines ===
+grep: /home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.o: binary file matches
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:366:		else if (hph_mode == CLS_H_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:438:		else if (hph_mode == CLS_H_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:505:		else if (hph_mode == CLS_H_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:523:		if (hph_mode == CLS_AB_HIFI || hph_mode == CLS_H_LOHIFI ||
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1286:	case CLS_H_LOHIFI:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:1400:	"CLS_H_LOHIFI", "CLS_H_ULP", "CLS_AB_LP", "CLS_AB_HIFI",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c.bak-txhctrl2:349:	{ WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI,		0x62 },
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c.bak-txhctrl2:704:	case WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd939x.h:392:#define WCD939X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI		   (0x3145)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c.bak-txhctrl:343:	{ WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI,		0x62 },
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c.bak-txhctrl:698:	case WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/lpass-rx-macro.c:459:	HPH_LOHIFI,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/lpass-rx-macro.c:733:	"ULP", "LOHIFI"
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c.bak-bank:313:	{ WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI,		0x62 },
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c.bak-bank:668:	case WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:324:	{ WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI,		0x62 },
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:679:	case WCD937X_RX_NEW_INT_HPH_RDAC_BIAS_LOHIFI:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:703:		if (hph_mode == CLS_H_LP || hph_mode == CLS_H_LOHIFI ||
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:731:			if (hph_mode == CLS_H_LP || hph_mode == CLS_H_LOHIFI ||
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:741:			hph_mode == CLS_AB_LP || hph_mode == CLS_AB_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:809:		if (hph_mode == CLS_H_LP || hph_mode == CLS_H_LOHIFI ||
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:836:			if (hph_mode == CLS_H_LP || hph_mode == CLS_H_LOHIFI ||
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:847:			hph_mode == CLS_AB_LP || hph_mode == CLS_AB_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:915:			hph_mode == CLS_AB_LP || hph_mode == CLS_AB_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:975:			hph_mode == CLS_AB_LP || hph_mode == CLS_AB_LOHIFI)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:1639:	"CLS_H_LOHIFI", "CLS_H_ULP", "CLS_H_INVALID_2", "CLS_AB_LP",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:1640:	"CLS_AB_LOHIFI",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:1644:	"CLS_H_INVALID", "CLS_H_HIFI", "CLS_H_LP", "CLS_AB", "CLS_H_LOHIFI",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd938x.c:1645:	"CLS_H_ULP", "CLS_AB_HIFI", "CLS_AB_LP", "CLS_AB_LOHIFI",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd939x.c:663:		if (hph_mode == CLS_H_LP || hph_mode == CLS_H_LOHIFI || hph_mode == CLS_H_ULP)
+REFS_LOHIFI_DONE

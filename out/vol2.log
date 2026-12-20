@@ -1,0 +1,80 @@
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=2
+numid=1250,iface=MIXER,name='RX_MACRO RX1 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=8,iface=MIXER,name='HPHL Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
+numid=9,iface=MIXER,name='HPHR Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
+numid=29,iface=MIXER,name='RX_RX1 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=124
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+numid=538,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+=== cget ===
+numid=8,iface=MIXER,name='HPHL Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
+numid=9,iface=MIXER,name='HPHR Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
+=== play ===
+=== pcm ===
+state: RUNNING
+owner_pid   : 4073
+trigger_time: 1861.902257037
+tstamp      : 0.000000000
+delay       : 24960
+avail       : 0
+avail_max   : 18720
+-----
+hw_ptr      : 237120
+appl_ptr    : 262080
+=== regs ===
+3008: c1
+3009: f4
+300a: 80
+30d3: b4
+30d6: b4
+30df: 20
+30e0: 20
+344e: 0c
+=== aplay ===
+正在播放 WAVE '/tmp/hp.wav' : Signed 16 bit Little Endian, 频率48000Hz， Stereo
+=== DONE ===

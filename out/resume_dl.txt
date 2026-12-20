@@ -1,0 +1,6 @@
+curl: (7) Failed to connect to 192.168.0.56 port 8899 after 22 ms: Connection refused
+userdata resume: size=0 time=0.022386s speed=0
+curl_rc=7
+-rwxrwxrwx 1 yao14 yao14 3078619136 Dec 19 20:48 userdata_ubuntu_1219c_20261219.img
+987315f9fbd1cc0c891dc16a4437c0fe2ff3f9d664373df5678ad246e4f5488d  userdata_ubuntu_1219c_20261219.img
+RESUME_DL_DONE

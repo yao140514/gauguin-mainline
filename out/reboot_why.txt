@@ -1,0 +1,61 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uptime ===
+ 16:58:51 up 3 min,  4 users,  load average: 0.72, 0.55, 0.24
+=== boots ===
+ -4 51d7c7d81b1d49e8bb1f568b74465d64 Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:32:36 UTC
+ -3 6a6ac931c97b45deb4bdbf73e0ee248e Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:36:34 UTC
+ -2 bd8cfa6e2da544fabbefb270bd155369 Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:38:37 UTC
+ -1 3e8c95646b814b1b882c674369e2802f Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:56:18 UTC
+  0 c77f4e53bce84691ab67e7d7c92028a7 Thu 2026-10-15 15:58:12 UTC Thu 2026-10-15 16:58:51 UTC
+=== previous boot tail ===
+Oct 15 16:55:44 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:45 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:46 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:47 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:48 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:49 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:50 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:51 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:52 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:53 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:54 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:55 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:56 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:57 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:58 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:59 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:00 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:01 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:02 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:03 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:04 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:05 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:06 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:07 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:08 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:09 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:10 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:11 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:12 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:13 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:14 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:15 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:16 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:17 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:18 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+=== services ===
+wdt-feed         active
+wpa-wlan0        inactive
+ssh              active
+NetworkManager   active
+=== current dmesg tail ===
+[  208.686324] watchdog: watchdog0: watchdog did not stop!
+[  209.221448] watchdog: watchdog0: watchdog did not stop!
+[  210.690643] watchdog: watchdog0: watchdog did not stop!
+[  211.225797] watchdog: watchdog0: watchdog did not stop!
+[  212.695767] watchdog: watchdog0: watchdog did not stop!
+[  213.230008] watchdog: watchdog0: watchdog did not stop!
+[  214.699666] watchdog: watchdog0: watchdog did not stop!
+[  215.233905] watchdog: watchdog0: watchdog did not stop!
+REMOTE_REBOOT_WHY_DONE
+RC=0

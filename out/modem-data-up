@@ -1,0 +1,44 @@
+#!/bin/bash
+# 等待 ModemManager 创建 modem 对象（开机 probe race 失败则重启 MM 重试）
+# -> 等 registered -> QMI simple-connect APN=ctnet -> 配置 qmapmux0.0 IP/路由(metric 700, WiFi 优先)
+found=""
+for round in 1 2 3 4; do
+    for i in $(seq 1 15); do
+        if mmcli -L 2>/dev/null | grep -q Modem; then found=1; break; fi
+        sleep 4
+    done
+    [ -n "$found" ] && break
+    echo "modem-data-up: no modem; restart ModemManager (round $round)"
+    systemctl restart ModemManager
+    sleep 12
+done
+if [ -z "$found" ]; then echo "modem-data-up: modem never appeared"; exit 1; fi
+M=$(mmcli -L 2>/dev/null | sed -n 's#.*/Modem/\([0-9][0-9]*\).*#\1#p' | head -1)
+if [ -z "$M" ]; then echo "modem-data-up: no modem id"; exit 1; fi
+for i in $(seq 1 45); do
+    st=$(mmcli -m "$M" 2>/dev/null | awk '/state:/{print $3; exit}')
+    case "$st" in
+        registered|connected|connecting) break;;
+    esac
+    sleep 4
+done
+OUT=$(mmcli -m "$M" --simple-connect='apn=ctnet' 2>&1)
+echo "simple-connect: $OUT"
+sleep 6
+B=$(mmcli -m "$M" --bearer=1 2>/dev/null)
+ADDR=$(printf '%s\n' "$B" | sed -n 's/.*address: *//p' | head -1)
+PREFIX=$(printf '%s\n' "$B" | sed -n 's/.*prefix: *//p' | head -1)
+GW=$(printf '%s\n' "$B" | sed -n 's/.*gateway: *//p' | head -1)
+echo "addr=$ADDR prefix=$PREFIX gw=$GW"
+if [ -n "$ADDR" ] && [ -n "$PREFIX" ]; then
+    ip link set qmapmux0.0 up 2>/dev/null
+    ip addr flush dev qmapmux0.0 2>/dev/null
+    ip addr add "$ADDR/$PREFIX" dev qmapmux0.0
+    ip link set qmapmux0.0 up
+    if [ -n "$GW" ]; then ip route replace default via "$GW" dev qmapmux0.0 metric 700; fi
+    echo "modem-data-up: done"
+else
+    echo "modem-data-up: no bearer address"
+    exit 2
+fi
+exit 0

@@ -1,0 +1,66 @@
+
+### 续20：麦克风 TX 录音调试 + 声音 RX 连带排查（2026-12-19 14:00~15:40，内核 #120~#132）
+
+**#121 boot-apps57-dbgswr**（out/patch_dbg_swr2.py）：qcom.c/wcd937x-sdw.c 加调试日志（SPA/SWRPE/SWRCMP/WCDHWP）。
+- 确认 TX 走完整 sdw_prepare/enable；EN_CHAN 曾置 0x3000101。
+- bus clash 根因之一：ADC3 Switch 默认 on（asound.state）→ ch_mask=3 (2ch) + port2 HCTRL=0x10(master)/0(slave) → clash。
+- 关 ADC3（ch_mask=1）无 clash，但 arecord 仍 EIO。strace：READI_FRAMES=-1 EIO = ALSA wait_for_avail 超时（ADSP 无数据）。
+
+**#122 boot-apps58-dapmdbg**（out/patch_dapm_dbg.py）：wcd937x DAPM 事件加 WCDFX 日志。
+- 证明录音期间 DAPM 上电正常（MIC BIAS3→ADC2 REQ→ADC2_MIXER→ADC2，ev=1/2），~0.2s 后因 EIO 下电（ev=8）。
+
+**上游参考对比**（sm8250-mtp / qcm6490-idp / kodiak.dtsi / vendor 4.19）：
+- 上游 swr2 pconfig hstart/hstop/word-length 全 0xff；sm8250-mtp `qcom,tx-port-mapping = <2 3 4 5>`。
+- qcm6490-idp wcd937x：`qcom,tx-port-mapping = <1 1 2 3>`（注释：TX Port2(ADC2,3)<=>SWR Port2）、`"TX SWR_ADC1","ADC2_OUTPUT"`；
+  kodiak swr1(TX) pconfig port1={si=1,o1=1,wl=0xff,lane=0}, port2={si=3,o1=0,wl=0,lane=1}, port3={si=3,o1=2,lane=0}。
+- vendor bengal tx_frame_params_default：si=3、o1=1/2、hstart/hstop=0xFF（→ vendor 写主控 HCTRL=0xF0，不写 slave）。
+- vendor swrm_switch_frame_shape 48k 模式：50 rows × 2 cols（ssp=(bus*2)/(50*2*4000)=48）；
+  但 vendor 的 swrm_slvdev_datapath_control（WCD 数据通路上电）把帧写成 **row=48(ROW=0) / col=16(COL=7) / SSP_PERIOD=0**，值 0x7。
+
+**#123 boot-apps59-txmap3**（out/patch_tx_map3.py）：tx-port-mapping=<2 3 4 5> + swr2 全 0xff。
+- 2ch bus clash 消失、EN_CHAN=0x3000001、但 EIO。周期轮询（out/tx_poll3.sh）：enable 后 master/slave CHANNELEN=3，HCTRL=0，offset1=0/offset2=0；仍有 underflow。
+
+**#124 boot-apps60-txlane**（out/patch_tx_lane0.py）：lane port3 1→0。hw_params 出现 bus clash、无 underflow、仍 EIO → 回退。
+
+**发现 wireplumber 每 ~5s 打开 controlC0/探测录音**（周期 underflow 噪声）；测试时 kill -STOP pipewire/wireplumber/pipewire-pulse 暂停（out/tx_clean_test.sh）。
+
+**#125 boot-apps61-txhctrl**（out/patch_tx_hctrl.py）：port3 o1=1、hstart=0/hstop=15（master HCTRL=0xF0）+ slave 手工写 HCTRL=0x0f。
+- 狂刷 bus clash（Reached MAX_RETRY on alert read）→ HCTRL=0xF0 且 slave 也写时冲突；仍 EIO。
+
+**#126 boot-apps62-txup**（out/patch_tx_upstream.py）：tx-port-mapping=<1 2 3 4> + swr2 恢复 upstream + 去掉 slave HCTRL 写入。port2+HCTRL=0 仍有 bus clash。
+
+**#127 boot-apps63-txref**（out/patch_tx_ref.py，重大对齐 qcm6490-idp/kodiak）：
+- swr2 port1: si=1,o1=1,o2=0,lane=0,hstart/hstop/wl=0xff；
+- `qcom,tx-port-mapping = <1 1 2 3>`（slave port2→master port1）；
+- audio-routing：`"TX SWR_ADC0","ADC1_OUTPUT"`、`"TX SWR_ADC1","ADC2_OUTPUT"`（删除 ADC2→SWR_ADC2/ADC3 两条）；
+- 去掉 wcd937x-sdw.c hw_params 的 CHANNELEN 双写补丁；
+- sm8250.c be_hw_params_fixup 不再强制 channels=2（允许 1ch 捕获）。
+- 结果：无 clash、无 underflow；master port1 EN_CHAN=0x3000101；仍 EIO。
+
+**#128 boot-apps64-q6dbg**（out/patch_q6afe_dbg.py）：
+- 修 q6afe.c `q6afe_cdc_dma_port_prepare` 缺 else（cfg->active_channels_mask 非 0 时 dma_cfg->active_channels_mask 未赋值=0）；
+- 加 Q6DMA/Q6PREP 日志：Q6DMA hw id=120 ch=2 mask=0、Q6DMA prep id=0xb037 dma=0x3、Q6PREP id=120 start_rc=0（AFE 端口启动正常）。
+- txmacro 寄存器 diff（录音中 vs idle）：仅 0x480(TX1_TX_PATH_CTL)=0x24（48k+CLK_EN）、0x484=0x50 变化；
+  录音中 txmacro: 0x000/4/8=1、0x0a4=0x0c、0x0c0-cc=0x0e、0x0d0/d4=0、0x108=2（SMIC MUX1→ADC1）、0x10c=1。时钟 lpass-tx-mclk/TX_CORE_MCLK/NPL/fsgen 均已投票。
+
+**#129 boot-apps65-q6log**（out/patch_q6log.py）：
+- q6asm-dai event_handler(pr_info Q6EV opcode)、trigger(Q6TRIG)、q6routing open/matrix、txmacro enable_dec(TXMDEC)；DTS `<&swr2 1>`→`<&swr2 0>`（对齐 sm8250-mtp）。
+- 结果：Q6RT open port=120 path=2(LIVE_REC) rate=48000 ch=2 bits=16；Q6RT matrix ret=250（=wait_event_timeout 剩余 jiffies，成功）；
+  Q6TRIG cmd=1 → Q6EV 0x1008=CMD_RUN_DONE；之后 0.18s **无 0x100a DATA_READ_DONE**；
+  EIO 后 trigger STOP → 才吐出 8 个 0x100a + 0x1004 CLOSE_DONE。→ ADSP capture 流 RUN 了但没有数据源。
+- 对比 RX 播放（#131 测）：aplay state RUNNING、hw_ptr 推进、Q6EV 0x1009 DATA_WRITE_DONE 每 ~130ms 稳定回调 → ADSP 播放流正常消费数据（RX 无声问题在 ADSP 下游 SWR/codec/模拟级）。
+
+**#130 boot-apps66-cols2**（out/patch_tx_cols2.py）：swrm_v1_5_data.default_cols 16→2（按 vendor switch_frame_shape 48k 模式 50x2/ssp=48）。
+- boot 日志 SWR-FRAME init row=50 col=2 ssp=48 val=0x2f0008；仍 EIO，无 DATA_READ_DONE；出现一次 Parity error detected。
+
+**#131 boot-apps67-hctrlf0**（out/patch_hctrl_f0.py）：qcom_swrm_compute_params 中 pcfg hstart/hstop 为 INVALID 时把 master transport hstart/hstop 设 INVALID → qcom_swrm_transport_params 走 else 写 HCTRL=0xF0（vendor 默认；上游因 params 初值 0 误写 0x00）。
+- 结果：无 parity/clash；RX 播放正常（见上）；TX 仍 EIO（同 #129：RUN_DONE 后无 READ_DONE，STOP 后 flush 8 个 READ_DONE）。
+- 结论：TX 缺的是 AFE port 0xB037 的硬件输入（txmacro AIF 无数据）；SWR 帧/配置或 WCD9370 TX 发送仍有问题。
+
+**#132（编译中，out/patch_frame48.py）**：按 vendor `swrm_slvdev_datapath_control` 的 WCD 帧：
+- swrm_v1_5_data：default_rows=48、default_cols=16；
+- `qcom_swrm_ssp_period()` 直接返回 1（SSP_PERIOD 字段写 0，即 FRAME_CTRL val=0x7）。
+
+**关键文件/脚本**：out/tx_log_test.sh、out/tx_rx_test131.sh、out/tx_ref_test.sh、out/tx_poll3.sh、out/tx_poll4.sh、out/txmacro_diff.sh、out/tx_clk.sh、out/tx_live3.sh、out/tx_clean_test.sh。
+**内核树改动累计**（7.3.7）：qcom.c（ssp/frame/hctrl/调试日志）、wcd937x.c（PDM_WD 等+WCDFX 日志）、wcd937x-sdw.c（ADC3 bit + WCDHWP 日志，CHANNELEN/HCTRL 补丁已移除）、sm8250.c（fixup 不强制 2ch）、q6afe.c（cdc_dma prepare else）、q6afe-dai.c（日志）、q6asm-dai.c（Q6EV/Q6TRIG 日志）、q6routing.c（Q6RT 日志）、lpass-tx-macro.c（TXMDEC 日志）、DTS（tx-port-mapping、audio-routing、swr2 pconfig、swr2 dai 0）。
+**提醒**：设备 /tmp 重启即清空；测试前 kill -STOP wireplumber/pipewire/pipewire-pulse 以免其周期探测干扰。

@@ -1,0 +1,5 @@
+=== device-side hashes ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== boot sha256 (sde55 first 128MiB) ===
+adfef3d187ff4672324b8b85e814147a93918c152734f9f6d5b72fa81fab02ad  -
+=== userdata sha256 (sda35 first 4831741952 bytes = 4608MiB) ===

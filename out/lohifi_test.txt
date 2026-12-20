@@ -1,0 +1,90 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== before: current values ===
+RX HPH Mode              : values=0
+RX_HPH PWR Mode          : values=0
+HPHL Switch              : values=off
+HPHR Switch              : values=off
+CLSH PA Switch           : values=off
+=== set LOHIFI headphones path ===
+  : values=5
+  : values=1
+=== after set: key values ===
+RX HPH Mode              : values=5
+RX_HPH PWR Mode          : values=1
+RX INT0 DEM MUX          : values=1
+HPHL Switch              : values=on
+HPHR Switch              : values=on
+=== gen wav (12s 440Hz 2ch 48k) ===
+wav ok
+-rw-r--r-- 1 root root 2304044 Oct 15 16:27 /tmp/lo.wav
+=== play 12s ===
+--- status ---
+state: RUNNING
+hw_ptr      : 93600
+--- codec regs ---
+3008: c1
+3009: fc
+30a4: 4e
+30d3: b4
+30d6: b4
+3408: 03
+3409: fb
+344e: 0c
+3465: 13
+3466: 13
+346c: 9f
+346f: 00
+--- rxmacro regs ---
+400: 00000024
+404: 00000048
+408: 00000065
+40c: 0000008f
+440: 00000009
+480: 00000024
+484: 00000048
+488: 00000065
+4c0: 00000009
+--- slave DP ---
+102	 0
+103	 1
+120	 3
+130	 0
+220	 0
+222	 0
+228	 0
+230	 0
+--- master port1/2 ---
+0x1124: 0x3000003
+0x1134: 0x00
+0x1164: 0x03
+0x1224: 0x00
+0x1234: 0x00
+--- 2nd sample status ---
+state: RUNNING
+hw_ptr      : 255840
+--- aplay ---
+Playing WAVE '/tmp/lo.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+--- dmesg ---
+[  884.201354] Q6EV op=0x1009 state=2
+[  884.331358] Q6EV op=0x1009 state=2
+[  884.461341] Q6EV op=0x1009 state=2
+[  884.591326] Q6EV op=0x1009 state=2
+[  884.721344] Q6EV op=0x1009 state=2
+[  884.851331] Q6EV op=0x1009 state=2
+[  884.981344] Q6EV op=0x1009 state=2
+[  885.111343] Q6EV op=0x1009 state=2
+[  885.241338] Q6EV op=0x1009 state=2
+[  885.371362] Q6EV op=0x1009 state=2
+[  885.501329] Q6EV op=0x1009 state=2
+[  885.631378] Q6EV op=0x1009 state=2
+[  885.761348] Q6EV op=0x1009 state=2
+[  885.891340] Q6EV op=0x1009 state=2
+[  886.021366] Q6EV op=0x1009 state=2
+[  886.151353] Q6EV op=0x1009 state=2
+[  886.281354] Q6EV op=0x1009 state=2
+[  886.411382] Q6EV op=0x1009 state=2
+[  886.411537] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[  886.421779] Q6EV op=0x1004 state=2
+LOHIFI_TEST_DONE
+RC=0

@@ -1,0 +1,176 @@
+=== ssh uname ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+7.3.7
+arm-smmu.disable_bypass=0 ignore_loglevel clk_ignore_unused pd_ignore_unused regulator_ignore_unused console=tty0 panic=0 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=75c853cf androidboot.cpuid=0xeb1f1658 androidboot.secureboot=1 androidboot.hwversion=1.9.0 androidboot.hwc=CN androidboot.hwlevel=MP androidboot.camera.config=0 androidboot.product.hardware.sku=pro androidboot.baseband=msm msm_drm.dsi_display0=qcom,mdss_dsi_j17_36_02_0a_dsc_video: msm_drm.panel_otp=0x46,0x36,0x32,0x01,0x4a,0x14,0x31,0x00,WpAndMaxlum:0x87,0x82,0x63 androidboot.dtb_idx=-1347440721 androidboot.ramdump=disable block2mtd.block2mtd=/dev/block/sda15,2097152 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=0 printk.always_kmsg_dump=1
+=== /proc/iomem ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+00100000-002effff : 100000.clock-controller clock-controller@100000
+00408000-00408fff : 408000.mailbox mailbox@408000
+00784000-00786fff : 784000.qfprom qfprom@784000
+00880000-00883fff : 880000.spi spi@880000
+00884000-00887fff : 884000.serial serial@884000
+008c0000-008c1fff : 8c0000.geniqup geniqup@8c0000
+00988000-0098bfff : 988000.i2c i2c@988000
+00990000-00993fff : 990000.i2c i2c@990000
+009c0000-009c1fff : 9c0000.geniqup geniqup@9c0000
+01620000-0163707f : 1620000.interconnect interconnect@1620000
+016e0000-016f507f : 16e0000.interconnect interconnect@16e0000
+01700000-0171f87f : 1700000.interconnect interconnect@1700000
+01740000-0175c0ff : 1740000.interconnect interconnect@1740000
+01d84000-01d86fff : 1d84000.ufshc std
+01d87000-01d87fff : 1d87000.phy phy@1d87000
+01d90000-01d97fff : 1d84000.ufshc ice
+01dc4000-01de7fff : 1dc4000.dma-controller dma-controller@1dc4000
+01f40000-01f7ffff : 1f40000.hwlock hwlock@1f40000
+03200000-03200fff : 3200000.rxmacro rxmacro@3200000
+03210000-03211fff : 3210000.soundwire soundwire@3210000
+03220000-03220fff : 3220000.txmacro txmacro@3220000
+03230000-03231fff : 3230000.soundwire soundwire@3230000
+03370000-03370fff : 3370000.codec codec@3370000
+033c0000-033dffff : 33c0000.pinctrl pinctrl@33c0000
+03550000-0355ffff : 33c0000.pinctrl pinctrl@33c0000
+03d40000-03d4ffff : 3d40000.iommu iommu@3d40000
+03d90000-03d98fff : 3d90000.clock-controller clock-controller@3d90000
+08804000-08804fff : 8804000.mmc mmc@8804000
+088e3000-088e33ff : 88e3000.phy phy@88e3000
+088e7000-088e7083 : 88e7000.regulator regulator@88e7000
+088e8000-088eafff : 88e8000.phy phy@88e8000
+090b6300-090b68ff : 90b6300.pmu pmu@90b6300
+090cd000-090cdfff : 90cd000.pmu pmu@90cd000
+09160000-091631ff : 9160000.interconnect interconnect@9160000
+09200000-0924ffff : 9200000.system-cache-controller llcc0_base
+09600000-0964ffff : 9200000.system-cache-controller llcc_broadcast_base
+09680000-096be1ff : 9680000.interconnect interconnect@9680000
+0a60c100-0a60ccff : a600000.usb usb@a600000
+0a6f8800-0a6f8bff : a6f8800.usb usb@a6f8800
+0aaf0000-0aafffff : aaf0000.clock-controller clock-controller@aaf0000
+0ad00000-0ad15fff : ad00000.clock-controller clock-controller@ad00000
+0ae00000-0ae00fff : ae00000.display-subsystem mdss
+0af00000-0af1ffff : af00000.clock-controller clock-controller@af00000
+0b290000-0b29ffff : 3d6a000.gmu gmu_pdc
+0b490000-0b49ffff : 3d6a000.gmu gmu_pdc_seq
+0c222000-0c222007 : c263000.thermal-sensor thermal-sensor@c263000
+0c223000-0c223007 : c265000.thermal-sensor thermal-sensor@c265000
+0c263000-0c2631fe : c263000.thermal-sensor thermal-sensor@c263000
+0c265000-0c2651fe : c265000.thermal-sensor thermal-sensor@c265000
+0c300000-0c300fff : c300000.power-management power-management@c300000
+0c40a000-0c42ffff : c440000.spmi cnfg
+0c600000-0e5fffff : c440000.spmi chnls
+0e600000-0e6fffff : c440000.spmi obsrvr
+0e700000-0e79ffff : c440000.spmi intr
+0f100000-0f3fffff : f100000.pinctrl pinctrl@f100000
+15000000-150fffff : 15000000.iommu iommu@15000000
+17a00000-17a0ffff : GICD
+17a60000-17b5ffff : GICR
+17c10000-17c10fff : 17c10000.watchdog watchdog@17c10000
+17c21000-17c21fff : arch_mem_timer
+18220000-1822ffff : 18200000.rsc drv-2
+18321000-18321fff : 18321000.interconnect interconnect@18321000
+18323000-18323fff : 18323000.cpufreq freq-domain0
+18325800-183267ff : 18323000.cpufreq freq-domain1
+80000000-805fffff : reserved
+80600000-806fffff : System RAM
+80700000-8087ffff : reserved
+80880000-808fefff : System RAM
+808ff000-828fffff : reserved
+82900000-85ffffff : System RAM
+86000000-8b715fff : reserved
+8b716000-8b7fffff : System RAM
+8b800000-9affffff : reserved
+9b000000-9fffffff : System RAM
+a0000000-a23fffff : reserved
+a2400000-bcbfffff : System RAM
+  a2480000-a48bffff : Kernel code
+  a48c0000-a501ffff : reserved
+  a5020000-a548ffff : Kernel data
+=== reserved-memory nodes ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+#address-cells
+#size-cells
+memory@80000000
+memory@80700000
+memory@80860000
+memory@808ff000
+memory@80900000
+memory@80b00000
+memory@86000000
+memory@86500000
+memory@86a00000
+memory@86f00000
+memory@88d00000
+memory@8b500000
+memory@8b700000
+memory@8b710000
+memory@8b800000
+memory@a0000000
+memory@a2300000
+memory@c0000000
+memory@f0d00000
+memory@ffb00000
+memory@ffbc0000
+memory@ffd00000
+name
+ramoops@ffc00000
+ranges
+rmtfs@efe01000
+=== find los24 dts ===
+ack
+backup_KernelSU_4.2.1_20261205
+backup_gauguin.config_20261205
+backup_out.config_20261205
+backup_out.config_before_419fix
+backup_repack_final_20261205
+build10.log
+build9.log
+build9b.log
+build_susfs.log
+build_susfs2.log
+build_susfs3.log
+dl
+edk2-msm
+fork-7.2
+fw.img
+gauguin-mainline-notes
+initramfs
+initramfs-build
+k419-src
+kernel
+kernel-integration.patch
+libssc
+lineage24
+linux-7.3.7
+linux-7.3.8
+los24
+los24-builtin
+los24-export
+mainline
+Android.mk
+AndroidKernel.mk
+Androidbp
+COPYING
+CREDITS
+Documentation
+Kbuild
+Kconfig
+KernelSU
+LICENSES
+Makefile
+actions
+al
+allwinner
+altera
+amd
+amlogic
+apm
+arm
+broadcom
+cavium
+exynos
+freescale
+hisilicon
+lg
+marvell
+mediatek
+nvidia
+qcom
+realtek

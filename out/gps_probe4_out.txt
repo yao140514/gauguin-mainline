@@ -1,0 +1,193 @@
+=== only enable gps-nmea ===
+error: couldn't setup location gathering: 'GDBus.Error:org.freedesktop.ModemManager1.Error.MobileEquipment.PhoneFailure: QMI protocol error: Couldn't enable location 'gps-nmea' gathering: Couldn't start GPS engine: QMI protocol error (46): 'GeneralError''
+  ------------------------
+  Location | capabilities: 3gpp-lac-ci, gps-raw, gps-nmea, agps-msa, agps-msb
+           |      enabled: 3gpp-lac-ci
+           |      signals: no
+  ------------------------
+  GPS      | refresh rate: 30 seconds
+=== disable all gps then try raw only ===
+successfully setup location gathering
+error: couldn't setup location gathering: 'GDBus.Error:org.freedesktop.ModemManager1.Error.MobileEquipment.PhoneFailure: QMI protocol error: Couldn't enable location 'gps-raw' gathering: Couldn't start GPS engine: QMI protocol error (46): 'GeneralError''
+=== partitions ===
+total 0
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 ALIGN_TO_128K_1 -> ../../sdd1
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 ALIGN_TO_128K_2 -> ../../sdf1
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 abl -> ../../sde37
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 ablbak -> ../../sde38
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 aop -> ../../sde20
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 aopbak -> ../../sde21
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 apdp -> ../../sde7
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 bk01 -> ../../sda4
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 bk02 -> ../../sda5
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 bk03 -> ../../sda6
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 bk04 -> ../../sda7
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk05 -> ../../sda10
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk06 -> ../../sda12
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk07 -> ../../sda14
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk08 -> ../../sda19
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk09 -> ../../sda22
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk19 -> ../../sda20
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bk40 -> ../../sde26
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 bluetooth -> ../../sde33
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 boot -> ../../sde55
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cache -> ../../sda30
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 catecontentfv -> ../../sde60
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 catefv -> ../../sde59
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cateloader -> ../../sde62
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 cdt -> ../../sdd2
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cmnlib -> ../../sde27
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cmnlib64 -> ../../sde29
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cmnlib64bak -> ../../sde30
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cmnlibbak -> ../../sde28
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 core_nhlos -> ../../sde57
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 cust -> ../../sda32
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 dbg -> ../../sda3
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 ddr -> ../../sdd3
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 devcfg -> ../../sde18
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 devcfgbak -> ../../sde19
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 devinfo -> ../../sda16
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 dip -> ../../sde34
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 dsp -> ../../sde47
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 dtbo -> ../../sde45
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 exaid -> ../../sda31
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 featenabler -> ../../sde13
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 featenablerbak -> ../../sde14
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 frp -> ../../sda9
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 fsc -> ../../sdf5
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 fsg -> ../../sdf4
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 gsort -> ../../sde44
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 hyp -> ../../sde42
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 hypbak -> ../../sde43
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 imagefv -> ../../sde53
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 imagefvbak -> ../../sde54
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 keymaster -> ../../sde31
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 keymasterbak -> ../../sde32
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 keystore -> ../../sda8
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 limits -> ../../sde11
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 limits-cdsp -> ../../sde12
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 logdump -> ../../sda25
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 logfs -> ../../sda13
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 logo -> ../../sde46
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 mdtp -> ../../sde49
+=== mount ===
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+tracefs /sys/kernel/tracing tracefs rw,nosuid,nodev,noexec,relatime 0 0
+=== /lib/firmware/qcom ===
+total 91508
+-rw-r--r-- 1 root    root       32768 Dec 12  2026 a619_gmu.bin
+-rw-r--r-- 1 root    root       32264 Dec 12  2026 a630_sqe.fw
+-rwxr-xr-x 1 root    root        1140 Dec 12  2026 adsp.b00
+-rwxr-xr-x 1 root    root        8200 Dec 12  2026 adsp.b01
+-rwxr-xr-x 1 root    root       85368 Dec 12  2026 adsp.b02
+-rwxr-xr-x 1 root    root      259072 Dec 12  2026 adsp.b03
+-rwxr-xr-x 1 root    root     2068812 Dec 12  2026 adsp.b04
+-rwxr-xr-x 1 root    root     2243124 Dec 12  2026 adsp.b05
+-rwxr-xr-x 1 root    root        3032 Dec 12  2026 adsp.b06
+-rwxr-xr-x 1 root    root       89934 Dec 12  2026 adsp.b07
+-rwxr-xr-x 1 root    root       28588 Dec 12  2026 adsp.b08
+-rwxr-xr-x 1 root    root        4868 Dec 12  2026 adsp.b09
+-rwxr-xr-x 1 root    root         260 Dec 12  2026 adsp.b10
+-rwxr-xr-x 1 root    root       88352 Dec 12  2026 adsp.b12
+-rwxr-xr-x 1 root    root       88360 Dec 12  2026 adsp.b13
+-rwxr-xr-x 1 root    root      466944 Dec 12  2026 adsp.b14
+-rwxr-xr-x 1 root    root     1886468 Dec 12  2026 adsp.b15
+-rwxr-xr-x 1 root    root       32776 Dec 12  2026 adsp.b16
+-rwxr-xr-x 1 root    root       14688 Dec 12  2026 adsp.b17
+-rwxr-xr-x 1 root    root       13648 Dec 12  2026 adsp.b18
+-rwxr-xr-x 1 root    root        1804 Dec 12  2026 adsp.b19
+-rwxr-xr-x 1 root    root       18819 Dec 12  2026 adsp.b20
+-rwxr-xr-x 1 root    root       50060 Dec 12  2026 adsp.b21
+-rwxr-xr-x 1 root    root      312516 Dec 12  2026 adsp.b22
+-rwxr-xr-x 1 root    root      437536 Dec 12  2026 adsp.b23
+-rwxr-xr-x 1 root    root         156 Dec 12  2026 adsp.b24
+-rwxr-xr-x 1 root    root     8436628 Dec 12  2026 adsp.b25
+-rwxr-xr-x 1 root    root      366168 Dec 12  2026 adsp.b26
+-rwxr-xr-x 1 root    root        3096 Dec 12  2026 adsp.b27
+-rwxr-xr-x 1 root    root     1513200 Dec 12  2026 adsp.b28
+-rwxr-xr-x 1 root    root      401172 Dec 12  2026 adsp.b29
+-rwxr-xr-x 1 root    root        1465 Dec 12  2026 adsp.b30
+-rwxr-xr-x 1 root    root       26572 Dec 12  2026 adsp.b31
+-rwxr-xr-x 1 root    root      202340 Dec 12  2026 adsp.b32
+-rwxr-xr-x 1 root    root        9340 Dec 12  2026 adsp.mdt
+-rwxr-xr-x 1 root    root        1172 Dec 12  2026 modem.b00
+-rwxr-xr-x 1 root    root        8248 Dec 12  2026 modem.b01
+-rwxr-xr-x 1 root    root       10296 Dec 12  2026 modem.b02
+-rwxr-xr-x 1 root    root        9272 Dec 12  2026 modem.b03
+ls: cannot access '/lib/firmware/qcom/gauguin': No such file or directory
+=== modem-start service ===
+[Unit]
+Description=Start Qualcomm adsp + modem (mpss) and retry WCN3990 WiFi
+After=local-fs.target rmtfs.service tqftpserv.service
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/modem-start
+TimeoutStartSec=180
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+=== MM journal last 40 ===
+Oct 16 03:14:43 gauguin ModemManager[1602]: <msg> [modem0] simple connect state (5/10): wait after enabled
+Oct 16 03:14:43 gauguin ModemManager[1602]: <wrn> [modem0] couldn't reload extended signal information: No way to load extended signal information
+Oct 16 03:14:43 gauguin ModemManager[1602]: <msg> [modem0] simple connect state (6/10): register
+Oct 16 03:14:44 gauguin ModemManager[1602]: <msg> [modem0] 3GPP registration state changed (searching -> registering)
+Oct 16 03:14:44 gauguin ModemManager[1602]: <msg> [modem0] 3GPP registration state changed (registering -> home)
+Oct 16 03:14:44 gauguin ModemManager[1602]: <msg> [modem0] state changed (searching -> registered)
+Oct 16 03:14:44 gauguin ModemManager[1602]: <msg> [modem0] 3GPP packet service state changed (detached -> attached)
+Oct 16 03:14:46 gauguin ModemManager[1602]: <msg> [modem0] simple connect state (7/10): wait to get packet service state attached
+Oct 16 03:14:46 gauguin ModemManager[1602]: <msg> [modem0] simple connect state (8/10): bearer
+Oct 16 03:14:46 gauguin ModemManager[1602]: <msg> [modem0] simple connect state (9/10): connect
+Oct 16 03:14:46 gauguin ModemManager[1602]: <msg> [modem0] state changed (registered -> connecting)
+Oct 16 03:14:46 gauguin ModemManager[1602]: <msg> [modem0/bearer0] net link qmapmux0.0 created (mux id 1)
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0] QMI IPv4 Settings:
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     address: 10.19.199.41/30
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     gateway: 10.19.199.42
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     DNS #1: 222.246.129.81
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     DNS #2: 59.51.78.211
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]        MTU: 1410
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0] QMI IPv6 Settings:
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     address: 240e:469:280:3da6:606c:3305:e916:a325/64
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     gateway: 240e:469:280:3da6:7d8e:bda4:6f82:6621/64
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     DNS #1: 240e:50:c800::210
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]     DNS #2: 240e:50:5000::80
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0/bearer0]        MTU: 1432
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0] state changed (connecting -> connected)
+Oct 16 03:14:48 gauguin ModemManager[1602]: <msg> [modem0] simple connect state (10/10): all done
+Oct 16 03:14:52 gauguin ModemManager[1602]: <wrn> [modem0] network reject indication received
+Oct 16 03:14:52 gauguin ModemManager[1602]: <wrn> [modem0]   service domain: cs
+Oct 16 03:14:52 gauguin ModemManager[1602]: <wrn> [modem0]   radio interface: lte
+Oct 16 03:14:52 gauguin ModemManager[1602]: <wrn> [modem0]   reject cause: cs-domain-not-available
+Oct 16 03:14:52 gauguin ModemManager[1602]: <wrn> [modem0]   mcc: 460
+Oct 16 03:14:52 gauguin ModemManager[1602]: <wrn> [modem0]   mnc: 11
+Oct 16 03:16:57 gauguin ModemManager[1602]: <wrn> [modem0] unexpected LTE system info: domain valid yes, domain unknown, service status available
+Oct 16 03:16:57 gauguin ModemManager[1602]: <msg> [modem0] 3GPP registration state changed (home -> searching)
+Oct 16 03:16:57 gauguin ModemManager[1602]: <msg> [modem0] 3GPP packet service state changed (attached -> detached)
+Oct 16 03:16:57 gauguin ModemManager[1602]: <msg> [modem0] 3GPP registration state changed (searching -> registering)
+Oct 16 03:16:57 gauguin ModemManager[1602]: <msg> [modem0] 3GPP registration state changed (registering -> home)
+Oct 16 03:17:15 gauguin ModemManager[1602]: <wrn> [modem0] couldn't setup required NMEA traces: Operation timed out
+Oct 16 03:18:41 gauguin ModemManager[1602]: <wrn> [modem0] couldn't setup required NMEA traces: Operation timed out
+Oct 16 03:18:53 gauguin ModemManager[1602]: <wrn> [modem0] couldn't setup required NMEA traces: Operation timed out
+=== MM conf ===
+ls: cannot access '/etc/ModemManager/ModemManager.conf.d/': No such file or directory
+ls: cannot access '/etc/ModemManager/conf.d/': No such file or directory
+=== rmtfs service ===
+# /etc/systemd/system/rmtfs.service
+[Unit]
+Description=Qualcomm rmtfs (modem EFS proxy, partition mode)
+After=local-fs.target
+Before=modem-start.service
+
+[Service]
+Type=simple
+# -P: 直接用 /dev/disk/by-partlabel 下的分区（modemst1/modemst2/fsc/fsg）
+# -s: 启用 mss rproc 的 sync
+ExecStart=/usr/bin/rmtfs -s -P
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+=== DONE ===

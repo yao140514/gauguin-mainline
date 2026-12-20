@@ -1,0 +1,34 @@
+=== enable qmi-loc-gan ===
+active
+Oct 16 04:14:23 gauguin systemd[1]: Started qmi-loc-gan.service - Qualcomm QMI LOC GNSS daemon (gauguin mainline GPS).
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] starting (node 0 LOC, session 0)
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] LOC client created: ClientLoc
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] calling set_nmea_types
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] set_nmea_types OK
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] register_events OK
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] calling loc start
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] GNSS engine STARTED (session 0)
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] position-report status=7 lat=None lon=None valid=False
+{"ts": 1792124063.1539116, "session_id": 0, "session_status": 7, "valid": false, "latitude": null, "longitude": null, "altitude": null, "speed": null, "heading": null, "accuracy": null, "utc": null, "sats_used": null, "fix_count": null}
+=== normalize MM drop-in (no --debug) ===
+=== after MM restart ===
+active
+active
+modem ready after 0 s
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+           |                   state: [32mconnected[0m
+           |             power state: on
+           |             access tech: lte
+           |          signal quality: 57% (recent)
+           |    packet service state: attached
+Oct 16 04:14:23 gauguin systemd[1]: Started qmi-loc-gan.service - Qualcomm QMI LOC GNSS daemon (gauguin mainline GPS).
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] starting (node 0 LOC, session 0)
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] LOC client created: ClientLoc
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] calling set_nmea_types
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] set_nmea_types OK
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] register_events OK
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] calling loc start
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] GNSS engine STARTED (session 0)
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] position-report status=7 lat=None lon=None valid=False
+{"ts": 1792124063.1539116, "session_id": 0, "session_status": 7, "valid": false, "latitude": null, "longitude": null, "altitude": null, "speed": null, "heading": null, "accuracy": null, "utc": null, "sats_used": null, "fix_count": null}
+=== DONE ===

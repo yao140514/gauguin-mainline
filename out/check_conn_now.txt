@@ -1,0 +1,64 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== date ===
+Thu Oct 15 16:25:03 UTC 2026
+=== nmcli general ===
+STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN    
+connected  full          enabled  enabled  enabled  enabled 
+=== connectivity ===
+full
+=== devices ===
+DEVICE         TYPE      STATE                   CONNECTION   
+wlan0          wifi      connected               ChinaNet-Yao 
+qrtr0          gsm       connected               ctnet        
+lo             loopback  connected (externally)  lo           
+p2p-dev-wlan0  wifi-p2p  disconnected            --           
+usb0           ethernet  unmanaged               --           
+usb1           ethernet  unmanaged               --           
+qmapmux0.0     rmnet     unmanaged               --           
+=== active cons ===
+NAME          UUID                                  TYPE      DEVICE  STATE     
+ChinaNet-Yao  8a1f4b8e-2a3c-4d5e-9f6a-7b8c9d0e1f2a  wifi      wlan0   activated 
+ctnet         1970534d-807a-4f66-b624-5fc3e3bb37cd  gsm       qrtr0   activated 
+lo            4ef13ef9-a974-4c6b-8b5b-0816b24b1a79  loopback  lo      activated 
+=== qrtr0 detail ===
+GENERAL.STATE:                          100 (connected)
+GENERAL.CONNECTION:                     ctnet
+IP4.ADDRESS[1]:                         10.128.61.11/29
+IP6.ADDRESS[1]:                         240e:469:20a:40d6:100f:790c:9fcc:abf5/64
+=== qmapmux addr/route ===
+qmapmux0.0@rmnet_ipa0 UNKNOWN        10.128.61.11/29 240e:469:20a:40d6:100f:790c:9fcc:abf5/64 
+default via 192.168.0.1 dev wlan0 proto static metric 600 
+default via 10.128.61.12 dev qmapmux0.0 proto static metric 700 
+10.128.61.8/29 dev qmapmux0.0 proto kernel scope link src 10.128.61.11 metric 700 
+172.16.42.0/24 dev usb0 proto kernel scope link src 172.16.42.1 
+172.16.42.0/24 dev usb1 proto kernel scope link src 172.16.42.1 linkdown 
+192.168.0.0/24 dev wlan0 proto kernel scope link src 192.168.0.56 metric 600 
+192.168.137.0/24 dev usb0 proto kernel scope link src 192.168.137.2 
+192.168.137.0/24 dev usb1 proto kernel scope link src 192.168.137.2 linkdown 
+=== modem ===
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+           |                   state: [32mconnected[0m
+           |             power state: on
+           |          signal quality: 60% (recent)
+           |             operator id: 46011
+           |           operator name: CHN-CT
+           |            registration: home
+           |    packet service state: attached
+=== phosh ===
+active
+active
+active
+b true
+s "undefined"
+=== phosh journal tail ===
+Oct 15 16:13:31 gauguin systemd[1]: Starting phosh.service - Phosh, a shell for mobile phones...
+Oct 15 16:13:31 gauguin (chvt)[683]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:13:31 gauguin (chvt)[683]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:13:31 gauguin (chvt)[683]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+Oct 15 16:13:32 gauguin systemd[1]: Started phosh.service - Phosh, a shell for mobile phones.
+Oct 15 16:13:32 gauguin (capsh)[719]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:13:32 gauguin (capsh)[719]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:13:32 gauguin (capsh)[719]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+=== ConnectivityCheck ===
+CHECK_DONE
+RC=0

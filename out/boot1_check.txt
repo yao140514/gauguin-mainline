@@ -1,0 +1,55 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== boot -1 errors (priority <=4) ===
+Oct 15 16:55:54 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:55 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:56 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:57 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:58 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:55:59 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:00 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:01 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:02 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:03 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:04 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:05 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:06 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:07 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:08 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:09 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:10 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:11 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:12 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:13 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:14 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:15 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:16 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:17 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+Oct 15 16:56:18 gauguin kernel: watchdog: watchdog0: watchdog did not stop!
+=== boot -1 kernel errors ===
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+Oct 15 16:38:14 gauguin kernel: q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+Oct 15 16:38:14 gauguin kernel: q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+Oct 15 16:38:14 gauguin kernel: q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+Oct 15 16:38:14 gauguin kernel: q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: cmd = 0x100e5 returned error = 0x1
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: DSP returned error[1]
+Oct 15 16:38:14 gauguin kernel: qcom-q6afe aprsvc:service:4:4: AFE enable for port 0xb030 failed -22
+Oct 15 16:38:14 gauguin kernel: q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+Oct 15 16:38:16 gauguin kernel: ath10k_snoc 18800000.wifi: kconfig debug 1 debugfs 0 tracing 0 dfs 0 testmode 0
+=== boot -1 wdt-feed ===
+Oct 15 16:38:09 gauguin systemd[1]: Started wdt-feed.service - Hardware watchdog feeder.
+=== current mem ===
+               total        used        free      shared  buff/cache   available
+Mem:            5390         834        4054         207         862        4556
+Swap:              0           0           0
+REMOTE_BOOT1_DONE

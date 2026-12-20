@@ -1,0 +1,94 @@
+=== /etc entries matching gps/gnss/loc/xtra/supl ===
+    476  100644 (1)      0      0    5753  1-Jan-2009 08:00 gnss_antenna_info.conf
+    478  100644 (1)      0      0   11864  1-Jan-2009 08:00 gps.conf
+    566  100644 (1)      0      0    7951  1-Jan-2009 08:00 izat.conf
+=== /etc/init entries matching gnss/gps/loc ===
+    490  100644 (1)      0      0     149  1-Jan-2009 08:00 android.hardware.gnss@2.1-service-qti.rc
+    547  100644 (1)      0      0     236  1-Jan-2009 08:00 vendor.qti.hardware.display.allocator-service.rc
+=== /etc/xml ===
+    333  100644 (1)      0      0    3975  1-Jan-2009 08:00 HapticsPolicy.xml
+    334  100644 (1)      0      0    4191  1-Jan-2009 08:00 IPACM_cfg.xml
+    335  100644 (1)      0      0   107684  1-Jan-2009 08:00 NOTICE.xml.gz
+    368  100644 (1)      0      0    7826  1-Jan-2009 08:00 audio_effects.xml
+    370  100644 (1)      0      0   53478  1-Jan-2009 08:00 audio_platform_info.xml
+    371  100644 (1)      0      0   40738  1-Jan-2009 08:00 audio_platform_info_intcodec.xml
+    372  100644 (1)      0      0   30841  1-Jan-2009 08:00 audio_policy_configuration.xml
+    373  100644 (1)      0      0   13583  1-Jan-2009 08:00 audio_policy_volumes.xml
+    374  100644 (1)      0      0    2099  1-Jan-2009 08:00 bluetooth_audio_policy_configuration_7_0.xml
+    468  100644 (1)      0      0    5643  1-Jan-2009 08:00 default_volume_tables.xml
+    469  100644 (1)      0      0     539  1-Jan-2009 08:00 elliptic_sensor.xml
+    470  100644 (1)      0      0    2526  1-Jan-2009 08:00 excluded-input-devices.xml
+    477  100644 (1)      0      0    2129  1-Jan-2009 08:00 gpfspath_oem_config.xml
+    571  100644 (1)      0      0    1758  1-Jan-2009 08:00 ltm_config_xiaomi_36_02_0a_video_mode_dsc_dsi_panel.xml
+    572  100644 (1)      0      0    1758  1-Jan-2009 08:00 ltm_config_xiaomi_42_02_0b_video_mode_dsc_dsi_panel.xml
+    573  100644 (1)      0      0   25463  1-Jan-2009 08:00 media_codecs_c2.xml
+    574  100644 (1)      0      0    5597  1-Jan-2009 08:00 media_codecs_performance.xml
+    575  100644 (1)      0      0   14672  1-Jan-2009 08:00 media_codecs_performance_c2.xml
+    578  100644 (1)      0      0   42973  1-Jan-2009 08:00 media_profiles_vendor.xml
+    579  100644 (1)      0      0   147450  1-Jan-2009 08:00 mixer_paths_lagoonqrd.xml
+    580  100644 (1)      0      0    3587  1-Jan-2009 08:00 mixer_paths_overlay_dynamic.xml
+    581  100644 (1)      0      0   39220  1-Jan-2009 08:00 mixer_paths_overlay_static.xml
+    638  100644 (1)      0      0   16392162  1-Jan-2009 08:00 qdcm_calib_data_xiaomi_36_02_0a_video_mode_dsc_dsi_panel.xml
+    639  100644 (1)      0      0   16392466  1-Jan-2009 08:00 qdcm_calib_data_xiaomi_42_02_0b_video_mode_dsc_dsi_panel.xml
+    640  100644 (1)      0      0    2105  1-Jan-2009 08:00 r_submix_audio_policy_configuration.xml
+    722  100644 (1)      0      0   13627  1-Jan-2009 08:00 sound_trigger_mixer_paths_lagoonqrd.xml
+    723  100644 (1)      0      0   34597  1-Jan-2009 08:00 sound_trigger_platform_info.xml
+=== /bin & /etc/... gnss service ===
+     38  120755 (7)      0   2000      13  1-Jan-2009 08:00 blockdev
+     78  120755 (7)      0   2000      13  1-Jan-2009 08:00 fallocate
+     84  120755 (7)      0   2000      13  1-Jan-2009 08:00 flock
+    147  120755 (7)      0   2000      13  1-Jan-2009 08:00 hwclock
+    176  100755 (1)   1021   1021   94368  1-Jan-2009 08:00 loc_launcher
+   1439  100644 (1)      0      0   340976  1-Jan-2009 08:00 android.hardware.gnss@2.1-impl-qti.so
+   1459  100644 (1)      0      0   558792  1-Jan-2009 08:00 vendor.qti.gnss@4.3-impl.so
+=== /etc/permissions ===
+    596  100644 (1)      0      0     885  1-Jan-2009 08:00 android.hardware.location.gps.xml
+=== /data ===
+      2   40755 (2)      0   2000    4096  1-Jan-2009 08:00 .
+      2   40755 (2)      0   2000    4096  1-Jan-2009 08:00 ..
+     11   40700 (2)      0      0   16384  1-Jan-2009 08:00 lost+found
+     12   40755 (2)      0   2000    4096  1-Jan-2009 08:00 app
+     26   40751 (2)      0   2000    8192  1-Jan-2009 08:00 bin
+    329   40755 (2)      0   2000    4096  1-Jan-2009 08:00 bt_firmware
+    330  100600 (1)      0      0   11224  1-Jan-2009 08:00 build.prop
+    331   40755 (2)      0   2000    4096  1-Jan-2009 08:00 dsp
+    332   40755 (2)      0   2000    4096  1-Jan-2009 08:00 etc
+    785   40755 (2)      0   2000    4096  1-Jan-2009 08:00 firmware
+    829   40755 (2)      0   2000    4096  1-Jan-2009 08:00 firmware_mnt
+    830   40755 (2)      0   2000   12288  1-Jan-2009 08:00 lib
+   1168   40755 (2)      0   2000   24576  1-Jan-2009 08:00 lib64
+   1994  100644 (1)      0      0   13238  1-Jan-2009 08:00 libnfc-nxp_RF.conf
+   1995  120644 (7)      0      0       4  1-Jan-2009 08:00 odm
+   1996   40755 (2)      0   2000    4096  1-Jan-2009 08:00 odm_dlkm
+   1999   40755 (2)      0   2000    4096  1-Jan-2009 08:00 overlay
+   2012   40755 (2)      0   2000    4096  1-Jan-2009 08:00 radio
+   2024   40755 (2)      0   2000    4096  1-Jan-2009 08:00 rfs
+   2154   40755 (2)      0   2000    4096  1-Jan-2009 08:00 vendor_dlkm
+
+DONE
+#####
+=== partitions (persist/modemst/fsg/fsc/misc) ===
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 fsc -> ../../sdf5
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 fsg -> ../../sdf4
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 misc -> ../../sda11
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 modem -> ../../sde48
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 modemst1 -> ../../sdf2
+lrwxrwxrwx 1 root root 10 Oct 16 03:13 modemst2 -> ../../sdf3
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 oem_misc1 -> ../../sda17
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 persist -> ../../sda23
+lrwxrwxrwx 1 root root 11 Oct 16 03:13 persistbak -> ../../sda24
+=== stop ModemManager ===
+inactive
+=== loc get-operation-mode ===
+Successfully retrieved operation mode: standalone
+=== loc get-nmea-types ===
+Successfully retrieved NMEA types: none
+=== loc get-engine-lock ===
+error: couldn't get engine lock: missing
+=== loc start standalone + report ===
+error: too many LOC actions requested
+=== loc stop ===
+[qrtr://0/] Successfully stopped location tracking (session id 0)
+=== start ModemManager ===
+active
+=== DONE ===

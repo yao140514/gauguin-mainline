@@ -1,0 +1,4 @@
+
+/sys/kernel/config/usb_gadget/g1 # [6ndd if=/dev/sda35 bs=1 skip=1024 count=1024 2>
+/dev/null | od -An -tx1 -v; echo ===SB2_DONE
+

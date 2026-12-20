@@ -1,0 +1,19 @@
+=== LOS files sha256 ===
+19305fd0e4ba5274af87f7512e8367146ca780c86a1ac02cd011f7c5879da579  /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/los-boot-20261219.img
+eb1ffb3414696598d69333f99053043768dd92a74cfae182e73dccc0a6b1c94c  /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/los-dtbo-20261219.img
+=== file types ===
+/mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/los-boot-20261219.img: Android bootimg, kernel (0x8000), ramdisk (0x1000000), page size: 4096, cmdline (androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 android)
+/mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/los-dtbo-20261219.img: data
+=== device partitions ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+├─sda29        134217728 part recovery
+├─sda30        402653184 part cache
+└─sda35     114919714816 part userdata
+├─sde45         33554432 part dtbo
+├─sde55        134217728 part boot
+--- by-partlabel ---
+lrwxrwxrwx 1 root root   11 Oct 15 16:55 boot -> ../../sde55
+lrwxrwxrwx 1 root root   11 Oct 15 15:58 dtbo -> ../../sde45
+lrwxrwxrwx 1 root root   11 Oct 15 15:58 userdata -> ../../sda35
+REMOTE_CHK_PARTS_DONE
+CHK_LOS_FILES_DONE

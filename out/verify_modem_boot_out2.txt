@@ -1,0 +1,27 @@
+SSH_BACK try=3
+=== uptime
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+348.96 2657.01
+=== svc
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+active
+=== mm state
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+           |                   state: [32mconnected[0m
+           |             power state: on
+           |             access tech: lte
+           |           operator name: CHN-CT
+           |    packet service state: attached
+=== qmapmux
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+qmapmux0.0@rmnet_ipa0 UNKNOWN        10.128.61.11/29 
+=== route
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+default via 192.168.0.1 dev wlan0 proto static metric 600 
+default via 10.128.61.12 dev qmapmux0.0 metric 700 
+10.128.61.8/29 dev qmapmux0.0 proto kernel scope link src 10.128.61.11 
+=== ping
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+2 packets transmitted, 0 received, 100% packet loss, time 1027ms
+
+VERIFY_MODEM_BOOT_DONE

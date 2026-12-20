@@ -1,0 +1,163 @@
+=== cards/pcms ===
+ 0 [X5G            ]: sm7225 - Xiaomi Redmi Note 9 Pro 5G
+                      Xiaomi Redmi Note 9 Pro 5G
+**** List of PLAYBACK Hardware Devices ****
+card 0: X5G [Xiaomi Redmi Note 9 Pro 5G], device 0: MultiMedia1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== debugfs ===
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+asoc
+bdi
+binder
+block
+bluetooth
+cec
+clear_warn_once
+clk
+cmd-db
+debug_enabled
+devfreq
+device_component
+devices_deferred
+dma_buf
+dma_pools
+dmaengine
+dri
+dynamic_debug
+energy_model
+extfrag
+f2fs
+fault_around_bytes
+gpio
+hid
+i2c
+ieee80211
+iio
+interconnect
+kprobes
+mailbox
+memblock
+mmc0
+multigrain_timestamps
+opp
+phy
+pinctrl
+pm_genpd
+psci
+pwrseq
+qcom_aoss
+--- /sys/kernel/debug/asoc
+/sys/kernel/debug/asoc
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/MultiMedia1
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3220000.txmacro
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3230000.soundwire
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3200000.rxmacro
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3210000.soundwire
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/audio-codec-0
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3000000.remoteproc:glink-edge:apr:service@8:routing
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3000000.remoteproc:glink-edge:apr:service@4:usbd
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3000000.remoteproc:glink-edge:apr:service@4:dais
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/3000000.remoteproc:glink-edge:apr:service@7:dais
+/sys/kernel/debug/asoc/Xiaomi Redmi Note 9 Pro 5G/dapm
+/sys/kernel/debug/asoc/dapm_pop_time
+/sys/kernel/debug/asoc/components
+/sys/kernel/debug/asoc/dais
+--- /sys/kernel/debug/soundwire
+/sys/kernel/debug/soundwire
+/sys/kernel/debug/soundwire/master-3-0
+/sys/kernel/debug/soundwire/master-3-0/qualcomm-sdw
+/sys/kernel/debug/soundwire/master-3-0/sdw:3:0:0217:010a:00:3
+/sys/kernel/debug/soundwire/master-2-0
+/sys/kernel/debug/soundwire/master-2-0/qualcomm-sdw
+/sys/kernel/debug/soundwire/master-2-0/sdw:2:0:0217:010a:00:4
+=== relevant mixer ===
+numid=538,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  : values=on
+numid=727,iface=MIXER,name='MultiMedia1 Mixer TX_CODEC_DMA_TX_3'
+  : values=off
+=== dmesg before (tail 10) ===
+[  835.224236] watchdog: watchdog0: watchdog did not stop!
+[  836.067521] watchdog: watchdog0: watchdog did not stop!
+[  837.228221] watchdog: watchdog0: watchdog did not stop!
+[  838.071294] watchdog: watchdog0: watchdog did not stop!
+[  839.232068] watchdog: watchdog0: watchdog did not stop!
+[  840.074967] watchdog: watchdog0: watchdog did not stop!
+[  841.235897] watchdog: watchdog0: watchdog did not stop!
+[  842.078860] watchdog: watchdog0: watchdog did not stop!
+[  843.239737] watchdog: watchdog0: watchdog did not stop!
+[  844.082475] watchdog: watchdog0: watchdog did not stop!
+=== make test wav ===
+wav written
+=== start aplay 3s ===
+=== pcm status during (hw:0,0) ===
+--- /proc/asound/card0/pcm0p/sub0/status
+state: RUNNING
+owner_pid   : 4760
+trigger_time: 844.431032853
+tstamp      : 0.000000000
+delay       : 24960
+avail       : 0
+avail_max   : 18720
+-----
+hw_ptr      : 68640
+appl_ptr    : 93600
+--- /proc/asound/card0/pcm0p/sub0/hw_params
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 6240
+buffer_size: 24960
+=== aplay /proc status ===
+Name:	aplay
+Umask:	0022
+State:	S (sleeping)
+Tgid:	4760
+aplay rc=0
+=== aplay log ===
+Playing WAVE '/tmp/t440.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== dmesg after (tail 40) ===
+[  844.932569] Q6EV op=0x1009 state=2
+[  845.062944] Q6EV op=0x1009 state=2
+[  845.192955] Q6EV op=0x1009 state=2
+[  845.244719] watchdog: watchdog0: watchdog did not stop!
+[  845.322170] Q6EV op=0x1009 state=2
+[  845.452970] Q6EV op=0x1009 state=2
+[  845.582977] Q6EV op=0x1009 state=2
+[  845.712976] Q6EV op=0x1009 state=2
+[  845.842976] Q6EV op=0x1009 state=2
+[  845.972146] Q6EV op=0x1009 state=2
+[  846.086265] watchdog: watchdog0: watchdog did not stop!
+[  846.102024] Q6EV op=0x1009 state=2
+[  846.232977] Q6EV op=0x1009 state=2
+[  846.362184] Q6EV op=0x1009 state=2
+[  846.492951] Q6EV op=0x1009 state=2
+[  846.622159] Q6EV op=0x1009 state=2
+[  846.752967] Q6EV op=0x1009 state=2
+[  846.821489] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  846.882955] Q6EV op=0x1009 state=2
+[  847.012055] Q6EV op=0x1009 state=2
+[  847.142921] Q6EV op=0x1009 state=2
+[  847.249899] watchdog: watchdog0: watchdog did not stop!
+[  847.272122] Q6EV op=0x1009 state=2
+[  847.402974] Q6EV op=0x1009 state=2
+[  847.532975] Q6EV op=0x1009 state=2
+[  847.533147] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[  847.533861] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=1 en=0 ch_mask=0x3 reg=0x1164 before=0x3 after=0x3
+[  847.534510] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=1 reg=0x1164 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[  847.534696] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=1 value=0xf0
+[  847.535364] qcom-soundwire 3210000.soundwire: SWRPE port=1 bank=0 en=0 ch_mask=0x3 reg=0x1124 before=0x3000003 after=0x3
+[  847.535501] qcom-soundwire 3210000.soundwire: SWRCMP slave_port=1 m_port=1 pidx=1 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} ch_mask=0x3
+[  847.535996] qcom-soundwire 3210000.soundwire: SWRTP port=1 bank=0 reg=0x1124 pcfg{hs=255,he=255,si=3,o1=0,o2=0,wl=1} params{hs=255,he=255}
+[  847.536135] qcom-soundwire 3210000.soundwire: SWRTP-HCTRL port=1 bank=0 value=0xf0
+[  847.544720] Q6EV op=0x1004 state=2
+[  847.568468] wcd937x_codec audio-codec-0: CLSH3 set_state req=4 en=0 mode=4
+[  847.568600] wcd937x_codec audio-codec-0: CLSH3 fb_ctrl en=0 mode=0 users=1
+[  847.569509] wcd937x_codec audio-codec-0: CLSH3 buck_ctrl en=0 mode=0 users=1
+[  847.570749] wcd937x_codec audio-codec-0: CLSH3 force_iq en=0 mode=0
+[  847.570989] wcd937x_codec audio-codec-0: clk already disabled
+[  848.091511] watchdog: watchdog0: watchdog did not stop!
+=== DONE ===

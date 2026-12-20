@@ -1,0 +1,19 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+state: RUNNING
+hw_ptr      : 93600
+Playing WAVE '/tmp/hp8.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+  413 /tmp/wcd_play_lo.txt
+  996 /tmp/rxmacro_play_lo.txt
+ 1409 total
+LOHIFI_DUMP_DONE
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+total 20
+drwxrwxrwx 1 yao14 yao14   512 Dec 19 20:18 .
+drwxrwxrwx 1 yao14 yao14   512 Dec 19 20:18 ..
+-r-xr-xr-x 1 yao14 yao14   191 Dec 19 20:18 pcm_play_lo.txt
+-r-xr-xr-x 1 yao14 yao14 13944 Dec 19 20:18 rxmacro_play_lo.txt
+-r-xr-xr-x 1 yao14 yao14  3717 Dec 19 20:18 wcd_play_lo.txt
+RC=0

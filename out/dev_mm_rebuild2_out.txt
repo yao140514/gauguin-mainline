@@ -1,0 +1,16 @@
+=== ninja rebuild ===
+[395/396] Linking target examples/sms-c/sms-c-async
+[396/396] Linking target cli/mmcli
+=== install ===
+=== restart MM ===
+active
+modem ready after 8 s
+=== loc client registration? ===
+Oct 16 04:12:35 gauguin ModemManager[16490]: <dbg> [1792123955.681000] [qrtr://0] unregistered 'loc' client with ID '1'
+Oct 16 04:12:45 gauguin ModemManager[20678]: <dbg> [1792123965.379854] [modem0] modem has location capabilities, enabling the Location interface...
+=== location status ===
+  ------------------------
+  Location | capabilities: 3gpp-lac-ci
+           |      enabled: 3gpp-lac-ci
+           |      signals: no
+=== DONE ===

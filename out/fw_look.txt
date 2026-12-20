@@ -1,0 +1,43 @@
+/home/yao14/gauguin/fw.img: DOS/MBR boot sector, code offset 0x3c+2, OEM-ID "mkfs.fat", sectors/cluster 4, reserved sectors 4, root entries 512, sectors 32768 (volumes <=32 MB), Media descriptor 0xf8, sectors/FAT 32, sectors/track 32, serial number 0x75f8b21e, label: "firmware   ", FAT (16 bit)
+total 821684
+drwxr-xr-x 16 yao14 yao14      4096 Dec 19 08:25 .
+drwxr-xr-x 41 yao14 yao14      4096 Dec 20 07:06 ..
+-rw-r--r--  1 yao14 yao14      1936 Dec  4 21:21 APKBUILD-sm6350
+-rwxr-xr-x  1 yao14 yao14   4043683 Dec  5 10:28 alpine-minirootfs-3.25.0-aarch64.tar.gz
+drwxr-xr-x  2 yao14 yao14      4096 Dec 13 08:38 aw8624
+drwxr-xr-x  3 yao14 yao14      4096 Dec  5 07:37 busybox-x
+-rw-r--r--  1 yao14 yao14    665986 Dec  5 07:37 busybox.apk
+-rwxr-xr-x  1 yao14 yao14    222303 Dec  5 07:36 config-final.aarch64
+-rw-r--r--  1 yao14 yao14    206383 Dec  4 21:23 config-sm6350.aarch64
+-rw-r--r--  1 yao14 yao14        96 Dec  4 21:23 curl-737.log
+-rw-r--r--  1 yao14 yao14         0 Dec  4 21:17 curl-linux.log
+-rw-r--r--  1 yao14 yao14      1118 Dec  4 21:21 deviceinfo
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 13:53 feat
+drwxr-xr-x  2 yao14 yao14      4096 Dec  4 21:22 fork
+-rwxr-xr-x  1 yao14 yao14 265872854 Dec  5 07:36 fork-7.2.tar.gz
+drwxr-xr-x  9 yao14 yao14      4096 Aug 20  2025 hexagonrpc-0.4.0
+-rw-r--r--  1 yao14 yao14     41978 Dec 19 08:13 hexagonrpc-0.4.0.tar.gz
+drwxr-xr-x 10 yao14 yao14      4096 Aug 13 22:48 hexagonrpc-0.5.0
+-rw-r--r--  1 yao14 yao14     43751 Dec 19 08:22 hexagonrpc-0.5.0.tar.gz
+drwxr-xr-x 10 yao14 yao14      4096 Nov 23 05:51 hexagonrpc-main
+-rw-r--r--  1 yao14 yao14     48490 Dec 19 08:22 hexagonrpc-main.tar.gz
+drwxr-xr-x 10 yao14 yao14      4096 Dec 19 08:25 hexagonrpc-pr31
+-rw-r--r--  1 yao14 yao14     53761 Dec 19 08:25 hexagonrpc-pr31.tar.gz
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 08:13 hexagonrpcd-aux
+drwxr-xr-x  6 yao14 yao14      4096 Mar  3  2026 iio-sensor-proxy-3.9
+-rw-r--r--  1 yao14 yao14     78940 Dec 19 08:13 iio-sensor-proxy-3.9.tar.gz
+-rw-r--r--  1 yao14 yao14       306 Dec 19 08:09 iio-sensor-proxy.tar.gz
+-rw-r--r--  1 yao14 yao14 160068116 Dec  4 21:18 linux-7.2.tar.xz
+-rw-r--r--  1 yao14 yao14 162692888 Dec  4 21:29 linux-7.3.7.tar.xz
+===
+163
+25:- 推荐 cmdline: arm-smmu.disable_bypass=0 ignore_loglevel clk_ignore_unused pd_ignore_unused regulator_ignore_unused console=tty0 panic=0 PMOS_NO_OUTPUT_REDIRECT pmos.nosplash
+70:- scripts/config --enable DRM_PANEL_CSOT_NT36672C → =y
+145:- regulator_summary：vreg_l18a 792mV/2 用户正常，dsi-vdda 21mA；panel vddio 0mV（probe 失败未 enable）
+164:- gdsc_base (0xaf03000) 仅用于 is_gdsc_disabled() 检查（读 GDSCR BIT(31)），不投票；PLL 资源使能只有 AHB iface_clk（与 mainline 等价）
+174:- 0.74s Zero divisor：panel driver probe → mipi_dsi_attach → dsi_dev_attach 直接触发 dsi_mgr_bridge_pre_enable → host power_on（PHY 尚未 phy_enable），clk 链 recalc 读 0 → 除零；fp4 类似时序
+203:- 0.729s（真正 pre_enable 期）：CMN_CTRL_0=0x7f（全上电）, PLL_STATUS=0x60, DEC=0x2a（bootloader 残留）, 写测试回读 0x5a → **寄存器可读写，PLL 寄存器为 8 位宽**
+204:- 0.24ms 后：CMN_CTRL_0=0x5f（bit5 清 = PLL0 下电）, PLL 寄存器全 0 → 锁失败后 disable_pll_bias 正常路径
+207:1. dsi_10nm_phy_enable() 写 CMN_PLL_CNTRL=0x00（assert PLL core reset）
+228:- 另确认：0.845416 读到 CMN=0x7f/PLL_STATUS=0x60/DEC=0x2a（仍是 bootloader 残留），0.2ms 后变 0x5f（disable_pll_bias 正常路径）
+239:- 真正 pre_enable 0.807：cur=1639912353，set_rate rc=0 DEC=0x2a FRAC_L=0xfe，start CMN=0x7f

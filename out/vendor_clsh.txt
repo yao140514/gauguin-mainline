@@ -1,0 +1,64 @@
+=== vendor files ===
+Android.mk
+Kbuild
+aqt1000
+audio-ext-clk-up.c
+audio-ext-clk-up.h
+audio-ext-clk.c
+bolero
+cpe_cmi.h
+cpe_err.h
+cs35l41
+csra66x0
+ep92
+msm-cdc-pinctrl.c
+msm-cdc-supply.c
+msm_hdmi_codec_rx.c
+msm_sdw
+msm_stub.c
+rouleur
+sdm660_cdc
+wcd-clsh.c
+wcd-dsp-mgr.c
+wcd-dsp-utils.c
+wcd-dsp-utils.h
+wcd-irq.c
+wcd-mbhc-adc.c
+wcd-mbhc-adc.h
+wcd-mbhc-legacy.c
+wcd-mbhc-legacy.h
+wcd-mbhc-v2.c
+wcd-spi-registers.h
+=== grep CLASSH_MODE_2 / CLASSH_MODE_3 / FLYBACK_VNEGDAC_CTRL_2 in vendor clsh/codec ===
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c:151:				WCD9XXX_FLYBACK_VNEGDAC_CTRL_2,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c:156:				WCD9XXX_CLASSH_MODE_3,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c:159:				WCD9XXX_CLASSH_MODE_2,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c:204:					WCD9XXX_CLASSH_MODE_3,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c:208:					WCD9XXX_CLASSH_MODE_2,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c:237:				WCD9XXX_FLYBACK_VNEGDAC_CTRL_2,
+=== all files containing CLASSH_MODE_2 ===
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-clsh.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-reg-defaults.h
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/aqt1000/aqt1000-registers.h
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd9335-regmap.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd934x/wcd934x-regmap.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd934x/wcd934x-tables.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-tables.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-registers.h
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x-regmap.c
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd9335_registers.h
+=== vendor wcd-clsh.c list ===
+-rw-r--r-- 1 yao14 yao14 18316 Oct 25 02:08 /home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd-clsh.c
+=== vendor wcd-clsh.c grep v3 funcs ===
+146:static inline void wcd_clsh_force_iq_ctl(struct snd_soc_component *component,
+156:				WCD9XXX_CLASSH_MODE_3,
+159:				WCD9XXX_CLASSH_MODE_2,
+204:					WCD9XXX_CLASSH_MODE_3,
+208:					WCD9XXX_CLASSH_MODE_2,
+352:		wcd_clsh_force_iq_ctl(component, mode, true);
+364:		wcd_clsh_force_iq_ctl(component, CLS_H_NORMAL, false);
+386:		wcd_clsh_force_iq_ctl(component, mode, true);
+398:		wcd_clsh_force_iq_ctl(component, CLS_H_NORMAL, false);
+436:		wcd_clsh_force_iq_ctl(component, mode, true);
+448:		wcd_clsh_force_iq_ctl(component, CLS_H_NORMAL, false);
+VENDOR_CLSH_DONE

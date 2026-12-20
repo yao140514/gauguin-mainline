@@ -1,0 +1,23 @@
+=== edk2-msm issues/PRs mentioning sm7225/sm6350/lagoon/gauguin ===
+--- sm7225
+total 3
+  446 Can Support SM7225(RedmiNote9Pro5G)gauguin? https://github.com/edk2-porting/edk2-msm/issues/446
+  420 add support for galaxy a40 https://github.com/edk2-porting/edk2-msm/issues/420
+  354 Add support for Mi 10i (gauguin) (SM7225-2-ab or 750G) https://github.com/edk2-porting/edk2-msm/issues/354
+--- sm6350
+total 0
+--- lagoon
+total 0
+--- gauguin
+total 2
+  446 Can Support SM7225(RedmiNote9Pro5G)gauguin? https://github.com/edk2-porting/edk2-msm/issues/446
+  354 Add support for Mi 10i (gauguin) (SM7225-2-ab or 750G) https://github.com/edk2-porting/edk2-msm/issues/354
+=== repos search ===
+--- edk2+sm6350
+total None
+--- edk2+sm7225
+total None
+--- uefi+gauguin
+total None
+--- uefi+lagoon
+total None

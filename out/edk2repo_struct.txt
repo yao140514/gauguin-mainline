@@ -1,0 +1,102 @@
+=== configs ===
+devices
+msm8998.conf
+sdm660.conf
+sdm670.conf
+sdm845.conf
+sm6225.conf
+sm6375.conf
+sm7125.conf
+sm7150.conf
+sm7325.conf
+sm8150.conf
+sm8250.conf
+sm8350.conf
+sm8475.conf
+sm8550.conf
+=== Platform/Xiaomi ===
+msm8998
+sdm660
+sdm845
+sm6225
+sm6375
+sm7125
+sm7150
+sm7325
+sm8150
+sm8250
+sm8475
+sm8550
+=== sm7125 ===
+Platform/Xiaomi/sm7125
+Platform/Xiaomi/sm7125/AcpiTables
+Platform/Xiaomi/sm7125/AcpiTables/miatoll
+Platform/Xiaomi/sm7125/AcpiTables/miatoll/DSDT_HUAXING.aml
+Platform/Xiaomi/sm7125/AcpiTables/miatoll/DSDT_TIANMA.aml
+Platform/Xiaomi/sm7125/miatoll.fdf.inc
+Platform/Xiaomi/sm7125/miatoll.dsc
+Platform/Xiaomi/sm7125/miatoll-tianma.sh.inc
+Platform/Xiaomi/sm7125/FdtBlob_compat
+Platform/Xiaomi/sm7125/FdtBlob_compat/miatoll.dtb
+Platform/Xiaomi/sm7125/miatoll-huaxing.sh.inc
+=== build.sh head ===
+#!/bin/bash
+
+function _help(){
+	echo "Usage: build.sh --device DEV"
+	echo
+	echo "Build edk2 for Qualcomm Snapdragon platforms."
+	echo
+	echo "Options: "
+	echo "	--device DEV, -d DEV:    build for DEV."
+	echo "	--all, -a:               build all devices."
+	echo "	--chinese, -c:           use hub.nuaa.cf for submodule cloning."
+	echo "	--release MODE, -r MODE: Release mode for building, default is 'RELEASE', 'DEBUG' alternatively."
+	echo "	--toolchain TOOLCHAIN:   Set toolchain, default is 'CLANG38'."
+	echo "	--uart, -u:              compile with UART support, print debug messages to uart debug port."
+	echo " 	--skip-rootfs-gen:       skip generating SimpleInit rootfs to speed up building."
+	echo " 	--no-exception-disp:     do not display exception information in DEBUG builds."
+	echo "	--acpi, -A:              compile DSDT using MS asl with wine."
+	echo "	--clean, -C:             clean workspace and output."
+	echo "	--distclean, -D:         clean up all files that are not in repo."
+	echo "	--outputdir, -O:         output folder."
+	echo "	--boot, -b:              fastboot boot image."
+	echo "	--fixclang, -f:          fix build using Clang by suppressing -Os flag."
+	echo "	--installer-zip, -z:     generate flashable installer zip."
+	echo "	--help, -h:              show this help."
+	echo
+	echo "MainPage: https://github.com/edk2-porting/edk2-msm"
+	exit "${1}"
+}
+
+function _error(){ echo "${@}" >&2;exit 1; }
+
+function _call_hook(){
+	local NAME="${1}"
+	shift
+	if declare -F "${NAME}" &>/dev/null
+	then eval "${NAME}" "${@}"||return 1
+	fi
+	return 0
+}
+
+function _load_platform_hooks(){
+	if [ -f "${ROOTDIR}/${1}" ]
+	then source "${ROOTDIR}/${1}"
+	fi
+}
+
+function _build(){
+	local DEVICE="${1}"
+	shift
+	source "${_EDK2}/edksetup.sh"
+	[ -d "${WORKSPACE}" ]||mkdir "${WORKSPACE}"
+	set -x
+	make -C "${_EDK2}/BaseTools"||exit "$?"
+
+	SPLIT_DSDT=false
+	EXT=""
+
+	if [ -f "configs/devices/${DEVICE}.conf" ]
+	then source "configs/devices/${DEVICE}.conf"
+	else _error "Device configuration not found"

@@ -1,0 +1,5 @@
+grep: /asoc/codecs/: No such file or directory
+===
+grep: /asoc/codecs/lpass-rx-macro.c: No such file or directory
+===
+; sed -n /case BOLERO_MACRO_EVT_RX_MUTE/,+25p /asoc/codecs/lpass-rx-macro.c

@@ -1,0 +1,22 @@
+========== ISSUE 446 ==========
+title: Can Support SM7225(RedmiNote9Pro5G)gauguin?
+state: open
+body: I'm looking for the Renegade Project devices supported list SM7125(minatoll)supported but sm7225 not supported i really like to flash the UEFI/Install Windows on sm7225
+i also try the minatoll uefi but cannot boot 
+
+i can given you Phone Partition and other things  because i have root permission 
+
+if has people can Transplant in sm7225 VeryVery Thanks
+--- comments ---
+* JAY-rbz : How to put a computer on your phone  
+========== ISSUE 354 ==========
+title: Add support for Mi 10i (gauguin) (SM7225-2-ab or 750G)
+state: open
+body: Have I read the guide? [YES]
+Is my device already supported? [NO]
+Is the firmware aarch64? [Yes]
+Is my processor supported? [Not in the list but should be according to the flowchart]
+Do I have all the necessary files for the required information? [YES]
+
+I also have root access so I can provide any of the files needed if anyone needs them for porting. 
+--- comments ---

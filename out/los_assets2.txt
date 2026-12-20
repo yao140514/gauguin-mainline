@@ -1,0 +1,108 @@
+total 246628
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 13:49 .
+drwxr-xr-x 40 yao14 yao14      4096 Dec 19 20:28 ..
+-rwxr-xr-x  1 yao14 yao14 252531191 Dec  5 13:45 src.zip
+---
+total 1272
+drwxr-xr-x  30 yao14 yao14   4096 Dec  5 20:10 .
+drwxr-xr-x  40 yao14 yao14   4096 Dec 19 20:28 ..
+-rw-r--r--   1 yao14 yao14  13088 Oct 25 02:08 .clang-format
+-rw-r--r--   1 yao14 yao14     59 Oct 25 02:08 .cocciconfig
+-rw-r--r--   1 yao14 yao14     31 Oct 25 02:08 .get_maintainer.ignore
+drwxr-xr-x   9 yao14 yao14   4096 Dec  5 20:09 .git
+-rw-r--r--   1 yao14 yao14     30 Oct 25 02:08 .gitattributes
+-rw-r--r--   1 yao14 yao14   1603 Oct 25 02:08 .gitignore
+-rw-r--r--   1 yao14 yao14    215 Oct 25 02:08 .gitlab-ci.yml
+-rw-r--r--   1 yao14 yao14   9924 Oct 25 02:08 .mailmap
+-rw-r--r--   1 yao14 yao14      0 Dec  5 14:38 .scmversion
+-rw-r--r--   1 yao14 yao14      0 Oct 25 02:08 Android.mk
+-rw-r--r--   1 yao14 yao14  10098 Oct 25 02:08 AndroidKernel.mk
+-rw-r--r--   1 yao14 yao14   1242 Oct 25 02:08 Androidbp
+-rw-r--r--   1 yao14 yao14    423 Oct 25 02:08 COPYING
+-rw-r--r--   1 yao14 yao14  98741 Oct 25 02:08 CREDITS
+drwxr-xr-x 121 yao14 yao14  12288 Oct 25 02:08 Documentation
+-rw-r--r--   1 yao14 yao14   2245 Oct 25 02:08 Kbuild
+-rw-r--r--   1 yao14 yao14    550 Oct 25 02:08 Kconfig
+---
+total 24
+drwxr-xr-x  3 yao14 yao14 4096 Oct 25 02:08 .
+drwxr-xr-x 12 yao14 yao14 4096 Oct 25 02:08 ..
+-rw-r--r--  1 yao14 yao14   47 Oct 25 02:08 .gitignore
+-rw-r--r--  1 yao14 yao14 2279 Oct 25 02:08 Makefile
+drwxr-xr-x 30 yao14 yao14 4096 Oct 25 02:08 dts
+-rw-r--r--  1 yao14 yao14 1562 Oct 25 02:08 install.sh
+---
+/home/yao14/gauguin/src/Documentation/hwmon/lineage-pem
+/home/yao14/gauguin/src/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/mainline/Documentation/hwmon/lineage-pem.rst
+/home/yao14/gauguin/mainline/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/repack_susfs2/boot_fixed.img
+/home/yao14/gauguin/backup_repack_final_20261205/boot-sukisu-susfs-ntfs3.img
+/home/yao14/gauguin/out/boot.img
+/home/yao14/gauguin/kernel/Documentation/hwmon/lineage-pem.rst
+/home/yao14/gauguin/kernel/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/fork-7.2/Documentation/hwmon/lineage-pem.rst
+/home/yao14/gauguin/fork-7.2/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/lineage24
+/home/yao14/gauguin/lineage24/src.zip
+/home/yao14/gauguin/repack_final/boot-sukisu-susfs-ntfs3.img
+/home/yao14/gauguin/src_bak_before_sukisu/Documentation/hwmon/lineage-pem
+/home/yao14/gauguin/src_bak_before_sukisu/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/los24/Documentation/hwmon/lineage-pem
+/home/yao14/gauguin/los24/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/los24-builtin/Documentation/hwmon/lineage-pem
+/home/yao14/gauguin/los24-builtin/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0
+/home/yao14/gauguin/linux-7.3.7/Documentation/hwmon/lineage-pem.rst
+/home/yao14/gauguin/linux-7.3.7/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/linux-7.3.8/Documentation/hwmon/lineage-pem.rst
+/home/yao14/gauguin/linux-7.3.8/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/repack_nova/boot-sukisu-nova-stable.img
+/home/yao14/gauguin/repack_nova/boot-sukisu-nova-builtin.img
+/home/yao14/gauguin/repack_nova/boot-sukisu-nova-full.img
+/home/yao14/gauguin/los24-export/Documentation/hwmon/lineage-pem
+/home/yao14/gauguin/los24-export/drivers/hwmon/lineage-pem.c
+/home/yao14/gauguin/repack_susfs/boot_sukisu_susfs.img
+/home/yao14/gauguin/src_bak_before_susfs/Documentation/hwmon/lineage-pem
+/home/yao14/gauguin/src_bak_before_susfs/drivers/hwmon/lineage-pem.c
+---
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 20:52 boot-apps1.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 13 07:29 boot-apps10.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 13 07:34 boot-apps11.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 13 07:40 boot-apps12.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 13 07:53 boot-apps13.img
+-rw-r--r--  1 yao14 yao14   43851776 Dec 13 08:26 boot-apps14.img
+-rw-r--r--  1 yao14 yao14   43855872 Dec 13 08:40 boot-apps15.img
+-rw-r--r--  1 yao14 yao14   43855872 Dec 13 08:52 boot-apps16.img
+-rw-r--r--  1 yao14 yao14   43790336 Dec 13 09:28 boot-apps17.img
+-rw-r--r--  1 yao14 yao14   43790336 Dec 13 09:33 boot-apps18.img
+-rw-r--r--  1 yao14 yao14   43790336 Dec 13 09:45 boot-apps19.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 20:55 boot-apps2.img
+-rw-r--r--  1 yao14 yao14   43786240 Dec 13 09:51 boot-apps20.img
+-rw-r--r--  1 yao14 yao14   43790336 Dec 13 09:57 boot-apps21.img
+-rw-r--r--  1 yao14 yao14   43790336 Dec 13 10:02 boot-apps22.img
+-rw-r--r--  1 yao14 yao14   43790336 Dec 13 10:05 boot-apps23.img
+-rw-r--r--  1 yao14 yao14   46493696 Dec 13 10:18 boot-apps24.img
+-rw-r--r--  1 yao14 yao14   46493696 Dec 13 10:23 boot-apps25.img
+-rw-r--r--  1 yao14 yao14   46624768 Dec 13 10:26 boot-apps26.img
+-rw-r--r--  1 yao14 yao14   48238592 Dec 13 10:39 boot-apps27.img
+-rw-r--r--  1 yao14 yao14   48246784 Dec 13 10:44 boot-apps28.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:02 boot-apps3.img
+-rw-r--r--  1 yao14 yao14   48246784 Dec 13 10:53 boot-apps30-battpsy.img
+-rw-r--r--  1 yao14 yao14   49258496 Dec 18 20:03 boot-apps31-sound.img
+-rw-r--r--  1 yao14 yao14   49258496 Dec 18 20:06 boot-apps32-sound2.img
+-rw-r--r--  1 yao14 yao14   49741824 Dec 18 20:37 boot-apps33-codec.img
+-rw-r--r--  1 yao14 yao14   49741824 Dec 18 20:40 boot-apps34-codec2.img
+-rw-r--r--  1 yao14 yao14   49872896 Dec 18 20:52 boot-apps35-pstore.img
+-rw-r--r--  1 yao14 yao14   49868800 Dec 18 21:14 boot-apps36-macros.img
+-rw-r--r--  1 yao14 yao14   49872896 Dec 18 21:23 boot-apps37-swr.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:05 boot-apps4.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:10 boot-apps5.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:13 boot-apps6.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:16 boot-apps7.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:19 boot-apps8.img
+-rw-r--r--  1 yao14 yao14   43769856 Dec 12 21:24 boot-apps9.img
+-rw-r--r--  1 yao14 yao14   35835904 Dec  5 10:09 boot-csot-fix.img
+-rw-r--r--  1 yao14 yao14   35835904 Dec  5 13:32 boot-diag.img
+-rw-r--r--  1 yao14 yao14   35835904 Dec 12 11:55 boot-display-ok.img
+-rw-r--r--  1 yao14 yao14   35037184 Dec  5 10:04 boot-fork72.img

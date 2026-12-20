@@ -1,0 +1,14 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+/etc/NetworkManager/system-connections/:
+total 12
+drwxr-xr-x 2 root root 4096 Oct 15 16:23 .
+drwxr-xr-x 8 root root 4096 Dec 19  2026 ..
+-rw------- 1 root root  325 Dec 19  2026 ChinaNet-Yao.nmconnection
+
+/run/NetworkManager/system-connections/:
+total 8
+drwxr-xr-x 2 root root  80 Oct 15 16:23 .
+drwxr-xr-x 5 root root 140 Oct 15 16:23 ..
+-rw------- 1 root root 314 Oct 15 16:13 lo.nmconnection
+-rw------- 1 root root 212 Oct 15 16:23 netplan-NM-1970534d-807a-4f66-b624-5fc3e3bb37cd.nmconnection
+Error: 'connection show': invalid field 'connection.filename'; allowed fields: connection.id,connection.uuid,connection.stable-id,connection.type,connection.interface-name,connection.autoconnect,connection.autoconnect-priority,connection.autoconnect-retries,connection.multi-connect,connection.auth-retries,connection.timestamp,connection.permissions,connection.zone,connection.controller,connection.master,connection.slave-type,connection.port-type,connection.autoconnect-slaves,connection.autoconnect-ports,connection.secondaries,connection.gateway-ping-timeout,connection.metered,connection.lldp,connection.mdns,connection.llmnr,connection.dns-over-tls,connection.mptcp-flags,connection.mud-url,connection.wait-device-timeout,connection.wait-activation-delay

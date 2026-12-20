@@ -1,0 +1,9 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Running as unit: pyhttp.service; invocation ID: e2a163f1a55a49f99a7b069c9b841397
+active=inactive
+Unit pyhttp.service could not be found.
+ 16:58:43 up 3 min,  4 users,  load average: 0.57, 0.51, 0.22
+REMOTE_START_DONE
+--- probe from WSL ---
+PROBE ERROR: <urlopen error [Errno 111] Connection refused>
+START4_DONE

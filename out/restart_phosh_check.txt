@@ -1,0 +1,42 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== drop-ins ===
+[Service]
+ExecStartPre=/usr/local/bin/wait-iio-accel
+[Unit]
+After=hexagonrpcd-adsp-sensorspd.service
+Wants=hexagonrpcd-adsp-sensorspd.service
+-rwxr-xr-x 1 root root 421 Oct 15 16:23 /usr/local/bin/wait-iio-accel
+=== restart phosh ===
+active
+active
+=== phosh journal since restart ===
+Oct 15 16:25:12 gauguin systemd[1]: Stopping phosh.service - Phosh, a shell for mobile phones...
+Oct 15 16:25:12 gauguin systemd[1]: phosh.service: Deactivated successfully.
+Oct 15 16:25:12 gauguin systemd[1]: Stopped phosh.service - Phosh, a shell for mobile phones.
+Oct 15 16:25:12 gauguin systemd[1]: Starting phosh.service - Phosh, a shell for mobile phones...
+Oct 15 16:25:12 gauguin (chvt)[5571]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:25:12 gauguin (chvt)[5571]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:25:12 gauguin (chvt)[5571]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+Oct 15 16:25:12 gauguin (io-accel)[5596]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:25:12 gauguin (io-accel)[5596]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:25:12 gauguin (io-accel)[5596]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+Oct 15 16:25:12 gauguin wait-iio-accel[5596]: wait-iio-accel: ready
+Oct 15 16:25:12 gauguin systemd[1]: Started phosh.service - Phosh, a shell for mobile phones.
+Oct 15 16:25:12 gauguin (capsh)[5613]: PAM unable to dlopen(pam_lastlog.so): /usr/lib/security/pam_lastlog.so: cannot open shared object file: No such file or directory
+Oct 15 16:25:12 gauguin (capsh)[5613]: PAM adding faulty module: pam_lastlog.so
+Oct 15 16:25:12 gauguin (capsh)[5613]: pam_unix(login:session): session opened for user gauguin(uid=1000) by gauguin(uid=0)
+=== wait-iio output ===
+Oct 15 16:25:12 gauguin wait-iio-accel[5596]: wait-iio-accel: ready
+=== sensor props ===
+b true
+s "undefined"
+s "face-up"
+=== nm again ===
+STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN    
+connected  full          enabled  enabled  enabled  enabled 
+wlan0          wifi      connected               ChinaNet-Yao 
+qrtr0          gsm       connected               ctnet        
+p2p-dev-wlan0  wifi-p2p  disconnected            --           
+qmapmux0.0     rmnet     unmanaged               --           
+PHOSH_RESTART_DONE
+RC=0

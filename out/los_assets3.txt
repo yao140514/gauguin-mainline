@@ -1,0 +1,37 @@
+drwxr-xr-x  4 yao14 yao14      4096 Dec  4 21:13 gauguin-mainline-notes
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 13:49 lineage24
+drwxr-xr-x 26 yao14 yao14      4096 Dec 19 20:28 linux-7.3.7
+drwxr-xr-x 26 yao14 yao14      4096 Dec 12 16:30 linux-7.3.8
+drwxr-xr-x 30 yao14 yao14      4096 Dec  5 20:10 los24
+drwxr-xr-x 29 yao14 yao14      4096 Dec  5 20:22 los24-builtin
+drwxr-xr-x 28 yao14 yao14      4096 Dec  5 20:22 los24-export
+drwxr-xr-x 26 yao14 yao14      4096 Aug 17 05:32 mainline
+---
+total 305072
+drwxr-x--- 33 yao14 yao14      4096 Dec 19 12:42 .
+drwxr-xr-x  3 root  root       4096 Jul 14 17:49 ..
+drwxr-xr-x  3 yao14 yao14      4096 Nov  1 07:58 .ai_completion
+-rw-------  1 yao14 yao14       665 Nov  1 09:20 .bash_history
+-rw-r--r--  1 yao14 yao14       220 Jul 14 17:49 .bash_logout
+-rw-r--r--  1 yao14 yao14      3791 Aug 29 13:23 .bashrc
+drwx------  4 yao14 yao14      4096 Nov 17 21:25 .cache
+-rw-r--r--  1 yao14 yao14        51 Nov  1 19:27 .gitconfig
+drwxr-xr-x  2 yao14 yao14      4096 Sep  5 13:24 .landscape
+drwxr-xr-x  4 yao14 yao14      4096 Nov 17 21:26 .local
+-rw-r--r--  1 yao14 yao14         0 Dec 19 13:11 .motd_shown
+drwx------  3 yao14 yao14      4096 Nov  1 08:57 .pki
+-rw-r--r--  1 yao14 yao14       807 Jul 14 17:49 .profile
+drwx------  2 yao14 yao14      4096 Dec 19 19:48 .ssh
+-rw-r--r--  1 yao14 yao14         0 Aug 29 13:22 .sudo_as_admin_successful
+drwxr-xr-x  4 yao14 yao14      4096 Nov  1 07:58 .trae-cn
+drwxr-xr-x 10 yao14 yao14      4096 Nov  1 09:49 .trae-cn-server
+-rw-r--r--  1 yao14 yao14       162 Sep  5 19:01 .wget-hsts
+-rw-r--r--  1 yao14 yao14  10679283 Nov  1 15:03 Magisk.apk
+---
+/mnt/c/home/yao14/gauguin
+---
+-rwxrwxrwx 1 yao14 yao14   16777216 Oct 18  2025 boot_a.bin
+-rwxrwxrwx 1 yao14 yao14   16777216 Oct 18  2025 boot_b.bin
+-rwxrwxrwx 1 yao14 yao14   53523229 Aug 23 20:36 一键安装安卓驱动_V1.0.5.zip
+-rwxrwxrwx 1 yao14 yao14       1057 Nov 26  2025 奇兔刷机.lnk
+-rwxrwxrwx 1 yao14 yao14       1170 Nov 26  2025 线刷大师.lnk

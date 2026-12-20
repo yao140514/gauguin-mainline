@@ -1,0 +1,5 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+OK
+ 16:53:06 up 15 min,  4 users,  load average: 0.10, 0.09, 0.08
+4430 bash -c echo OK; uptime; pgrep -af pyhttp; ls -la /tmp/pyhttp_dev.py 2>&1
+-rwxr-xr-x 1 root root 3134 Oct 15 16:53 /tmp/pyhttp_dev.py

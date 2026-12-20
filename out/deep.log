@@ -1,0 +1,2055 @@
+=== ctl list full ===
+Simple mixer control 'ADC1',0
+Simple mixer control 'ADC1_MIXER',0
+Simple mixer control 'ADC2',0
+Simple mixer control 'ADC2 MUX',0
+Simple mixer control 'ADC2_MIXER',0
+Simple mixer control 'ADC3',0
+Simple mixer control 'ADC3_MIXER',0
+Simple mixer control 'AUX_HPF',0
+Simple mixer control 'AUX_RDAC',0
+Simple mixer control 'CLSH PA',0
+Simple mixer control 'DEC0 MODE',0
+Simple mixer control 'DEC0_BCS',0
+Simple mixer control 'DEC1 MODE',0
+Simple mixer control 'DEC2 MODE',0
+Simple mixer control 'DEC3 MODE',0
+Simple mixer control 'DEC4 MODE',0
+Simple mixer control 'DEC5 MODE',0
+Simple mixer control 'DEC6 MODE',0
+Simple mixer control 'DEC7 MODE',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'DISPLAY_PORT_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'DMIC0',0
+Simple mixer control 'DMIC1',0
+Simple mixer control 'DMIC1_MIXER',0
+Simple mixer control 'DMIC2',0
+Simple mixer control 'DMIC2_MIXER',0
+Simple mixer control 'DMIC3',0
+Simple mixer control 'DMIC3_MIXER',0
+Simple mixer control 'DMIC4',0
+Simple mixer control 'DMIC4_MIXER',0
+Simple mixer control 'DMIC5',0
+Simple mixer control 'DMIC5_MIXER',0
+Simple mixer control 'DMIC6_MIXER',0
+Simple mixer control 'DSD_L',0
+Simple mixer control 'DSD_R',0
+Simple mixer control 'EAR_PA',0
+Simple mixer control 'EAR_RDAC',0
+Simple mixer control 'HDMI Mixer MultiMedia1',0
+Simple mixer control 'HDMI Mixer MultiMedia2',0
+Simple mixer control 'HDMI Mixer MultiMedia3',0
+Simple mixer control 'HDMI Mixer MultiMedia4',0
+Simple mixer control 'HDMI Mixer MultiMedia5',0
+Simple mixer control 'HDMI Mixer MultiMedia6',0
+Simple mixer control 'HDMI Mixer MultiMedia7',0
+Simple mixer control 'HDMI Mixer MultiMedia8',0
+Simple mixer control 'HPH Type',0
+Simple mixer control 'HPHL',0
+Simple mixer control 'HPHL Impedance',0
+Simple mixer control 'HPHL_COMP',0
+Simple mixer control 'HPHL_RDAC',0
+Simple mixer control 'HPHR',0
+Simple mixer control 'HPHR Impedance',0
+Simple mixer control 'HPHR_COMP',0
+Simple mixer control 'HPHR_RDAC',0
+Simple mixer control 'IIR0 INP0',0
+Simple mixer control 'IIR0 INP0 MUX',0
+Simple mixer control 'IIR0 INP1',0
+Simple mixer control 'IIR0 INP1 MUX',0
+Simple mixer control 'IIR0 INP2',0
+Simple mixer control 'IIR0 INP2 MUX',0
+Simple mixer control 'IIR0 INP3',0
+Simple mixer control 'IIR0 INP3 MUX',0
+Simple mixer control 'IIR1 Band1',0
+Simple mixer control 'IIR1 Band2',0
+Simple mixer control 'IIR1 Band3',0
+Simple mixer control 'IIR1 Band4',0
+Simple mixer control 'IIR1 Band5',0
+Simple mixer control 'IIR1 INP0',0
+Simple mixer control 'IIR1 INP0 MUX',0
+Simple mixer control 'IIR1 INP1',0
+Simple mixer control 'IIR1 INP1 MUX',0
+Simple mixer control 'IIR1 INP2',0
+Simple mixer control 'IIR1 INP2 MUX',0
+Simple mixer control 'IIR1 INP3',0
+Simple mixer control 'IIR1 INP3 MUX',0
+Simple mixer control 'IIR2 Band1',0
+Simple mixer control 'IIR2 Band2',0
+Simple mixer control 'IIR2 Band3',0
+Simple mixer control 'IIR2 Band4',0
+Simple mixer control 'IIR2 Band5',0
+Simple mixer control 'LO',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'LPI_MI2S_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'MBHC',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia1 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia1 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia1 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia1 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia1 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia1 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia1 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia1 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia1 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia1 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia1 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia1 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia1 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia1 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia1 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia1 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia2 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia2 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia2 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia2 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia2 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia2 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia2 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia2 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia2 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia2 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia2 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia2 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia2 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia2 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia2 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia2 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia3 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia3 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia3 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia3 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia3 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia3 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia3 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia3 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia3 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia3 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia3 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia3 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia3 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia3 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia3 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia3 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia4 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia4 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia4 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia4 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia4 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia4 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia4 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia4 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia4 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia4 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia4 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia4 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia4 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia4 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia4 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia4 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia5 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia5 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia5 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia5 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia5 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia5 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia5 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia5 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia5 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia5 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia5 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia5 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia5 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia5 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia5 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia5 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia6 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia6 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia6 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia6 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia6 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia6 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia6 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia6 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia6 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia6 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia6 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia6 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia6 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia6 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia6 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia6 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia7 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia7 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia7 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia7 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia7 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia7 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia7 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia7 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia7 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia7 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia7 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia7 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia7 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia7 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia7 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia7 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer LPI_MI2S_TX_6',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_6',0
+Simple mixer control 'MultiMedia8 Mixer PRIMARY_TDM_TX_7',0
+Simple mixer control 'MultiMedia8 Mixer PRI_MI2S_TX',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_MI2S_TX',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_6',0
+Simple mixer control 'MultiMedia8 Mixer QUAT_TDM_TX_7',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_MI2S_TX',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_6',0
+Simple mixer control 'MultiMedia8 Mixer QUIN_TDM_TX_7',0
+Simple mixer control 'MultiMedia8 Mixer SEC_MI2S_TX',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_6',0
+Simple mixer control 'MultiMedia8 Mixer SEC_TDM_TX_7',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_0_TX',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_1_TX',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_2_TX',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_3_TX',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_4_TX',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_5_TX',0
+Simple mixer control 'MultiMedia8 Mixer SLIMBUS_6_TX',0
+Simple mixer control 'MultiMedia8 Mixer TERT_MI2S_TX',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_6',0
+Simple mixer control 'MultiMedia8 Mixer TERT_TDM_TX_7',0
+Simple mixer control 'MultiMedia8 Mixer TX_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer TX_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer TX_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer TX_CODEC_DMA_TX_3',0
+Simple mixer control 'MultiMedia8 Mixer TX_CODEC_DMA_TX_4',0
+Simple mixer control 'MultiMedia8 Mixer TX_CODEC_DMA_TX_5',0
+Simple mixer control 'MultiMedia8 Mixer VA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer VA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer VA_CODEC_DMA_TX_2',0
+Simple mixer control 'MultiMedia8 Mixer WSA_CODEC_DMA_TX_0',0
+Simple mixer control 'MultiMedia8 Mixer WSA_CODEC_DMA_TX_1',0
+Simple mixer control 'MultiMedia8 Mixer WSA_CODEC_DMA_TX_2',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia1',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia2',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia3',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia4',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia5',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia6',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia7',0
+Simple mixer control 'PRIMARY_TDM_RX_7 Audio Mixer MultiMedia8',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'PRI_MI2S_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_MI2S_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUAT_TDM_RX_7 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_MI2S_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia1',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia2',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia3',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia4',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia5',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia6',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia7',0
+Simple mixer control 'QUIN_TDM_RX_7 Audio Mixer MultiMedia8',0
+Simple mixer control 'RDAC3_MUX',0
+Simple mixer control 'RX HPH Mode',0
+Simple mixer control 'RX INT0 DEM MUX',0
+Simple mixer control 'RX INT0 MIX2 INP',0
+Simple mixer control 'RX INT0_1 INTERP',0
+Simple mixer control 'RX INT0_1 MIX1 INP0',0
+Simple mixer control 'RX INT0_1 MIX1 INP1',0
+Simple mixer control 'RX INT0_1 MIX1 INP2',0
+Simple mixer control 'RX INT0_2 INTERP',0
+Simple mixer control 'RX INT0_2 MUX',0
+Simple mixer control 'RX INT1 DEM MUX',0
+Simple mixer control 'RX INT1 MIX2 INP',0
+Simple mixer control 'RX INT1_1 INTERP',0
+Simple mixer control 'RX INT1_1 MIX1 INP0',0
+Simple mixer control 'RX INT1_1 MIX1 INP1',0
+Simple mixer control 'RX INT1_1 MIX1 INP2',0
+Simple mixer control 'RX INT1_2 INTERP',0
+Simple mixer control 'RX INT1_2 MUX',0
+Simple mixer control 'RX INT2 MIX2 INP',0
+Simple mixer control 'RX INT2_1 INTERP',0
+Simple mixer control 'RX INT2_1 MIX1 INP0',0
+Simple mixer control 'RX INT2_1 MIX1 INP1',0
+Simple mixer control 'RX INT2_1 MIX1 INP2',0
+Simple mixer control 'RX INT2_2 INTERP',0
+Simple mixer control 'RX INT2_2 MUX',0
+Simple mixer control 'RX MIX TX0 MUX',0
+Simple mixer control 'RX MIX TX1 MUX',0
+Simple mixer control 'RX MIX TX2 MUX',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia1',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia2',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia3',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia4',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia5',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia6',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia7',0
+Simple mixer control 'RX_CODEC_DMA_RX_7 Audio Mixer MultiMedia8',0
+Simple mixer control 'RX_COMP1',0
+Simple mixer control 'RX_COMP2',0
+Simple mixer control 'RX_EAR Mode',0
+Simple mixer control 'RX_HPH HD2 Mode',0
+Simple mixer control 'RX_HPH PWR Mode',0
+Simple mixer control 'RX_MACRO RX0 MUX',0
+Simple mixer control 'RX_MACRO RX1 MUX',0
+Simple mixer control 'RX_MACRO RX2 MUX',0
+Simple mixer control 'RX_MACRO RX3 MUX',0
+Simple mixer control 'RX_MACRO RX4 MUX',0
+Simple mixer control 'RX_MACRO RX5 MUX',0
+Simple mixer control 'RX_RX0 Digital',0
+Simple mixer control 'RX_RX0 Mix Digital',0
+Simple mixer control 'RX_RX1 Digital',0
+Simple mixer control 'RX_RX1 Mix Digital',0
+Simple mixer control 'RX_RX2 Digital',0
+Simple mixer control 'RX_RX2 Mix Digital',0
+Simple mixer control 'RX_Softclip',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_MI2S_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia1',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia2',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia3',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia4',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia5',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia6',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia7',0
+Simple mixer control 'SEC_TDM_RX_7 Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_0_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_1_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_2_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_3_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_4_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_5_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'SLIMBUS_6_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_MI2S_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_1 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_2 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_3 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_4 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_5 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_6 Audio Mixer MultiMedia8',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia1',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia2',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia3',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia4',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia5',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia6',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia7',0
+Simple mixer control 'TERT_TDM_RX_7 Audio Mixer MultiMedia8',0
+Simple mixer control 'TX DEC0 MUX',0
+Simple mixer control 'TX DEC1 MUX',0
+Simple mixer control 'TX DEC2 MUX',0
+Simple mixer control 'TX DEC3 MUX',0
+Simple mixer control 'TX DEC4 MUX',0
+Simple mixer control 'TX DEC5 MUX',0
+Simple mixer control 'TX DEC6 MUX',0
+Simple mixer control 'TX DEC7 MUX',0
+Simple mixer control 'TX DMIC MUX0',0
+Simple mixer control 'TX DMIC MUX1',0
+Simple mixer control 'TX DMIC MUX2',0
+Simple mixer control 'TX DMIC MUX3',0
+Simple mixer control 'TX DMIC MUX4',0
+Simple mixer control 'TX DMIC MUX5',0
+Simple mixer control 'TX DMIC MUX6',0
+Simple mixer control 'TX DMIC MUX7',0
+Simple mixer control 'TX SMIC MUX0',0
+Simple mixer control 'TX SMIC MUX1',0
+Simple mixer control 'TX SMIC MUX2',0
+Simple mixer control 'TX SMIC MUX3',0
+Simple mixer control 'TX SMIC MUX4',0
+Simple mixer control 'TX SMIC MUX5',0
+Simple mixer control 'TX SMIC MUX6',0
+Simple mixer control 'TX SMIC MUX7',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC0',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC1',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC2',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC3',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC4',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC5',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC6',0
+Simple mixer control 'TX_AIF1_CAP Mixer DEC7',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC0',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC1',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC2',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC3',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC4',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC5',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC6',0
+Simple mixer control 'TX_AIF2_CAP Mixer DEC7',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC0',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC1',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC2',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC3',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC4',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC5',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC6',0
+Simple mixer control 'TX_AIF3_CAP Mixer DEC7',0
+Simple mixer control 'TX_DEC0',0
+Simple mixer control 'TX_DEC1',0
+Simple mixer control 'TX_DEC2',0
+Simple mixer control 'TX_DEC3',0
+Simple mixer control 'TX_DEC4',0
+Simple mixer control 'TX_DEC5',0
+Simple mixer control 'TX_DEC6',0
+Simple mixer control 'TX_DEC7',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia1',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia2',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia3',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia4',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia5',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia6',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia7',0
+Simple mixer control 'USB_RX Audio Mixer MultiMedia8',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia1',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia2',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia3',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia4',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia5',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia6',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia7',0
+Simple mixer control 'WSA_CODEC_DMA_RX_0 Audio Mixer MultiMedia8',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia1',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia2',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia3',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia4',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia5',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia6',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia7',0
+Simple mixer control 'WSA_CODEC_DMA_RX_1 Audio Mixer MultiMedia8',0
+=== set path ===
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=2
+numid=6,iface=MIXER,name='HPHL_COMP Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=7,iface=MIXER,name='HPHR_COMP Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1250,iface=MIXER,name='RX_MACRO RX1 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
+numid=1273,iface=MIXER,name='RX INT1_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=6
+numid=1288,iface=MIXER,name='RX INT1 DEM MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'NORMAL_DSM_OUT'
+  ; Item #1 'CLSH_DSM_OUT'
+  : values=1
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=29,iface=MIXER,name='RX_RX1 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+numid=33,iface=MIXER,name='RX_RX0 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+numid=538,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+=== pcm status (playing) ===
+state: RUNNING
+owner_pid   : 3196
+trigger_time: 317.719969406
+tstamp      : 0.000000000
+delay       : 24960
+avail       : 0
+avail_max   : 18720
+-----
+hw_ptr      : 137280
+appl_ptr    : 162240
+=== codec 3000-30FF ===
+3001: 80
+3008: c1
+3009: f4
+300a: 80
+300b: 82
+300e: a0
+300f: 80
+3010: a0
+3011: 40
+3012: 00
+3013: 00
+3014: 9d
+3015: b9
+3016: 02
+3017: 00
+3018: 00
+3019: 00
+301a: 18
+301b: 30
+301c: 48
+301d: a0
+301e: a0
+301f: a0
+3020: a0
+3021: a0
+3022: 23
+3023: 23
+3024: 90
+3025: 23
+3028: 2a
+3029: 85
+3040: 01
+3041: 00
+3056: 00
+3057: 00
+3058: 00
+3059: 00
+305a: 00
+305b: 30
+305c: 00
+3067: 2b
+3068: 68
+3069: 00
+306a: 50
+306b: fa
+306c: 01
+306d: a4
+306e: fa
+306f: 01
+3070: a4
+3071: fa
+3072: 01
+3073: a4
+3077: 39
+3078: c0
+3079: 6f
+307a: 4f
+307b: 2e
+307c: 00
+307d: c7
+307e: ff
+307f: cc
+3080: 09
+3081: 0a
+3082: 38
+3083: ff
+3084: 00
+3085: 00
+3086: 00
+3087: cc
+3088: 09
+3089: 0a
+308a: 38
+308b: ff
+308c: 00
+308d: 00
+308e: 00
+3097: 40
+3098: 1c
+3099: 02
+309a: 70
+309b: 82
+309c: 31
+309d: 80
+309e: 80
+309f: 51
+30a0: 00
+30a1: 00
+30a2: 77
+30a3: 00
+30a4: 4a
+30a5: eb
+30a6: 45
+30a7: 74
+30a8: 7f
+30a9: 83
+30aa: 98
+30ab: a9
+30ac: 68
+30ad: 64
+30ae: ed
+30af: b0
+30b0: a6
+30b1: 65
+30b2: 00
+30b3: 00
+30b4: 00
+30b5: 32
+30b6: 1f
+30b7: 77
+30b8: a0
+30b9: aa
+30ba: a9
+30bb: aa
+30bc: 8a
+30bd: 88
+30be: 82
+30bf: 82
+30c0: a0
+30c1: aa
+30c2: 50
+30c3: 00
+30c4: 08
+30c5: 44
+30c6: 40
+30c7: aa
+30c8: 14
+30c9: 01
+30ca: 01
+30cb: 80
+30cc: 9a
+30cd: 14
+30ce: 28
+30cf: 16
+30d0: 83
+30d1: 46
+30d2: 50
+30d3: a0
+30d4: e0
+30d5: 50
+30d6: a0
+30d7: e0
+30d8: 54
+30d9: 19
+30da: 9b
+30db: 33
+30dc: 00
+30dd: a8
+30de: 0e
+30df: 20
+30e0: 20
+30e1: 55
+30e2: d9
+30e3: a0
+30e4: 00
+30e9: 22
+30ea: 44
+30eb: db
+30ec: 80
+30ed: b2
+30ee: 00
+30ef: 08
+30f0: f8
+=== codec 3400-34FF ===
+3400: 00
+3401: 01
+3402: 00
+3403: 0a
+3404: 01
+3406: 03
+3407: 00
+3408: 1b
+3409: fb
+340a: 00
+340b: 55
+340c: 00
+340d: bc
+340e: bc
+340f: bc
+3410: 55
+3411: 55
+3412: 55
+3413: 01
+3414: 00
+3417: 66
+3418: 00
+3419: 01
+341a: 63
+341b: 04
+341c: ac
+341d: 04
+341e: 1a
+341f: 03
+3420: bc
+3421: 02
+3422: c7
+3423: f8
+3424: 47
+3425: 43
+3426: b1
+3427: 17
+3428: 4b
+3429: 26
+342a: 32
+342b: 57
+342c: 63
+342d: 7c
+342e: 57
+342f: 00
+3430: 01
+3431: 96
+3432: 09
+3433: ab
+3434: 05
+3435: 1c
+3436: 02
+3437: 17
+3438: 02
+3439: aa
+343a: e3
+343b: 69
+343c: 54
+343d: 02
+343e: 15
+343f: a4
+3440: b5
+3441: 86
+3442: 85
+3443: aa
+3444: e2
+3445: 62
+3446: 55
+3447: a9
+3448: 3d
+3449: 2e
+344a: 01
+344b: 00
+344c: fc
+344d: 01
+344e: 0c
+344f: 00
+3450: 00
+3451: 00
+3452: 00
+3453: 68
+3454: 68
+3455: 68
+3456: 00
+3457: 02
+345a: 07
+345b: 00
+345c: 01
+345d: 01
+345e: 01
+345f: 2b
+3460: 00
+3461: 00
+3462: 00
+3463: 00
+3464: 00
+3465: 03
+3466: 03
+3467: 00
+346a: 00
+346b: 4c
+346c: 9f
+346d: 0f
+346e: 00
+346f: 00
+3470: 00
+3471: 00
+3472: 00
+3473: 00
+3474: 00
+3475: 00
+3476: 00
+3477: 00
+3478: 00
+3479: 00
+347a: 00
+347b: 00
+347c: 00
+347f: 00
+3480: 00
+3481: 00
+3482: 00
+3483: 00
+3484: 00
+3485: 40
+3491: 40
+3492: 00
+3493: 00
+3494: 00
+3495: f1
+3496: f1
+3497: f1
+3498: f1
+3499: 00
+349a: 00
+349b: 00
+349c: 00
+349d: 00
+349e: 1f
+349f: 10
+34a0: 00
+34a1: 00
+34a2: 00
+34a3: 00
+34a4: 00
+34a5: 00
+34a6: 00
+34a7: 00
+34a8: 00
+34a9: 48
+34aa: 00
+34ab: 00
+34ac: 00
+34ad: 00
+34ae: 00
+34af: 00
+34b0: 0a
+34b1: 00
+34b2: 00
+34b3: 00
+34b4: 00
+34b5: 00
+34b6: 00
+34b7: 00
+34b8: 54
+34b9: 43
+34ba: 4d
+34bb: 36
+34bc: 4b
+34bd: 12
+34be: 6c
+34bf: 23
+34c0: 04
+34c1: 0b
+34c2: 00
+34c3: 00
+34c4: 00
+34c5: 93
+34c6: 8b
+34c7: 00
+34c8: 00
+34c9: 9c
+34ca: 9a
+34cb: 00
+34cc: 00
+34cd: 02
+34ce: 00
+34cf: 00
+=== codec 3500-35FF ===
+=== rxmacro 400-49F ===
+400: 00000024
+404: 00000048
+408: 00000067
+40c: 0000008f
+410: 00000003
+414: 00000000
+418: 00000004
+41c: 0000007e
+420: 00000000
+424: 00000008
+428: 00000000
+42c: 00000000
+430: 00000000
+434: 00000002
+438: 00000008
+43c: 00000000
+440: 00000009
+444: 00000000
+448: 00000000
+44c: 00000000
+450: 00000055
+454: 00000055
+458: 00000055
+45c: 00000000
+460: 00000000
+464: 00000000
+468: 00000000
+46c: 00000000
+470: 00000000
+474: 00000000
+478: 00000000
+47c: 00000000
+480: 00000024
+484: 00000048
+488: 00000065
+48c: 0000008f
+490: 00000003
+494: 00000000
+498: 00000004
+49c: 0000007e
+4a0: 00000000
+4a4: 00000008
+4a8: 00000000
+4ac: 00000000
+4b0: 00000000
+4b4: 00000002
+4b8: 00000008
+4bc: 00000000
+4c0: 00000009
+4c4: 00000000
+4c8: 00000000
+4cc: 00000000
+4d0: 00000055
+4d4: 00000055
+4d8: 00000055
+4dc: 00000000
+4e0: 00000000
+4e4: 00000000
+4e8: 00000000
+4ec: 00000000
+4f0: 00000000
+4f4: 00000000
+4f8: 00000000
+4fc: 00000000
+=== rxmacro 200-2FF ===
+200: 00000001
+204: 00000003
+208: 00000000
+20c: 00000039
+210: 00000039
+214: 0000000c
+218: 0000000c
+21c: 00000000
+220: 000000c0
+224: 00000000
+228: 00000080
+22c: 00000000
+230: 00000000
+234: 00000000
+238: 00000007
+23c: 00000000
+240: 00000000
+244: 00000002
+248: 0000009a
+24c: 00000010
+250: 00000000
+254: 00000000
+258: 00000000
+25c: 00000000
+260: 00000000
+264: 00000000
+268: 00000000
+26c: 00000000
+270: 00000000
+274: 00000000
+278: 00000000
+27c: 00000000
+280: 00000000
+284: 00000010
+288: 00000000
+28c: 00000000
+290: 00000004
+294: 000000e0
+298: 00000001
+29c: 00000040
+2a0: 0000002a
+2a4: 00000000
+2a8: 00000000
+2ac: 00000018
+2b0: 00000018
+2b4: 00000003
+2b8: 00000001
+2bc: 00000000
+2c0: 00000000
+2c4: 00000064
+2c8: 00000001
+2cc: 00000000
+2d0: 00000000
+2d4: 00000000
+2d8: 0000000c
+2dc: 00000000
+2e0: 00000077
+2e4: 00000001
+2e8: 00000000
+2ec: 0000004b
+2f0: 00000000
+2f4: 00000001
+2f8: 00000000
+2fc: 00000000
+=== master 0x1000-0x11FF ===
+0x1000: 0x00
+0x1004: 0x00
+0x1008: 0x00
+0x100c: 0x00
+0x1010: 0x00
+0x1014: 0x00
+0x1018: 0x00
+0x101c: 0x0f
+0x1020: 0x00
+0x1024: 0x00
+0x1028: 0x00
+0x102c: 0x00
+0x1030: 0x00
+0x1034: 0x00
+0x1038: 0x00
+0x103c: 0x00
+0x1040: 0x00
+0x1044: 0x00
+0x1048: 0x3fff00
+0x104c: 0x00
+0x1050: 0x00
+0x1054: 0x00
+0x1058: 0x00
+0x105c: 0x0f
+0x1060: 0x00
+0x1064: 0x00
+0x1068: 0x00
+0x106c: 0x00
+0x1070: 0x00
+0x1074: 0x00
+0x1078: 0x00
+0x107c: 0x00
+0x1080: 0x00
+0x1084: 0x00
+0x1088: 0x00
+0x108c: 0x00
+0x1090: 0x04
+0x1094: 0x00
+0x1098: 0x00
+0x109c: 0x00
+0x10a0: 0x00
+0x10a4: 0x00
+0x10a8: 0x00
+0x10ac: 0x00
+0x10b0: 0x00
+0x10b4: 0x00
+0x10b8: 0x00
+0x10bc: 0x00
+0x10c0: 0x00
+0x10c4: 0x00
+0x10c8: 0x00
+0x10cc: 0x00
+0x10d0: 0x00
+0x10d4: 0x00
+0x10d8: 0x00
+0x10dc: 0x00
+0x10e0: 0x00
+0x10e4: 0x00
+0x10e8: 0x00
+0x10ec: 0x00
+0x10f0: 0x00
+0x10f4: 0x00
+0x10f8: 0x00
+0x10fc: 0x00
+0x1100: 0x00
+0x1104: 0x00
+0x1108: 0x00
+0x110c: 0x00
+0x1110: 0x00
+0x1114: 0x00
+0x1118: 0x00
+0x111c: 0x00
+0x1120: 0x00
+0x1124: 0x3000003
+0x1128: 0x01
+0x112c: 0x01
+0x1130: 0x00
+0x1134: 0x00
+0x1138: 0x00
+0x113c: 0x00
+0x1140: 0x00
+0x1144: 0x00
+0x1148: 0x00
+0x114c: 0x00
+0x1150: 0x00
+0x1154: 0x00
+0x1158: 0x00
+0x115c: 0x00
+0x1160: 0x00
+0x1164: 0x03
+0x1168: 0x01
+0x116c: 0x00
+0x1170: 0x00
+0x1174: 0x00
+0x1178: 0x00
+0x117c: 0x00
+0x1180: 0x00
+0x1184: 0x00
+0x1188: 0x00
+0x118c: 0x00
+0x1190: 0x00
+0x1194: 0x00
+0x1198: 0x00
+0x119c: 0x00
+0x11a0: 0x00
+0x11a4: 0x00
+0x11a8: 0x00
+0x11ac: 0x00
+0x11b0: 0x00
+0x11b4: 0x00
+0x11b8: 0x00
+0x11bc: 0x00
+0x11c0: 0x00
+0x11c4: 0x00
+0x11c8: 0x00
+0x11cc: 0x00
+0x11d0: 0x00
+0x11d4: 0x00
+0x11d8: 0x00
+0x11dc: 0x00
+0x11e0: 0x00
+0x11e4: 0x00
+0x11e8: 0x00
+0x11ec: 0x00
+0x11f0: 0x00
+0x11f4: 0x00
+0x11f8: 0x00
+0x11fc: 0x00
+=== aplay log ===
+正在播放 WAVE '/tmp/hp.wav' : Signed 16 bit Little Endian, 频率48000Hz， Stereo
+=== dmesg tail ===
+[   50.807777] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   50.810287] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   50.815774] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   50.818687] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   53.081897] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   58.526499] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   76.284469] panel-nt36672c-tianma ae94000.dsi.0: panel unprepare: enter
+[   76.426637] panel-nt36672c-tianma ae94000.dsi.0: panel power mode (after-off): 0x08 ret=1
+[   76.426867] msm_dsi ae94000.dsi: DSI post_disable: kept on, skip
+[   90.080227] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   95.481008] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  127.045855] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  132.445486] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  140.692166] msm_dsi ae94000.dsi: DSI pre_enable: kept on, skip
+[  140.692262] panel-nt36672c-tianma ae94000.dsi.0: panel prepare: vddio enabled=1 voltage=1896000 uV
+[  140.703534] panel-nt36672c-tianma ae94000.dsi.0: panel prepare: attempt 1
+[  140.842129] panel-nt36672c-tianma ae94000.dsi.0: panel reset gpio level=0
+[  141.148083] panel-nt36672c-tianma ae94000.dsi.0: panel power mode (after-init): 0x9c ret=1
+[  141.179342] panel-nt36672c-tianma ae94000.dsi.0: panel power mode (after-pps): 0x9c ret=1
+[  142.035025] novatek-nt36672c-spi spi0.0: bring-up retry 1: state=0xa3 ret=0 scanning=1
+[  171.463781] panel-nt36672c-tianma ae94000.dsi.0: panel unprepare: enter
+[  171.604930] panel-nt36672c-tianma ae94000.dsi.0: panel power mode (after-off): 0x08 ret=1
+[  171.605243] msm_dsi ae94000.dsi: DSI post_disable: kept on, skip
+[  226.476656] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  231.872429] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  263.443055] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  268.842213] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  289.256173] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  289.258495] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  289.261124] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  289.264349] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  299.989985] wcd937x_codec audio-codec-0: clk already disabled
+[  300.409057] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  305.808065] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  320.727771] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  320.730375] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  320.732998] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  320.736042] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[  331.786893] wcd937x_codec audio-codec-0: clk already disabled
+=== DONE ===

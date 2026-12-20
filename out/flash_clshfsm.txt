@@ -1,0 +1,56 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+IMG_SIZE=50085888 sha=6b9c6404f267bcd291f99d4b55f6d9df980965eac91c963c3b2bc64e3904a787
+50085888 bytes (50 MB, 48 MiB) copied, 0.271621 s, 184 MB/s
+VERIFY_OK
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+wait 1
+wait 2
+wait 3
+wait 4
+wait 5
+wait 6
+wait 7
+wait 8
+wait 9
+wait 10
+wait 11
+wait 12
+wait 13
+wait 14
+BACK: Linux gauguin 7.3.7 #144 SMP PREEMPT Sat Dec 19 20:28:35 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== snap run ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== pre-play regs ===
+3008: 00 3009: 00 3098: 3a 3099: 00 30af: f0 30bf: 82 30d1: 46 3133: 81 3138: 00 
+i=1 [SETUP] 3008:=00 3009:=00 3098:=3a 3099:=00 30af:=f0 3133:=81 3138:=00 
+i=2 [RUNNING] 3008:=cd 3009:=f4 3098:=3a 3099:=00 30af:=f0 3133:=86 3138:=20 
+i=3 [RUNNING] 3008:=cd 3009:=f4 3098:=3a 3099:=00 30af:=f0 3133:=86 3138:=20 
+i=43 [] 3008:=00 3009:=00 3098:=3a 3099:=00 30af:=f0 3133:=81 3138:=00 
+i=44 [] 3008:=00 3009:=00 3098:=3a 3099:=00 30af:=f0 3133:=81 3138:=00 
+i=45 [] 3008:=00 3009:=00 3098:=3a 3099:=00 30af:=f0 3133:=81 3138:=00 
+=== post-play regs (2s later) ===
+3008: 00 3009: 00 3098: 3a 3099: 00 30af: f0 3133: 81 3138: 00 
+LOHIFI_SNAP_DONE
+=== CLSH3 dmesg ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+[   11.803781] wcd937x_codec audio-codec-0: CLSH3 set_state req=2 en=1 mode=4
+[   11.803827] wcd937x_codec audio-codec-0: CLSH3 hph_l req=2 en=1 mode=4 users b=0 f=0
+[   11.803906] wcd937x_codec audio-codec-0: CLSH3 force_iq en=1 mode=4
+[   11.804112] wcd937x_codec audio-codec-0: CLSH3 fb_ctrl en=1 mode=4 users=0
+[   11.804946] wcd937x_codec audio-codec-0: CLSH3 buck_ctrl en=1 mode=4 users=0
+[   11.917723] wcd937x_codec audio-codec-0: CLSH3 set_state req=4 en=0 mode=4
+[   11.917863] wcd937x_codec audio-codec-0: CLSH3 fb_ctrl en=0 mode=0 users=1
+[   11.918642] wcd937x_codec audio-codec-0: CLSH3 buck_ctrl en=0 mode=0 users=1
+[   11.920064] wcd937x_codec audio-codec-0: CLSH3 force_iq en=0 mode=0
+[   22.608975] wcd937x_codec audio-codec-0: CLSH3 set_state req=2 en=1 mode=4
+[   22.610598] wcd937x_codec audio-codec-0: CLSH3 hph_l req=2 en=1 mode=4 users b=0 f=0
+[   22.612198] wcd937x_codec audio-codec-0: CLSH3 force_iq en=1 mode=4
+[   22.613888] wcd937x_codec audio-codec-0: CLSH3 fb_ctrl en=1 mode=4 users=0
+[   22.616265] wcd937x_codec audio-codec-0: CLSH3 buck_ctrl en=1 mode=4 users=0
+[   30.768819] wcd937x_codec audio-codec-0: CLSH3 set_state req=4 en=0 mode=4
+[   30.772836] wcd937x_codec audio-codec-0: CLSH3 fb_ctrl en=0 mode=0 users=1
+[   30.777522] wcd937x_codec audio-codec-0: CLSH3 buck_ctrl en=0 mode=0 users=1
+[   30.782635] wcd937x_codec audio-codec-0: CLSH3 force_iq en=0 mode=0
+FLASH_CLSHFSM_DONE

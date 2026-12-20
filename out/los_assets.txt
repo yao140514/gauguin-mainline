@@ -1,0 +1,119 @@
+total 533312
+drwxr-xr-x 40 yao14 yao14      4096 Dec 19 20:28 .
+drwxr-x--- 33 yao14 yao14      4096 Dec 19 12:42 ..
+-rw-r--r--  1 yao14 yao14    163750 Nov  1 16:08 .config.bak_before_susfs
+-rw-r--r--  1 yao14 yao14    163750 Nov  1 15:35 .config.bak_susfs2
+drwxr-xr-x  3 yao14 yao14      4096 Dec  4 21:12 ack
+drwxr-xr-x  3 yao14 yao14      4096 Dec  5 19:04 backup_KernelSU_4.2.1_20261205
+-rw-r--r--  1 yao14 yao14      2312 Oct 25 02:08 backup_gauguin.config_20261205
+-rw-r--r--  1 yao14 yao14    166310 Dec  5 19:04 backup_out.config_20261205
+-rw-r--r--  1 yao14 yao14    166644 Dec  5 19:51 backup_out.config_before_419fix
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 19:11 backup_repack_final_20261205
+-rw-r--r--  1 yao14 yao14      1766 Oct 24 16:47 build10.log
+-rw-r--r--  1 yao14 yao14       612 Oct 18 15:09 build9.log
+-rw-r--r--  1 yao14 yao14    113761 Oct 18 15:54 build9b.log
+-rw-r--r--  1 yao14 yao14      3930 Nov  1 16:20 build_susfs.log
+-rw-r--r--  1 yao14 yao14      1101 Nov  1 16:30 build_susfs2.log
+-rw-r--r--  1 yao14 yao14      1056 Nov  1 16:49 build_susfs3.log
+drwxr-xr-x 16 yao14 yao14      4096 Dec 19 08:25 dl
+drwxr-xr-x 26 yao14 yao14      4096 Dec  5 10:04 fork-7.2
+-rw-r--r--  1 yao14 yao14  16777216 Dec 12 17:43 fw.img
+drwxr-xr-x  4 yao14 yao14      4096 Dec  4 21:13 gauguin-mainline-notes
+drwxr-xr-x  9 yao14 yao14      4096 Dec  5 07:37 initramfs
+drwxr-xr-x 10 yao14 yao14      4096 Dec 19 20:28 initramfs-build
+drwxr-xr-x  4 yao14 yao14      4096 Oct 24 09:39 k419-src
+drwxrwxrwx 27 yao14 yao14      4096 Nov 20 22:12 kernel
+-rw-r--r--  1 yao14 yao14    936381 Dec  5 20:10 kernel-integration.patch
+drwxr-xr-x 10 yao14 yao14      4096 Dec 19 08:05 libssc
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 13:49 lineage24
+drwxr-xr-x 26 yao14 yao14      4096 Dec 19 20:28 linux-7.3.7
+drwxr-xr-x 26 yao14 yao14      4096 Dec 12 16:30 linux-7.3.8
+drwxr-xr-x 30 yao14 yao14      4096 Dec  5 20:10 los24
+drwxr-xr-x 29 yao14 yao14      4096 Dec  5 20:22 los24-builtin
+drwxr-xr-x 28 yao14 yao14      4096 Dec  5 20:22 los24-export
+drwxr-xr-x 26 yao14 yao14      4096 Aug 17 05:32 mainline
+drwxr-xr-x  2 yao14 yao14      4096 Dec 18 22:35 mm-src
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 18:07 mnt_o
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 18:05 mnt_wlfw3
+-rw-r--r--  1 yao14 yao14 335544320 Dec 18 22:26 modem_part.img
+drwxr-xr-x  4 yao14 yao14      4096 Dec 18 22:27 modem_pr_dump
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 10:01 out
+---
+/home/yao14/gauguin/mainline/io_uring/openclose.h
+/home/yao14/gauguin/mainline/io_uring/openclose.c
+/home/yao14/gauguin/mainline/lib/closure.c
+/home/yao14/gauguin/fork-7.2/io_uring/openclose.o
+/home/yao14/gauguin/fork-7.2/io_uring/openclose.h
+/home/yao14/gauguin/fork-7.2/io_uring/.openclose.o.cmd
+/home/yao14/gauguin/fork-7.2/io_uring/openclose.c
+/home/yao14/gauguin/fork-7.2/lib/closure.c
+/home/yao14/gauguin/lineage24
+/home/yao14/gauguin/los24
+/home/yao14/gauguin/los24-builtin
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0
+/home/yao14/gauguin/linux-7.3.7/io_uring/openclose.o
+/home/yao14/gauguin/linux-7.3.7/io_uring/openclose.h
+/home/yao14/gauguin/linux-7.3.7/io_uring/.openclose.o.cmd
+/home/yao14/gauguin/linux-7.3.7/io_uring/openclose.c
+/home/yao14/gauguin/linux-7.3.7/lib/closure.c
+/home/yao14/gauguin/linux-7.3.8/io_uring/openclose.o
+/home/yao14/gauguin/linux-7.3.8/io_uring/openclose.h
+/home/yao14/gauguin/linux-7.3.8/io_uring/.openclose.o.cmd
+/home/yao14/gauguin/linux-7.3.8/io_uring/openclose.c
+/home/yao14/gauguin/linux-7.3.8/lib/closure.c
+/home/yao14/gauguin/los24-export
+---
+total 821684
+drwxr-xr-x 16 yao14 yao14      4096 Dec 19 08:25 .
+drwxr-xr-x 40 yao14 yao14      4096 Dec 19 20:28 ..
+-rw-r--r--  1 yao14 yao14      1936 Dec  4 21:21 APKBUILD-sm6350
+-rwxr-xr-x  1 yao14 yao14   4043683 Dec  5 10:28 alpine-minirootfs-3.25.0-aarch64.tar.gz
+drwxr-xr-x  2 yao14 yao14      4096 Dec 13 08:38 aw8624
+drwxr-xr-x  3 yao14 yao14      4096 Dec  5 07:37 busybox-x
+-rw-r--r--  1 yao14 yao14    665986 Dec  5 07:37 busybox.apk
+-rwxr-xr-x  1 yao14 yao14    222303 Dec  5 07:36 config-final.aarch64
+-rw-r--r--  1 yao14 yao14    206383 Dec  4 21:23 config-sm6350.aarch64
+-rw-r--r--  1 yao14 yao14        96 Dec  4 21:23 curl-737.log
+-rw-r--r--  1 yao14 yao14         0 Dec  4 21:17 curl-linux.log
+-rw-r--r--  1 yao14 yao14      1118 Dec  4 21:21 deviceinfo
+drwxr-xr-x  2 yao14 yao14      4096 Dec  5 13:53 feat
+drwxr-xr-x  2 yao14 yao14      4096 Dec  4 21:22 fork
+-rwxr-xr-x  1 yao14 yao14 265872854 Dec  5 07:36 fork-7.2.tar.gz
+drwxr-xr-x  9 yao14 yao14      4096 Aug 20  2025 hexagonrpc-0.4.0
+-rw-r--r--  1 yao14 yao14     41978 Dec 19 08:13 hexagonrpc-0.4.0.tar.gz
+drwxr-xr-x 10 yao14 yao14      4096 Aug 13 22:48 hexagonrpc-0.5.0
+-rw-r--r--  1 yao14 yao14     43751 Dec 19 08:22 hexagonrpc-0.5.0.tar.gz
+drwxr-xr-x 10 yao14 yao14      4096 Nov 23 05:51 hexagonrpc-main
+-rw-r--r--  1 yao14 yao14     48490 Dec 19 08:22 hexagonrpc-main.tar.gz
+drwxr-xr-x 10 yao14 yao14      4096 Dec 19 08:25 hexagonrpc-pr31
+-rw-r--r--  1 yao14 yao14     53761 Dec 19 08:25 hexagonrpc-pr31.tar.gz
+drwxr-xr-x  2 yao14 yao14      4096 Dec 19 08:13 hexagonrpcd-aux
+drwxr-xr-x  6 yao14 yao14      4096 Mar  3  2026 iio-sensor-proxy-3.9
+-rw-r--r--  1 yao14 yao14     78940 Dec 19 08:13 iio-sensor-proxy-3.9.tar.gz
+-rw-r--r--  1 yao14 yao14       306 Dec 19 08:09 iio-sensor-proxy.tar.gz
+-rw-r--r--  1 yao14 yao14 160068116 Dec  4 21:18 linux-7.2.tar.xz
+-rw-r--r--  1 yao14 yao14 162692888 Dec  4 21:29 linux-7.3.7.tar.xz
+total 1293784
+drwxr-xr-x  3 yao14 yao14       4096 Dec 19 09:26 .
+drwxr-xr-x 40 yao14 yao14       4096 Dec 19 20:28 ..
+-rw-r--r--  1 yao14 yao14    3268741 Dec 19 08:17 acdbdata.tar.gz
+-rw-r--r--  1 yao14 yao14      53478 Dec 19 09:26 audio_platform_info.xml
+-rw-r--r--  1 yao14 yao14       5558 Dec 19 08:58 audiodiag-varb.log
+-rw-r--r--  1 yao14 yao14      17477 Dec 19 09:00 audiodiag-varb2.log
+-rw-r--r--  1 yao14 yao14       3548 Dec 18 20:29 gauguin-audio-overlay.dtsi
+-rw-r--r--  1 yao14 yao14      18109 Dec 19 08:56 gauguin-dts-apps39-stable.dts
+-rw-r--r--  1 yao14 yao14      23312 Dec 18 21:13 gauguin-full-v4.dts
+-rw-r--r--  1 yao14 yao14      24224 Dec 19 09:00 gauguin-v4-new.dts
+-rw-r--r--  1 yao14 yao14      21698 Dec 19 07:55 gauguin-variant-b.dts
+-rw-r--r--  1 yao14 yao14      22540 Dec 19 08:56 gauguin-variant-b2.dts
+-rw-r--r--  1 yao14 yao14      17236 Dec 18 20:29 lagoon-audio-overlay.dtsi
+-rw-r--r--  1 yao14 yao14       5550 Dec 18 20:29 lagoon-audio.dtsi
+-rw-r--r--  1 yao14 yao14      30315 Dec 18 20:29 lagoon-lpi.dtsi
+-rw-r--r--  1 yao14 yao14     102968 Dec 18 20:29 lagoon.dtsi
+-rw-r--r--  1 yao14 yao14     147450 Dec 19 09:25 mixer_paths_lagoonqrd.xml
+-rw-r--r--  1 yao14 yao14      39220 Dec 19 09:25 mixer_paths_overlay_static.xml
+-rw-r--r--  1 yao14 yao14      23681 Dec 18 20:32 msm-audio-lpass.dtsi
+-rw-r--r--  1 yao14 yao14    3276022 Dec 19 08:16 ssc-vendor-files.tar.gz
+-rw-r--r--  1 yao14 yao14    2097152 Dec 19 08:14 super_meta.bin
+drwxr-xr-x  4 yao14 yao14       4096 Dec 19 08:16 vendor-extract
+-rw-r--r--  1 yao14 yao14 1315581952 Dec 19 08:16 vendor-gauguin.img

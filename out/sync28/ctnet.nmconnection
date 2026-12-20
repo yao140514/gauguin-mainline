@@ -1,0 +1,18 @@
+[connection]
+id=ctnet
+type=gsm
+uuid=1970534d-807a-4f66-b624-5fc3e3bb37cd
+interface-name=qrtr0
+
+[gsm]
+apn=ctnet
+
+[ipv4]
+method=auto
+
+[ipv6]
+method=auto
+#Netplan: passthrough setting
+addr-gen-mode=default
+
+[proxy]

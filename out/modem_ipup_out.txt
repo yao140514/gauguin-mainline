@@ -1,0 +1,22 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== before
+6: qmapmux0.0@rmnet_ipa0: <> mtu 1496 qdisc noop state DOWN group default qlen 1000
+    link/[519] 
+6: qmapmux0.0@rmnet_ipa0: <UP,LOWER_UP> mtu 1496 qdisc pfifo_fast state UNKNOWN group default qlen 1000
+    link/[519] 
+    inet 10.147.116.251/29 scope global qmapmux0.0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::d83d:54ff:fefe:f811/64 scope link tentative 
+       valid_lft forever preferred_lft forever
+=== route via qmapmux
+default via 10.147.116.252 dev qmapmux0.0 metric 300 
+10.147.116.248/29 dev qmapmux0.0 proto kernel scope link src 10.147.116.251 
+=== ping via qmapmux
+--- 223.5.5.5 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 274.463/448.553/622.644/174.090 ms
+=== test_mobile.py
+TCP via qmapmux0.0: CONNECTED 223.5.5.5:53
+UDP DNS via qmapmux0.0: GOT 61 bytes from ('223.5.5.5', 53)
+MOBILE_TEST_DONE

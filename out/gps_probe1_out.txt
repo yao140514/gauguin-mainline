@@ -1,0 +1,273 @@
+=== uname ===
+Linux gauguin 7.3.7 #144 SMP PREEMPT Sat Dec 19 20:28:35 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== gnss class/dev ===
+ls: cannot access '/sys/class/gnss': No such file or directory
+ls: cannot access '/dev/gnss*': No such file or directory
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 100000.clock-controller -> ../../../devices/platform/soc@0/100000.clock-controller
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 146aa94c.pil-reloc -> ../../../devices/platform/soc@0/14680000.sram/146aa94c.pil-reloc
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 18200000.rsc:clock-controller -> ../../../devices/platform/soc@0/18200000.rsc/18200000.rsc:clock-controller
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 1f40000.hwlock -> ../../../devices/platform/soc@0/1f40000.hwlock
+lrwxrwxrwx 1 root root 0 Oct 16 03:13 3000000.remoteproc:glink-edge:apr:service@4:clock-controller -> ../../../devices/platform/soc@0/3000000.remoteproc/remoteproc/remoteproc0/3000000.remoteproc:glink-edge/3000000.remoteproc:glink-edge.apr_audio_svc.-1.-1/aprsvc:service:4:4/3000000.remoteproc:glink-edge:apr:service@4:clock-controller
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 3d90000.clock-controller -> ../../../devices/platform/soc@0/3d90000.clock-controller
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 aaf0000.clock-controller -> ../../../devices/platform/soc@0/aaf0000.clock-controller
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 ad00000.clock-controller -> ../../../devices/platform/soc@0/ad00000.clock-controller
+lrwxrwxrwx 1 root root 0 Oct 15 15:58 af00000.clock-controller -> ../../../devices/platform/soc@0/af00000.clock-controller
+=== qrtr ===
+ls: cannot access '/dev/qrtr*': No such file or directory
+ls: cannot access '/dev/qrtr-tun': No such file or directory
+=== /dev ===
+drwxr-xr-x  2 root    root        2560 Oct 16 03:13 block
+=== wwan ===
+ls: cannot access '/sys/class/wwan': No such file or directory
+ls: cannot access '/sys/class/wwan/*/': No such file or directory
+=== net ===
+4: rmnet_ipa0: <UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN mode DEFAULT group default qlen 1000
+6: qmapmux0.0@rmnet_ipa0: <UP,LOWER_UP> mtu 1410 qdisc pfifo_fast state UNKNOWN mode DEFAULT group default qlen 1000
+=== proc net ===
+lo
+qmapmux0.0
+rmnet_ipa0
+usb0
+usb1
+wlan0
+=== dmesg gnss/loc/qrtr ===
+[    9.353392] ath10k_snoc 18800000.wifi: qmi chip_id 0x320 chip_family 0x4001 board_id 0xff soc_id 0x400d0000
+[    9.357469] ath10k_snoc 18800000.wifi: qmi fw_version 0x33178013 fw_build_timestamp 2021-12-15 10:31 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL.3.3.1.c11-00019-QCAHLSWMTPLZ-1
+=== device tree gnss/loc nodes ===
+=== remoteproc ===
+adsp
+running
+modem
+running
+=== rpmsg ===
+3000000.remoteproc:glink-edge.IPCRTR.-1.-1
+3000000.remoteproc:glink-edge.LOOPBACK_CTL_LPASS.-1.-1
+3000000.remoteproc:glink-edge.apr_audio_svc.-1.-1
+3000000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+3000000.remoteproc:glink-edge.rpmsg_ctrl.0.0
+4080000.remoteproc:glink-edge.DATA1.-1.-1
+4080000.remoteproc:glink-edge.DATA11.-1.-1
+4080000.remoteproc:glink-edge.DATA2.-1.-1
+4080000.remoteproc:glink-edge.DATA3.-1.-1
+4080000.remoteproc:glink-edge.DATA4.-1.-1
+4080000.remoteproc:glink-edge.DS.-1.-1
+4080000.remoteproc:glink-edge.IPCRTR.-1.-1
+4080000.remoteproc:glink-edge.LOOPBACK_CTL_MPSS.-1.-1
+4080000.remoteproc:glink-edge.SSM_RTR_MODEM_APPS.-1.-1
+4080000.remoteproc:glink-edge.apr_voice_svc.-1.-1
+4080000.remoteproc:glink-edge.glink_ssr.-1.-1
+4080000.remoteproc:glink-edge.rpmsg_ctrl.0.0
+=== moderation/modem ===
+    /org/freedesktop/ModemManager1/Modem/0 [QUALCOMM INCORPORATED] 0
+  -----------------------------------
+  General  |                    path: /org/freedesktop/ModemManager1/Modem/0
+           |               device id: b021c1fc2c6e14c417e03980d7c05b07b615171f
+  -----------------------------------
+  Hardware |            manufacturer: QUALCOMM INCORPORATED
+           |                   model: 0
+           |       firmware revision: 2.5.1.c1-1.1-5041.18-0420_2008_98c9f48c77  1  [Nov 14 2022 10:00:00]
+           |            h/w revision: 10000
+           |               supported: gsm-umts, lte, 5gnr
+           |                          cdma-evdo, lte, 5gnr
+           |                          lte, 5gnr
+           |                          cdma-evdo, gsm-umts, lte, 5gnr
+           |                 current: gsm-umts, lte, 5gnr
+           |            equipment id: 860131050089913
+  -----------------------------------
+  System   |                  device: qcom-soc
+           |                 drivers: qrtr, ipa
+           |                  plugin: qcom-soc
+           |            primary port: qrtr0
+           |                   ports: qrtr0 (qmi), rmnet_ipa0 (net)
+  -----------------------------------
+  Numbers  |                     own: 
+  -----------------------------------
+  Status   |                    lock: sim-pin2
+           |          unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)
+           |                   state: [32mconnected[0m
+           |             power state: on
+           |             access tech: lte
+           |          signal quality: 62% (recent)
+  -----------------------------------
+  Modes    |               supported: allowed: 2g; preferred: none
+           |                          allowed: 3g; preferred: none
+           |                          allowed: 2g, 3g; preferred: 3g
+           |                          allowed: 2g, 3g; preferred: 2g
+           |                          allowed: 2g, 4g; preferred: 4g
+           |                          allowed: 2g, 4g; preferred: 2g
+           |                          allowed: 3g, 4g; preferred: 4g
+           |                          allowed: 3g, 4g; preferred: 3g
+           |                          allowed: 2g, 3g, 4g; preferred: 4g
+           |                          allowed: 2g, 3g, 4g; preferred: 3g
+=== tools ===
+/usr/bin/qmicli
+/usr/bin/mmcli
+/usr/bin/qrtr-lookup
+/usr/bin/python3
+=== systemd services ===
+  modem-boot-fix.service                        loaded active exited  Ensure ModemManager created the modem object (retry if boot race)
+  modem-start.service                           loaded active exited  Start Qualcomm adsp + modem (mpss) and retry WCN3990 WiFi
+  ModemManager.service                          loaded active running Modem Manager
+  rc-local.service                              loaded active running /etc/rc.local Compatibility
+  rmtfs.service                                 loaded active running Qualcomm rmtfs (modem EFS proxy, partition mode)
+  tqftpserv.service                             loaded active running Qualcomm TFTP server (serves wlanmdsp.mbn to modem over QRTR)
+=== packages ===
+ii  gir1.2-qmi-1.0:arm64                 1.35.2-0ubuntu2                          arm64        GObject introspection data for libqmi-glib
+ii  gir1.2-qrtr-1.0:arm64                1.2.2-1ubuntu4                           arm64        GObject introspection data for libqrtr-glib
+ii  libqmi-glib-dev:arm64                1.35.2-0ubuntu2                          arm64        Header files for adding QMI support to applications that use glib
+ii  libqmi-glib5:arm64                   1.35.2-0ubuntu2                          arm64        Support library to use the Qualcomm MSM Interface (QMI) protocol
+ii  libqmi-proxy                         1.35.2-0ubuntu2                          arm64        Proxy to communicate with QMI ports
+ii  libqmi-utils                         1.35.2-0ubuntu2                          arm64        Utilities to use the QMI protocol from the command line
+ii  libqrtr-glib-dev:arm64               1.2.2-1ubuntu4                           arm64        Development files for libqrtr-glib
+ii  libqrtr-glib0:arm64                  1.2.2-1ubuntu4                           arm64        Support library to use the QRTR protocol
+ii  modemmanager                         1.23.4-0ubuntu2                          arm64        D-Bus service for managing modems
+=== kernel config ===
+CONFIG_LOCALVERSION=""
+CONFIG_LOCALVERSION_AUTO=y
+CONFIG_GENERIC_CLOCKEVENTS=y
+CONFIG_GENERIC_CLOCKEVENTS_BROADCAST=y
+# CONFIG_POSIX_AUX_CLOCKS is not set
+CONFIG_GENERIC_SCHED_CLOCK=y
+# CONFIG_DEBUG_PERF_USE_VMALLOC is not set
+CONFIG_LOCKDEP_SUPPORT=y
+CONFIG_RELOCATABLE=y
+CONFIG_PM_WAKELOCKS=y
+CONFIG_PM_WAKELOCKS_LIMIT=100
+CONFIG_PM_WAKELOCKS_GC=y
+CONFIG_HAVE_CMPXCHG_LOCAL=y
+CONFIG_HAVE_PV_STEAL_CLOCK_GEN=y
+CONFIG_HAVE_ARCH_HUGE_VMALLOC=y
+CONFIG_HAVE_ARCH_PREL32_RELOCATIONS=y
+# CONFIG_LOCK_EVENT_COUNTS is not set
+CONFIG_ARCH_SUPPORTS_DEBUG_PAGEALLOC=y
+CONFIG_BLOCK=y
+CONFIG_BLOCK_LEGACY_AUTOLOAD=y
+CONFIG_BLOCK_HOLDER_DEPRECATED=y
+CONFIG_UNINLINE_SPIN_UNLOCK=y
+CONFIG_LOCK_SPIN_ON_OWNER=y
+CONFIG_ARCH_USE_QUEUED_SPINLOCKS=y
+CONFIG_QUEUED_SPINLOCKS=y
+# CONFIG_QUEUED_SPINLOCKS_TRACE_CONTENDED_RELEASE is not set
+CONFIG_ARCH_USE_QUEUED_RWLOCKS=y
+CONFIG_QUEUED_RWLOCKS=y
+CONFIG_ZSMALLOC=y
+# Zsmalloc allocator options
+# Zsmalloc is a common backend allocator for zswap & zram
+# CONFIG_ZSMALLOC_STAT is not set
+CONFIG_ZSMALLOC_CHAIN_SIZE=8
+# end of Zsmalloc allocator options
+# Slab allocator options
+# CONFIG_KMALLOC_PARTITION_CACHES is not set
+# end of Slab allocator options
+# CONFIG_SHUFFLE_PAGE_ALLOCATOR is not set
+CONFIG_ARCH_KEEP_MEMBLOCK=y
+CONFIG_SPLIT_PTE_PTLOCKS=y
+CONFIG_ARCH_ENABLE_SPLIT_PMD_PTLOCK=y
+CONFIG_SPLIT_PMD_PTLOCKS=y
+CONFIG_CONTIG_ALLOC=y
+CONFIG_PAGE_BLOCK_MAX_ORDER=10
+CONFIG_ARCH_SUPPORTS_PER_VMA_LOCK=y
+CONFIG_PER_VMA_LOCK=y
+CONFIG_LOCK_MM_AND_FIND_VMA=y
+CONFIG_QRTR=y
+CONFIG_QRTR_SMD=y
+CONFIG_QRTR_TUN=m
+# CONFIG_QCOM_SSC_BLOCK_BUS is not set
+# CONFIG_MHI_BUS is not set
+# CONFIG_MHI_BUS_EP is not set
+# CONFIG_GNSS is not set
+# CONFIG_DM_DEBUG_BLOCK_MANAGER_LOCKING is not set
+CONFIG_RMNET=y
+# CONFIG_VIA_VELOCITY is not set
+# CONFIG_USB_NET_QMI_WWAN is not set
+# CONFIG_WWAN is not set
+# PTP clock support
+CONFIG_PTP_1588_CLOCK=y
+CONFIG_PTP_1588_CLOCK_OPTIONAL=y
+# Enable PHYLIB and NETWORK_PHY_TIMESTAMPING to see the additional clocks.
+CONFIG_PTP_1588_CLOCK_KVM=y
+CONFIG_PTP_1588_CLOCK_VMCLOCK=y
+# CONFIG_PTP_1588_CLOCK_IDT82P33 is not set
+# CONFIG_PTP_1588_CLOCK_IDTCM is not set
+# CONFIG_PTP_1588_CLOCK_FC3W is not set
+# CONFIG_PTP_1588_CLOCK_MOCK is not set
+# end of PTP clock support
+# CONFIG_THERMAL_DEFAULT_GOV_POWER_ALLOCATOR is not set
+CONFIG_THERMAL_GOV_POWER_ALLOCATOR=y
+# CONFIG_MFD_LOCHNAGAR is not set
+CONFIG_DRM_FBDEV_OVERALLOC=100
+CONFIG_SND_USB_AUDIO_QMI=m
+CONFIG_SND_SOC_QDSP6_AFE_CLOCKS=y
+CONFIG_SND_SOC_QDSP6_PRM_LPASS_CLOCKS=y
+CONFIG_MMC_BLOCK=y
+CONFIG_MMC_BLOCK_MINORS=32
+# Clock driver for ARM Reference designs
+# end of Clock driver for ARM Reference designs
+# Cixtech Audio Subsystem Clock Driver
+# end of Cixtech Audio Subsystem Clock Driver
+CONFIG_HWSPINLOCK=y
+CONFIG_HWSPINLOCK_QCOM=y
+# Clock Source drivers
+# end of Clock Source drivers
+CONFIG_QCOM_QMI_HELPERS=y
+# Clock Generator/Distribution
+# end of Clock Generator/Distribution
+# Phase-Locked Loop (PLL) frequency synthesizers
+# end of Phase-Locked Loop (PLL) frequency synthesizers
+CONFIG_EXPORTFS_BLOCK_OPS=y
+CONFIG_FILE_LOCKING=y
+CONFIG_PNFS_BLOCK=m
+CONFIG_NFSD_BLOCKLAYOUT=y
+CONFIG_LOCKD=m
+CONFIG_LOCKD_V4=y
+# CONFIG_NFS_LOCALIO is not set
+CONFIG_SECURITY_LOCKDOWN_LSM=y
+CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
+CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y
+# CONFIG_LOCK_DOWN_KERNEL_FORCE_INTEGRITY is not set
+# CONFIG_LOCK_DOWN_KERNEL_FORCE_CONFIDENTIALITY is not set
+# CONFIG_SECURITY_LANDLOCK is not set
+CONFIG_LSM="landlock,lockdown,yama,loadpin,safesetid,apparmor,selinux,smack,tomoyo,ipe,bpf"
+# CONFIG_INIT_ON_ALLOC_DEFAULT_ON is not set
+# Block ciphers
+# end of Block ciphers
+CONFIG_CRYPTO_JITTERENTROPY_MEMORY_BLOCKS=64
+CONFIG_CRYPTO_JITTERENTROPY_MEMORY_BLOCKSIZE=32
+CONFIG_ARCH_USE_CMPXCHG_LOCKREF=y
+CONFIG_XOR_BLOCKS=y
+CONFIG_XOR_BLOCKS_ARCH=y
+CONFIG_GENERIC_ALLOCATOR=y
+CONFIG_DMA_BOUNCE_UNALIGNED_KMALLOC=y
+CONFIG_SGL_ALLOC=y
+# CONFIG_DEBUG_PAGEALLOC is not set
+# CONFIG_PER_VMA_LOCK_STATS is not set
+# CONFIG_MEM_ALLOC_PROFILING is not set
+CONFIG_HAVE_ARCH_KASAN_VMALLOC=y
+# Debug Oops, Lockups and Hangs
+# CONFIG_SOFTLOCKUP_DETECTOR is not set
+CONFIG_HAVE_HARDLOCKUP_DETECTOR_BUDDY=y
+# CONFIG_HARDLOCKUP_DETECTOR is not set
+# CONFIG_TEST_LOCKUP is not set
+# end of Debug Oops, Lockups and Hangs
+# Lock Debugging (spinlocks, mutexes, etc...)
+CONFIG_LOCK_DEBUGGING_SUPPORT=y
+# CONFIG_PROVE_LOCKING is not set
+# CONFIG_LOCK_STAT is not set
+# CONFIG_DEBUG_SPINLOCK is not set
+# CONFIG_DEBUG_LOCK_ALLOC is not set
+# CONFIG_DEBUG_LOCKING_API_SELFTESTS is not set
+# CONFIG_LOCK_TORTURE_TEST is not set
+# CONFIG_CSD_LOCK_WAIT_DEBUG is not set
+# end of Lock Debugging (spinlocks, mutexes, etc...)
+CONFIG_TRACE_CLOCK=y
+# CONFIG_ARM64_RELOC_TEST is not set
+# CONFIG_TEST_VMALLOC is not set
+# CONFIG_REGION_ALLOC_BENCHMARK is not set
+=== socinfo ===
+459
+SM7225
+=== location files ===
+ls: cannot access '/vendor': No such file or directory
+ls: cannot access '/system/vendor': No such file or directory
+ls: cannot access '/data/vendor': No such file or directory
+=== DONE ===

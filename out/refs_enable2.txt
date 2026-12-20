@@ -1,0 +1,160 @@
+=== stream.c 540-640 ===
+	/* Inform slaves about ports prepared */
+	sdw_do_port_prep(s_rt, prep_ch, prep ? SDW_OPS_PORT_POST_PREP : SDW_OPS_PORT_POST_DEPREP);
+
+	/* Disable interrupt after Port de-prepare */
+	if (!prep && intr)
+		ret = sdw_configure_dpn_intr(s_rt->slave, p_rt->num, prep,
+					     imp_def_interrupts);
+
+	return ret;
+}
+
+static int sdw_prep_deprep_master_ports(struct sdw_master_runtime *m_rt,
+					struct sdw_port_runtime *p_rt,
+					bool prep)
+{
+	struct sdw_transport_params *t_params = &p_rt->transport_params;
+	struct sdw_bus *bus = m_rt->bus;
+	const struct sdw_master_port_ops *ops = bus->port_ops;
+	struct sdw_prepare_ch prep_ch;
+	int ret = 0;
+
+	prep_ch.num = p_rt->num;
+	prep_ch.ch_mask = p_rt->ch_mask;
+	prep_ch.prepare = prep; /* Prepare/De-prepare */
+	prep_ch.bank = bus->params.next_bank;
+
+	/* Pre-prepare/Pre-deprepare port(s) */
+	if (ops->dpn_port_prep) {
+		ret = ops->dpn_port_prep(bus, &prep_ch);
+		if (ret < 0) {
+			dev_err(bus->dev, "Port prepare failed for port:%d\n",
+				t_params->port_num);
+			return ret;
+		}
+	}
+
+	return ret;
+}
+
+/**
+ * sdw_prep_deprep_ports() - Prepare/De-prepare port(s) for Master(s) and
+ * Slave(s)
+ *
+ * @m_rt: Master runtime handle
+ * @prep: Prepare or De-prepare
+ */
+static int sdw_prep_deprep_ports(struct sdw_master_runtime *m_rt, bool prep)
+{
+	struct sdw_slave_runtime *s_rt;
+	struct sdw_port_runtime *p_rt;
+	int ret = 0;
+
+	/* Prepare/De-prepare Slave port(s) */
+	list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
+		list_for_each_entry(p_rt, &s_rt->port_list, port_node) {
+			ret = sdw_prep_deprep_slave_ports(m_rt->bus, s_rt,
+							  p_rt, prep);
+			if (ret < 0)
+				return ret;
+		}
+	}
+
+	/* Prepare/De-prepare Master port(s) */
+	list_for_each_entry(p_rt, &m_rt->port_list, port_node) {
+		ret = sdw_prep_deprep_master_ports(m_rt, p_rt, prep);
+		if (ret < 0)
+			return ret;
+	}
+
+	return ret;
+}
+
+/**
+ * sdw_notify_config() - Notify bus configuration
+ *
+ * @m_rt: Master runtime handle
+ *
+ * This function notifies the Master(s) and Slave(s) of the
+ * new bus configuration.
+ */
+static int sdw_notify_config(struct sdw_master_runtime *m_rt)
+{
+	struct sdw_slave_runtime *s_rt;
+	struct sdw_bus *bus = m_rt->bus;
+	struct sdw_slave *slave;
+	int ret;
+
+	if (bus->ops->set_bus_conf) {
+		ret = bus->ops->set_bus_conf(bus, &bus->params);
+		if (ret < 0)
+			return ret;
+	}
+
+	list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
+		slave = s_rt->slave;
+
+		mutex_lock(&slave->sdw_dev_lock);
+
+		if (slave->probed) {
+			struct device *dev = &slave->dev;
+			struct sdw_driver *drv = drv_to_sdw_driver(dev->driver);
+=== sdw_enable_disable_ports ===
+391: static int sdw_enable_disable_ports(struct sdw_master_runtime *m_rt, bool en)
+392: {
+393: 	struct sdw_port_runtime *s_port, *m_port;
+394: 	struct sdw_slave_runtime *s_rt;
+395: 	int ret = 0;
+396: 
+397: 	/* Enable/Disable Slave port(s) */
+398: 	list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
+399: 		list_for_each_entry(s_port, &s_rt->port_list, port_node) {
+400: 			ret = sdw_enable_disable_slave_ports(m_rt->bus, s_rt,
+401: 							     s_port, en);
+402: 			if (ret < 0)
+403: 				return ret;
+404: 		}
+405: 	}
+406: 
+407: 	/* Enable/Disable Master port(s) */
+408: 	list_for_each_entry(m_port, &m_rt->port_list, port_node) {
+409: 		ret = sdw_enable_disable_master_ports(m_rt, m_port, en);
+410: 		if (ret < 0)
+411: 			return ret;
+412: 	}
+413: 
+414: 	return 0;
+415: }
+=== sdw_enable_stream ===
+1640: int sdw_enable_stream(struct sdw_stream_runtime *stream)
+1641: {
+1642: 	int ret;
+1643: 
+1644: 	if (!stream) {
+1645: 		pr_err("SoundWire: Handle not found for stream\n");
+1646: 		return -EINVAL;
+1647: 	}
+1648: 
+1649: 	sdw_acquire_bus_lock(stream);
+1650: 
+1651: 	if (stream->state == SDW_STREAM_ENABLED) {
+1652: 		ret = 0;
+1653: 		goto state_err;
+1654: 	}
+1655: 
+1656: 	if (stream->state != SDW_STREAM_PREPARED &&
+1657: 	    stream->state != SDW_STREAM_DISABLED) {
+1658: 		pr_err("%s: %s: inconsistent state state %d\n",
+1659: 		       __func__, stream->name, stream->state);
+1660: 		ret = -EINVAL;
+1661: 		goto state_err;
+1662: 	}
+1663: 
+1664: 	ret = _sdw_enable_stream(stream);
+1665: 
+1666: state_err:
+1667: 	sdw_release_bus_lock(stream);
+1668: 	return ret;
+1669: }
+REFS_ENABLE2_DONE

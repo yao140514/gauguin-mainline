@@ -1,0 +1,114 @@
+=== struct port_params in headers ===
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h:19:struct port_params {
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-20-	u8 si;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-21-	u8 off1;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-22-	u8 off2;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-23-	u8 hstart;/* head start */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-24-	u8 hstop; /* head stop */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-25-	u8 wd_len;/* word length */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-26-	u8 bp_mode; /* block pack mode */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-27-	u8 bgp_ctrl;/* block group control */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-28-	u8 lane_ctrl;/* lane to be used */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-29-};
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-30-
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-31-struct swrm_port_config {
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-32-	u32 size;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-33-	u32 uc;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-34-	void *params;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-35-};
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-36-
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-37-struct swr_mstr_port_map {
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-38-	u32 id;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-39-	u32 uc;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h:40:	struct port_params *swr_port_params;
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-41-};
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-42-
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-43-#define SWR_MSTR_PORT_LEN      8 /* Number of master ports */
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-44-
+/home/yao14/gauguin/los24/techpack/audio/include/soc/swr-common.h-45-#endif /* _LINUX_SWR_COMMON_H */
+--
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h:177:	struct port_params **port_param;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-178-	struct clk *lpass_core_hw_vote;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-179-	struct clk *lpass_core_audio;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-180-	u8 num_usecase;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-181-	u32 swr_irq_wakeup_capable;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-182-	int hw_core_clk_en;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-183-	int aud_core_clk_en;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-184-	int clk_src;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-185-	u32 disable_div2_clk_switch;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-186-	u32 rd_fifo_depth;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-187-	u32 wr_fifo_depth;
+/home/yao14/gauguin/los24/techpack/audio/soc/swr-mstr-ctrl.h-188-	bool enable_slave_irq;
+=== swrm_get_port_config field usage ===
+
+static bool swrm_check_link_status(struct swr_mstr_ctrl *swrm, bool active)
+{
+	int retry = SWRM_LINK_STATUS_RETRY_CNT;
+	int ret = false;
+	int status = active ? 0x1 : 0x0;
+	int comp_sts = 0x0;
+
+	if ((swrm->version <= SWRM_VERSION_1_5_1))
+		return true;
+
+	do {
+		comp_sts = swr_master_read(swrm, SWRM_COMP_STATUS) & 0x01;
+		/* check comp status and status requested met */
+		if ((comp_sts && status) || (!comp_sts && !status)) {
+			ret = true;
+			break;
+		}
+		retry--;
+		usleep_range(500, 510);
+	} while (retry);
+
+	if (retry == 0)
+		dev_err(swrm->dev, "%s: link status not %s\n", __func__,
+			active ? "connected" : "disconnected");
+
+	return ret;
+}
+
+static bool swrm_is_port_en(struct swr_master *mstr)
+{
+	return !!(mstr->num_port);
+}
+
+static void copy_port_tables(struct swr_mstr_ctrl *swrm,
+				struct port_params *params)
+{
+	u8 i;
+	struct port_params *config = params;
+
+	for (i = 0; i < SWR_MSTR_PORT_LEN; i++) {
+		/* wsa uses single frame structure for all configurations */
+		if (!swrm->mport_cfg[i].port_en)
+			continue;
+		swrm->mport_cfg[i].sinterval = config[i].si;
+		swrm->mport_cfg[i].offset1 = config[i].off1;
+		swrm->mport_cfg[i].offset2 = config[i].off2;
+		swrm->mport_cfg[i].hstart = config[i].hstart;
+		swrm->mport_cfg[i].hstop = config[i].hstop;
+		swrm->mport_cfg[i].blk_pack_mode = config[i].bp_mode;
+		swrm->mport_cfg[i].blk_grp_count = config[i].bgp_ctrl;
+		swrm->mport_cfg[i].word_length = config[i].wd_len;
+		swrm->mport_cfg[i].lane_ctrl = config[i].lane_ctrl;
+	}
+}
+static int swrm_get_port_config(struct swr_mstr_ctrl *swrm)
+{
+	struct port_params *params;
+	u32 usecase = 0;
+
+	/* TODO - Send usecase information to avoid checking for master_id */
+	if (swrm->mport_cfg[SWRM_DSD_PARAMS_PORT].port_en &&
+				(swrm->master_id == MASTER_ID_RX))
+		usecase = 1;
+
+	params = swrm->port_param[usecase];
+	copy_port_tables(swrm, params);
+
+	return 0;
+}
+
+REFS_PORT_PARAMS_DONE

@@ -1,0 +1,7 @@
+PATCH_APPLIED_OK
+total entries: 87
+=== non 4K-aligned address/length ===
+=== overlap check ===
+=== gaps within low 4G+ ===
+done
+APPLY_FIX_DONE

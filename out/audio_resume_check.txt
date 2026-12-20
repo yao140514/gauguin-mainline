@@ -1,0 +1,102 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname ===
+Linux gauguin 7.3.7 #141 SMP PREEMPT Sat Dec 19 18:12:45 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== uptime ===
+ 16:27:01 up 13 min,  4 users,  load average: 0.27, 0.28, 0.16
+=== snd ===
+total 0
+drwxr-xr-x   3 root root      140 Oct 15 16:13 .
+drwxr-xr-x  15 root root     6120 Oct 15 16:13 ..
+drwxr-xr-x   2 root root       60 Oct 15 16:13 by-path
+crw-rw----+  1 root audio 116,  4 Oct 15 16:13 controlC0
+crw-rw----+  1 root audio 116,  3 Oct 15 16:13 pcmC0D0c
+crw-rw----+  1 root audio 116,  2 Oct 15 16:13 pcmC0D0p
+crw-rw----+  1 root audio 116, 33 Oct 15 16:13 timer
+**** List of PLAYBACK Hardware Devices ****
+card 0: X5G [Xiaomi Redmi Note 9 Pro 5G], device 0: MultiMedia1 (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== pcm status ===
+closed
+closed
+=== mixer state file ===
+total 220
+drwxr-xr-x  2 root root   4096 Oct 15 16:13 .
+drwxr-xr-x 43 root root   4096 Oct 15 16:23 ..
+-rw-r--r--  1 root root 216724 Oct 15 16:13 asound.state
+=== controls grep ===
+numid=1239,iface=MIXER,name='AUX_RDAC Switch'
+numid=16,iface=MIXER,name='CLSH PA Switch'
+numid=4,iface=MIXER,name='EAR_PA Volume'
+numid=1238,iface=MIXER,name='EAR_RDAC Switch'
+numid=3,iface=MIXER,name='HPH Type'
+numid=1,iface=MIXER,name='HPHL Impedance'
+numid=13,iface=MIXER,name='HPHL Switch'
+numid=8,iface=MIXER,name='HPHL Volume'
+numid=6,iface=MIXER,name='HPHL_COMP Switch'
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+numid=2,iface=MIXER,name='HPHR Impedance'
+numid=14,iface=MIXER,name='HPHR Switch'
+numid=9,iface=MIXER,name='HPHR Volume'
+numid=7,iface=MIXER,name='HPHR_COMP Switch'
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+numid=1237,iface=MIXER,name='RDAC3_MUX'
+numid=5,iface=MIXER,name='RX HPH Mode'
+numid=1266,iface=MIXER,name='RX INT0 DEM MUX'
+numid=1285,iface=MIXER,name='RX INT0 MIX2 INP'
+numid=1279,iface=MIXER,name='RX INT0_1 INTERP'
+numid=1270,iface=MIXER,name='RX INT0_1 MIX1 INP0'
+numid=1271,iface=MIXER,name='RX INT0_1 MIX1 INP1'
+numid=1272,iface=MIXER,name='RX INT0_1 MIX1 INP2'
+numid=1282,iface=MIXER,name='RX INT0_2 INTERP'
+numid=1267,iface=MIXER,name='RX INT0_2 MUX'
+numid=37,iface=MIXER,name='RX_EAR Mode Switch'
+numid=38,iface=MIXER,name='RX_HPH HD2 Mode Switch'
+numid=39,iface=MIXER,name='RX_HPH PWR Mode'
+numid=1249,iface=MIXER,name='RX_MACRO RX0 MUX'
+numid=1250,iface=MIXER,name='RX_MACRO RX1 MUX'
+numid=1251,iface=MIXER,name='RX_MACRO RX2 MUX'
+numid=1252,iface=MIXER,name='RX_MACRO RX3 MUX'
+numid=1253,iface=MIXER,name='RX_MACRO RX4 MUX'
+numid=1254,iface=MIXER,name='RX_MACRO RX5 MUX'
+numid=33,iface=MIXER,name='RX_RX0 Digital Volume'
+numid=34,iface=MIXER,name='RX_RX0 Mix Digital Volume'
+numid=29,iface=MIXER,name='RX_RX1 Digital Volume'
+numid=31,iface=MIXER,name='RX_RX1 Mix Digital Volume'
+numid=30,iface=MIXER,name='RX_RX2 Digital Volume'
+numid=32,iface=MIXER,name='RX_RX2 Mix Digital Volume'
+=== dmesg audio ===
+[    0.803111] usbcore: registered new interface driver snd-usb-audio
+[    8.543027] rx_macro 3200000.rxmacro: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[    8.546102] qcom-soundwire 3210000.soundwire: din-ports (0) mismatch with controller (1)
+[    8.547512] qcom-soundwire 3210000.soundwire: dout-ports (5) mismatch with controller (6)
+[    8.549377] qcom-soundwire 3210000.soundwire: SWR-FRAME init row=50 col=16 ssp=1 val=0xf
+[    8.551901] qcom-soundwire 3230000.soundwire: din-ports (5) mismatch with controller (6)
+[    8.553242] qcom-soundwire 3230000.soundwire: dout-ports (0) mismatch with controller (1)
+[    8.560034] wcd937x_codec audio-codec-0: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops)
+[    8.561359] wcd937x_codec audio-codec-0: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops)
+[    8.562909] qcom-soundwire 3230000.soundwire: SWR-FRAME init row=50 col=16 ssp=1 val=0xf
+[    8.762872] wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0xe2c, z_val=802405 (milliohm)
+[    8.792450] wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0x271, z_val=670644 (milliohm)
+[    8.819861] wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0x27f, z_val=649020 (milliohm)
+[    8.849673] wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0xe4e, z_val=731580 (milliohm)
+[   11.658702]  MultiMedia1: ASoC: no backend DAIs enabled for MultiMedia1, possibly missing ALSA mixer-based routing or UCM profile
+[   15.611560] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   15.611707] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+=== audio userspace ===
+pipewire: inactive
+wireplumber: inactive
+pipewire-pulse: inactive
+gauguin      713     693  0 16:13 ?        00:00:00 /usr/bin/pipewire
+gauguin      714     693  0 16:13 ?        00:00:00 /usr/bin/pipewire -c filter-chain.conf
+gauguin      715     693  0 16:13 ?        00:00:00 /usr/bin/wireplumber
+gauguin      716     693  0 16:13 ?        00:00:00 /usr/bin/pipewire-pulse
+=== /tmp files ===
+ls: cannot access '/tmp/*.wav': No such file or directory
+ls: cannot access '/tmp/*.sh': No such file or directory
+ls: cannot access '/tmp/*.py': No such file or directory
+=== /root scripts ===
+ls: cannot access '/root/*.sh': No such file or directory
+ls: cannot access '/root/*.py': No such file or directory
+RESUME_CHK_DONE
+RC=0

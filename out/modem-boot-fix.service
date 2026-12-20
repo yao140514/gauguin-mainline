@@ -1,0 +1,13 @@
+[Unit]
+Description=Ensure ModemManager created the modem object (retry if boot race)
+After=ModemManager.service
+Wants=ModemManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/modem-boot-fix
+TimeoutStartSec=320
+
+[Install]
+WantedBy=multi-user.target

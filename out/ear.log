@@ -1,0 +1,331 @@
+=== reset & set EAR handset path ===
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=0
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1240,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1241,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=6,iface=MIXER,name='HPHL_COMP Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=7,iface=MIXER,name='HPHR_COMP Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=1249,iface=MIXER,name='RX_MACRO RX0 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
+numid=1270,iface=MIXER,name='RX INT0_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=5
+numid=1266,iface=MIXER,name='RX INT0 DEM MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'NORMAL_DSM_OUT'
+  ; Item #1 'CLSH_DSM_OUT'
+  : values=1
+numid=37,iface=MIXER,name='RX_EAR Mode Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1237,iface=MIXER,name='RDAC3_MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'RX1'
+  ; Item #1 'RX3'
+  : values=0
+numid=1238,iface=MIXER,name='EAR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=16,iface=MIXER,name='CLSH PA Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=4,iface=MIXER,name='EAR_PA Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=16,step=0
+  : values=0
+  | dBminmax-min=6.00dB,max=-18.00dB
+numid=33,iface=MIXER,name='RX_RX0 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=538,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+=== verify controls ===
+numid=16,iface=MIXER,name='CLSH PA Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1238,iface=MIXER,name='EAR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1237,iface=MIXER,name='RDAC3_MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'RX1'
+  ; Item #1 'RX3'
+  : values=0
+numid=37,iface=MIXER,name='RX_EAR Mode Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=0
+=== play ===
+=== slave DP1/DP2 while playing ===
+DP1
+100	 0
+101	 0
+102	 0
+103	 1
+104	 0
+105	 0
+Bank0
+120	 1
+121	 0
+122	 3
+123	 0
+124	 0
+125	 0
+126	 0
+127	 0
+128	 1
+Bank1
+130	 1
+131	 0
+132	 3
+133	 0
+134	 0
+135	 0
+136	 0
+137	 0
+138	 1
+
+DP2
+200	 0
+201	 0
+202	 0
+203	 7
+204	 0
+205	 0
+Bank0
+220	 1
+221	 0
+222	1f
+223	 0
+224	 0
+225	 0
+226	 f
+227	 0
+228	 0
+Bank1
+230	 1
+231	 0
+232	1f
+233	 0
+234	 0
+235	 0
+236	 f
+237	 0
+238	 0
+
+DP3
+DP10
+a00	 0
+a01	 0
+a02	 0
+a03	 0
+a04	 0
+a05	 0
+Bank0
+a20	 0
+a21	 0
+a22	 0
+a23	 0
+a24	 0
+a25	 0
+a26	 0
+a27	 0
+a28	 0
+Bank1
+a30	 0
+a31	 0
+a32	 0
+a33	 0
+a34	 0
+a35	 0
+a36	 0
+a37	 0
+a38	 0
+
+DP11
+b00	 0
+b01	 0
+b02	 0
+b03	 0
+b04	 0
+b05	 0
+Bank0
+b20	 0
+b21	 0
+b22	 0
+b23	 0
+b24	 0
+b25	 0
+b26	 0
+b27	 0
+b28	 0
+Bank1
+b30	 0
+b31	 0
+b32	 0
+b33	 0
+b34	 0
+b35	 0
+b36	 0
+b37	 0
+b38	 0
+
+DP12
+c00	 0
+c01	 0
+c02	 0
+c03	 0
+c04	 0
+c05	 0
+Bank0
+c20	 0
+c21	 0
+c22	 0
+c23	 0
+c24	 0
+c25	 0
+c26	 0
+c27	 0
+c28	 0
+Bank1
+c30	 0
+c31	 0
+c32	 0
+c33	 0
+c34	 0
+c35	 0
+c36	 0
+c37	 0
+c38	 0
+
+DP13
+d00	 0
+d01	 0
+d02	 0
+d03	 0
+d04	 0
+d05	 0
+Bank0
+d20	 0
+d21	 0
+d22	 0
+d23	 0
+d24	 0
+d25	 0
+d26	 0
+d27	 0
+d28	 0
+Bank1
+d30	 0
+d31	 0
+d32	 0
+d33	 0
+d34	 0
+d35	 0
+d36	 0
+d37	 0
+d38	 0
+
+DP14
+e00	 0
+e01	 0
+e02	 0
+e03	 0
+e04	 0
+e05	 0
+Bank0
+e20	 0
+e21	 0
+e22	 0
+e23	 0
+e24	 0
+e25	 0
+e26	 0
+e27	 0
+e28	 0
+Bank1
+e30	 0
+e31	 0
+e32	 0
+e33	 0
+e34	 0
+e35	 0
+e36	 0
+e37	 0
+e38	 0
+=== master port1/port2 while playing ===
+0x1124: 0x1000003
+0x1134: 0x00
+0x1224: 0x100001f
+0x1234: 0x63
+0x1264: 0x1f
+=== codec ana ===
+3008: c1
+3009: 00
+300a: 80
+300b: 82
+340d: bc
+340e: bc
+3450: 00
+=== aplay ===
+正在播放 WAVE '/tmp/hp.wav' : Signed 16 bit Little Endian, 频率48000Hz， Stereo
+=== DONE ===

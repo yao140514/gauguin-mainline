@@ -1,0 +1,19 @@
+#!/bin/bash
+# 确保 ModemManager 创建出 modem 对象（开机探测 race 失败则重启 MM 重试）；连接交给 NetworkManager(gsm ctnet)
+found=""
+for round in 1 2 3 4; do
+    for i in $(seq 1 15); do
+        if mmcli -L 2>/dev/null | grep -q Modem; then found=1; break; fi
+        sleep 4
+    done
+    [ -n "$found" ] && break
+    echo "modem-boot-fix: no modem; restart ModemManager (round $round)"
+    systemctl restart ModemManager
+    sleep 12
+done
+if [ -n "$found" ]; then
+    echo "modem-boot-fix: modem present"
+    exit 0
+fi
+echo "modem-boot-fix: modem never appeared"
+exit 1

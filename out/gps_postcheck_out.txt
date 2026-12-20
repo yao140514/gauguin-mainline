@@ -1,0 +1,35 @@
+=== services ===
+active
+active
+=== qmi-loc-gan journal ===
+Oct 16 04:14:23 gauguin systemd[1]: Started qmi-loc-gan.service - Qualcomm QMI LOC GNSS daemon (gauguin mainline GPS).
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] starting (node 0 LOC, session 0)
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] LOC client created: ClientLoc
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] calling set_nmea_types
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] set_nmea_types OK
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] register_events OK
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] calling loc start
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] GNSS engine STARTED (session 0)
+Oct 16 04:14:23 gauguin python3[21258]: [qmi-loc-gan] position-report status=7 lat=None lon=None valid=False
+=== gpsfix ===
+{"ts": 1792124063.1539116, "session_id": 0, "session_status": 7, "valid": false, "latitude": null, "longitude": null, "altitude": null, "speed": null, "heading": null, "accuracy": null, "utc": null, "sats_used": null, "fix_count": null}
+=== modem ===
+           |                   state: [32mconnected[0m
+           |             power state: on
+           |             access tech: lte
+           |          signal quality: 54% (recent)
+=== mm journal errors? ===
+Oct 16 04:12:45 gauguin ModemManager[20678]: <wrn> [1792123965.355475] [modem0] failed checking whether autoconnect is disabled or not: QMI protocol error (70): 'InvalidOperation'
+Oct 16 04:14:26 gauguin ModemManager[20678]: <wrn> [1792124066.923972] Cannot read from istream: connection broken
+Oct 16 04:14:31 gauguin ModemManager[21377]: <wrn> [modem0] couldn't reset QMI port 'qrtr0' with data interface 'rmnet_ipa0': Couldn't query file info: Error when getting information for file “/dev/qrtr0”: No such file or directory
+Oct 16 04:14:36 gauguin ModemManager[21377]: <err> gsm_def_char_to_utf8: assertion 'gsm < GSM_DEF_ALPHABET_SIZE' failed
+Oct 16 04:14:36 gauguin ModemManager[21377]: <wrn> [modem0] failed checking whether autoconnect is disabled or not: QMI protocol error (70): 'InvalidOperation'
+=== normal user tools ===
+-rw-r--r-- 1 root root  325 Oct 16 04:13 /etc/systemd/system/qmi-loc-gan.service
+-rwxr-xr-x 1 root root  321 Oct 16 04:13 /usr/local/bin/gpsfix
+-rwxr-xr-x 1 root root 9313 Oct 16 04:13 /usr/local/bin/qmi-loc-gan.py
+
+/etc/systemd/system/ModemManager.service.d/:
+total 4
+-rw-r--r-- 1 root root 131 Oct 16 04:14 override.conf
+=== DONE ===

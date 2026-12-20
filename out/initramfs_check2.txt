@@ -1,0 +1,81 @@
+log ""
+log "--- userdata /dev/sda35 ---"
+if [ -b /dev/sda35 ]; then
+    log "device: brw $(ls -l /dev/sda35 | awk '{print $5, $6}')"
+else
+    log "!! /dev/sda35 不存在"
+fi
+# 超级块特征：ext4 在 0x438 是 53 ef；f2fs 在 0x400 是 10 20 f5 f2
+log "sb@0x400: $(dd if=/dev/sda35 bs=1 skip=1024 count=16 2>/dev/null | od -An -tx1 | tr -d '\n')"
+log "sb@0x438: $(dd if=/dev/sda35 bs=1 skip=1080 count=4 2>/dev/null | od -An -tx1 | tr -d '\n')"
+mkdir -p /data /newroot
+MRC=1
+for t in ext4 f2fs auto; do
+    mount -t $t -o rw /dev/sda35 /data 2>/dev/null
+    MRC=$?
+    log "mount -t $t -> /data rc=$MRC"
+    [ $MRC -eq 0 ] && break
+done
+if [ $MRC -eq 0 ]; then
+    log "userdata 已挂载: /data"
+    df -h /data 2>/dev/null
+    ROOTOK=0
+    if [ -f /data/ubuntu.img ]; then
+        log "模式A: loop 挂载 /data/ubuntu.img"
+        if losetup /dev/loop0 /data/ubuntu.img 2>/dev/null &&
+           mount -t ext4 -o rw /dev/loop0 /newroot 2>/dev/null; then
+            ROOTOK=1
+            mkdir -p /newroot/data
+            mount --bind /data /newroot/data 2>/dev/null
+        else
+            log "!! loop 挂载失败"
+            umount /newroot 2>/dev/null
+        fi
+    fi
+    if [ $ROOTOK -eq 0 ] && [ -x /data/sbin/init ]; then
+        log "模式B: 直接用 /dev/sda35 作为根文件系统"
+        if mount -o move /data /newroot 2>/dev/null; then
+            ROOTOK=1
+        else
+            log "!! move /data -> /newroot 失败"
+        fi
+    fi
+    if [ $ROOTOK -eq 1 ] && [ -x /newroot/sbin/init ]; then
+        log "rootfs OK, switching root..."
+        # 预置喂狗服务与禁挂起（防 30s watchdog 复位 / 空闲挂起）
+        if [ -d /newroot/etc/systemd/system ]; then
+            cat > /newroot/etc/systemd/system/wdt-feed.service <<'EOF'
+[Unit]
+Description=Hardware watchdog feeder
+[Service]
+ExecStart=/bin/sh -c 'while true; do echo 1 > /dev/watchdog; sleep 2; done'
+Restart=always
+[Install]
+WantedBy=multi-user.target
+EOF
+            mkdir -p /newroot/etc/systemd/system/multi-user.target.wants
+            ln -sf /etc/systemd/system/wdt-feed.service /newroot/etc/systemd/system/multi-user.target.wants/wdt-feed.service
+            mkdir -p /newroot/etc/systemd/sleep.conf.d
+            printf "[Sleep]\nAllowSuspend=no\nAllowHibernation=no\nAllowSuspendThenHibernate=no\nAllowHybridSleep=no\n" > /newroot/etc/systemd/sleep.conf.d/disable-sleep.conf
+            for t in sleep.target suspend.target hibernate.target hybrid-sleep.target; do ln -sf /dev/null /newroot/etc/systemd/system/$t; done
+            if [ ! -e /newroot/etc/rc.local ]; then
+                printf '#!/bin/sh\n(while true; do echo 1 > /dev/watchdog; sleep 2; done) >/dev/null 2>&1 &\nexit 0\n' > /newroot/etc/rc.local
+                chmod 755 /newroot/etc/rc.local
+            fi
+        fi
+
+        kill -9 -1 2>/dev/null
+        sync
+        exec switch_root /newroot /sbin/init
+    fi
+    log "!! 没有可启动的根文件系统"
+else
+    log "!! /dev/sda35 挂载失败"
+    log "   擦除并写入镜像："
+    log "   nc -l -p 8000 > /dev/shm/r.gz   (PC 推流)"
+    log "   gunzip -c /dev/shm/r.gz | dd of=/dev/sda35 bs=1M"
+fi
+
+log ""
+log "=== staying in initramfs shell (console) ==="
+exec /bin/sh

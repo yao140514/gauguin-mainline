@@ -1,0 +1,12 @@
+=== now ===
+Sat Dec 19 20:51:51 CST 2026
+=== curl process ===
+your 131072x1 screen size is bogus. expect trouble
+=== file ===
+total 3137536
+drwxrwxrwx 1 yao14 yao14        512 Dec 19 20:45 .
+drwxrwxrwx 1 yao14 yao14        512 Dec 19 20:45 ..
+-rwxrwxrwx 1 yao14 yao14  134217728 Dec 19 20:45 boot_mainline_144_20261219.img
+-rwxrwxrwx 1 yao14 yao14 3078619136 Dec 19 20:48 userdata_ubuntu_1219c_20261219.img
+=== tcp connections to 8899 ===
+CHK_DL_STATUS_DONE

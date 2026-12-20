@@ -1,0 +1,23 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== pre-sync ===
+=== wipe metadata ===
+/dev/disk/by-partlabel/metadata: 2 bytes were erased at offset 0x00000438 (ext4): 53 ef
+16777216 bytes (17 MB, 16 MiB) copied, 0.0928778 s, 181 MB/s
+=== wipe userdata ===
+wipefs: error: /dev/disk/by-partlabel/userdata: probing initialization failed: Device or resource busy
+67108864 bytes (67 MB, 64 MiB) copied, 0.336078 s, 200 MB/s
+=== wipe cache head ===
+/dev/disk/by-partlabel/cache: 2 bytes were erased at offset 0x00000438 (ext4): 53 ef
+16777216 bytes (17 MB, 16 MiB) copied, 0.100736 s, 167 MB/s
+=== done, rebooting (no sync after userdata wipe) ===
+WIPE_DATA_DONE
+bash: line 22: reboot: command not found
+rc=127
+=== wait & ping ===
+ping ok at 1x5s
+ping ok at 2x5s
+ping ok at 3x5s
+ping ok at 4x5s
+ping ok at 5x5s
+ping ok at 6x5s
+RUN_WIPE_DONE

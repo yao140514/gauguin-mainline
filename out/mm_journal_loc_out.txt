@@ -1,0 +1,213 @@
+=== loc lines with context ===
+12724:                                            <<<<<<   message     = "Get NMEA Types" (0x003F)
+12733:                                            <<<<<<   service = "loc"
+12739:                                            <<<<<<   message     = "Get NMEA Types" (0x003F)
+12746:                                            <<<<<<   type       = "NMEA Types" (0x10)
+12758:                                            <<<<<<   service = "loc"
+12764:                                            <<<<<<   message     = "Get NMEA Types" (0x003F)
+12770:Oct 16 03:47:11 gauguin ModemManager[8113]: <wrn> [1792122431.277587] [modem0] couldn't setup required NMEA traces: Operation timed out
+12779:                                            <<<<<<   service = "loc"
+12810:Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.280466] [qrtr://0] received generic response (translated)...
+12814:                                            <<<<<<   service = "loc"
+12825:                                            <<<<<<   translated = FAILURE: GeneralError
+12834:                                            <<<<<<   service = "loc"
+12871:Oct 16 03:47:18 gauguin ModemManager[8113]: <dbg> [1792122438.274628] [qrtr://0] received generic response (translated)...
+13007:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.287270] [modem0] loading signal quality...
+13008:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.287450] [qrtr://0] sent message...
+13012:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.287522] [qrtr://0] sent generic request (translated)...
+13023:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.290428] [qrtr://0] received message...
+13027:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.290590] [qrtr://0] received generic response (translated)...
+13058:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.290722] [modem0] RSSI (LTE): -79 dBm
+13059:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.290764] [modem0] RSSI: -79 dBm --> 55%
+13060:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.290955] [modem0] signal quality updated (55)
+13061:Oct 16 03:47:48 gauguin ModemManager[8113]: <dbg> [1792122468.291008] [modem0] periodic signal quality and access technology checks scheduled
+13062:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.268711] [qrtr://0] sent message...
+13066:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.268869] [qrtr://0] sent generic request (translated)...
+13082:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.270518] [qrtr://0] received message...
+13086:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.270668] [qrtr://0] received generic response (translated)...
+13112:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.270827] [qrtr://0] sent message...
+13116:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.270911] [qrtr://0] sent generic request (translated)...
+13132:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.271638] [qrtr://0] received message...
+13136:Oct 16 03:47:49 gauguin ModemManager[8113]: <dbg> [1792122469.271753] [qrtr://0] received generic response (translated)...
+=== full window around start attempt ===
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.051920] [modem0] setting up location sources: '3gpp-lac-ci, gps-nmea'
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052033] [modem0] location '3gpp-lac-ci' gathering is already enabled...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052063] [modem0] location 'gps-raw' gathering is already disabled...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052088] [modem0] location 'agps-msa' gathering is already disabled...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052112] [modem0] location 'agps-msb' gathering is already disabled...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052132] [modem0] need to enable the following location sources: 'gps-nmea'
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052602] [qrtr://0] sent message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 13
+                                            <<<<<<   data   = 01:0C:00:00:10:01:00:03:00:3F:00:00...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.052657] [qrtr://0] sent generic request (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 12
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "loc"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "none"
+                                            <<<<<<   transaction = 3
+                                            <<<<<<   tlv_length  = 0
+                                            <<<<<<   message     = "Get NMEA Types" (0x003F)
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.054756] [qrtr://0] received message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 27
+                                            <<<<<<   data   = 01:1A:00:00:10:01:04:03:00:3F:00:0E...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.054876] [qrtr://0] received generic indication (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 26
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "loc"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "indication"
+                                            <<<<<<   transaction = 3
+                                            <<<<<<   tlv_length  = 14
+                                            <<<<<<   message     = "Get NMEA Types" (0x003F)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Indication Status" (0x01)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 00:00:00:00
+                                            <<<<<<   translated = success
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "NMEA Types" (0x10)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 1F:00:00:00
+                                            <<<<<<   translated = gga, rmc, gsv, gsa, vtg
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.054931] [qrtr://0] received message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 20
+                                            <<<<<<   data   = 01:13:00:00:10:01:02:03:00:3F:00:07...
+Oct 16 03:47:01 gauguin ModemManager[8113]: <dbg> [1792122421.054987] [qrtr://0] received generic response (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 19
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "loc"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "response"
+                                            <<<<<<   transaction = 3
+                                            <<<<<<   tlv_length  = 7
+                                            <<<<<<   message     = "Get NMEA Types" (0x003F)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Result" (0x02)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 00:00:00:00
+                                            <<<<<<   translated = SUCCESS
+Oct 16 03:47:11 gauguin ModemManager[8113]: <wrn> [1792122431.277587] [modem0] couldn't setup required NMEA traces: Operation timed out
+Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.277809] [qrtr://0] sent message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 38
+                                            <<<<<<   data   = 01:25:00:00:10:01:00:04:00:22:00:19...
+Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.277957] [qrtr://0] sent generic request (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 37
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "loc"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "none"
+                                            <<<<<<   transaction = 4
+                                            <<<<<<   tlv_length  = 25
+                                            <<<<<<   message     = "Start" (0x0022)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Minimum Interval between Position Reports" (0x13)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = E8:03:00:00
+                                            <<<<<<   translated = 1000
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Intermediate Report State" (0x12)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 02:00:00:00
+                                            <<<<<<   translated = disable
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Fix Recurrence Type" (0x10)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 01:00:00:00
+                                            <<<<<<   translated = periodic-fixes
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Session ID" (0x01)
+                                            <<<<<<   length     = 1
+                                            <<<<<<   value      = 10
+                                            <<<<<<   translated = 16
+Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.280373] [qrtr://0] received message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 20
+                                            <<<<<<   data   = 01:13:00:00:10:01:02:04:00:22:00:07...
+Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.280466] [qrtr://0] received generic response (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 19
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "loc"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "response"
+                                            <<<<<<   transaction = 4
+                                            <<<<<<   tlv_length  = 7
+                                            <<<<<<   message     = "Start" (0x0022)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Result" (0x02)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 01:00:2E:00
+                                            <<<<<<   translated = FAILURE: GeneralError
+Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.280613] [qrtr://0] received message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 24
+                                            <<<<<<   data   = 01:17:00:00:10:01:04:04:00:24:00:0B...
+Oct 16 03:47:11 gauguin ModemManager[8113]: <dbg> [1792122431.280707] [qrtr://0] received generic indication (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 23
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "loc"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "indication"
+                                            <<<<<<   transaction = 4
+                                            <<<<<<   tlv_length  = 11
+                                            <<<<<<   message     = "Position Report" (0x0024)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Session Status" (0x01)
+                                            <<<<<<   length     = 4
+                                            <<<<<<   value      = 07:00:00:00
+                                            <<<<<<   translated = (null)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Session ID" (0x02)
+                                            <<<<<<   length     = 1
+                                            <<<<<<   value      = 00
+                                            <<<<<<   translated = 0
+Oct 16 03:47:18 gauguin ModemManager[8113]: <dbg> [1792122438.271233] [modem0] loading signal quality...
+Oct 16 03:47:18 gauguin ModemManager[8113]: <dbg> [1792122438.271412] [qrtr://0] sent message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 13
+                                            <<<<<<   data   = 01:0C:00:00:03:01:00:10:00:4F:00:00...
+Oct 16 03:47:18 gauguin ModemManager[8113]: <dbg> [1792122438.271483] [qrtr://0] sent generic request (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 12
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "nas"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "none"
+                                            <<<<<<   transaction = 16
+                                            <<<<<<   tlv_length  = 0
+                                            <<<<<<   message     = "Get Signal Info" (0x004F)
+Oct 16 03:47:18 gauguin ModemManager[8113]: <dbg> [1792122438.274308] [qrtr://0] received message...
+                                            <<<<<< RAW:
+                                            <<<<<<   length = 41
+                                            <<<<<<   data   = 01:28:00:00:03:01:02:10:00:4F:00:1C...
+Oct 16 03:47:18 gauguin ModemManager[8113]: <dbg> [1792122438.274628] [qrtr://0] received generic response (translated)...
+                                            <<<<<< QMUX:
+                                            <<<<<<   length  = 40
+                                            <<<<<<   flags   = 0x00
+                                            <<<<<<   service = "nas"
+                                            <<<<<<   client  = 1
+                                            <<<<<< QMI:
+                                            <<<<<<   flags       = "response"
+                                            <<<<<<   transaction = 16
+                                            <<<<<<   tlv_length  = 28
+                                            <<<<<<   message     = "Get Signal Info" (0x004F)
+                                            <<<<<< TLV:
+                                            <<<<<<   type       = "Result" (0x02)
+=== DONE ===

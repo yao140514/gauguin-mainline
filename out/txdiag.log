@@ -1,0 +1,161 @@
+=== soundwire debugfs dirs ===
+master-2-0
+master-3-0
+/sys/kernel/debug/soundwire/master-2-0/:
+qualcomm-sdw
+sdw:2:0:0217:010a:00:4
+
+/sys/kernel/debug/soundwire/master-3-0/:
+qualcomm-sdw
+sdw:3:0:0217:010a:00:3
+/sys/kernel/debug/soundwire/master-2-0/qualcomm-sdw/:
+qualcomm-registers
+
+/sys/kernel/debug/soundwire/master-3-0/qualcomm-sdw/:
+qualcomm-registers
+### /sys/kernel/debug/soundwire/master-2-0
+qualcomm-sdw
+sdw:2:0:0217:010a:00:4
+--- /sys/kernel/debug/soundwire/master-2-0/qualcomm-sdw/qualcomm-registers port2 regs ---
+0x1220: 0x00
+0x1224: 0x00
+0x1228: 0x00
+0x122c: 0x00
+0x1230: 0x00
+0x1234: 0x00
+0x1238: 0x00
+0x123c: 0x00
+0x1240: 0x00
+0x1244: 0x00
+0x1248: 0x00
+0x124c: 0x00
+0x1250: 0x00
+0x1254: 0x00
+0x1258: 0x00
+0x125c: 0x00
+0x1260: 0x00
+0x1264: 0x00
+0x1268: 0x00
+0x126c: 0x00
+0x1270: 0x00
+0x1274: 0x00
+0x1278: 0x00
+0x127c: 0x00
+--- /sys/kernel/debug/soundwire/master-2-0/sdw:2:0:0217:010a:00:4 DP2 ---
+DP2
+200	 0
+201	 0
+202	 0
+203	 0
+204	 0
+205	 0
+Bank0
+220	 0
+221	 0
+222	 0
+223	 0
+224	 0
+225	 0
+226	 f
+227	 0
+228	 0
+Bank1
+230	 0
+231	 0
+232	 0
+233	 0
+234	 0
+235	 0
+236	 f
+237	 0
+238	 0
+
+DP3
+### /sys/kernel/debug/soundwire/master-3-0
+qualcomm-sdw
+sdw:3:0:0217:010a:00:3
+--- /sys/kernel/debug/soundwire/master-3-0/qualcomm-sdw/qualcomm-registers port2 regs ---
+0x1220: 0x00
+0x1224: 0x101
+0x1228: 0x00
+0x122c: 0x00
+0x1230: 0x00
+0x1234: 0x00
+0x1238: 0x00
+0x123c: 0x00
+0x1240: 0x00
+0x1244: 0x00
+0x1248: 0x00
+0x124c: 0x00
+0x1250: 0x00
+0x1254: 0x00
+0x1258: 0x00
+0x125c: 0x00
+0x1260: 0x00
+0x1264: 0x101
+0x1268: 0x00
+0x126c: 0x00
+0x1270: 0x00
+0x1274: 0x00
+0x1278: 0x00
+0x127c: 0x00
+--- /sys/kernel/debug/soundwire/master-3-0/sdw:3:0:0217:010a:00:3 DP2 ---
+DP2
+200	 0
+201	 0
+202	 0
+203	 0
+204	 0
+205	 0
+Bank0
+220	 0
+221	 0
+222	 1
+223	 0
+224	 1
+225	 0
+226	 0
+227	 0
+228	 0
+Bank1
+230	 0
+231	 0
+232	 1
+233	 0
+234	 1
+235	 0
+236	 0
+237	 0
+238	 0
+
+DP3
+=== dmesg ===
+[   33.453281] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   33.453412] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[   33.762346] regulator: Not disabling unused regulators
+[   36.399788] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=116 touches=103
+[   42.599749] novatek-nt36672c-spi spi0.0: health: state=0xa3(0) fw=0x10~0xef ok=1 int=0 reports=205 touches=188
+[   53.348074] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   58.796969] ath10k_snoc 18800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[   58.944622] qcom-soundwire 3230000.soundwire: qcom_swrm_irq_handler: SWR bus clsh detected
+[   58.945464] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=0,he=1,si=1,o1=1,o2=0,wl=1} params{hs=0,he=0}
+[   58.945542] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x10
+[   59.051956] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=0,he=1,si=1,o1=1,o2=0,wl=1} params{hs=0,he=0}
+[   59.052083] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x10
+[   59.156585] wcd9370-codec sdw:3:0:0217:010a:00:3: Bus clash detected
+[   59.363062] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=0,he=1,si=1,o1=1,o2=0,wl=1} params{hs=0,he=0}
+[   59.363269] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0x10
+[   59.364428] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=0,he=1,si=1,o1=1,o2=0,wl=1} params{hs=0,he=0}
+[   59.364539] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0x10
+[   59.553558] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.556066] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.558488] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.560938] qcom-soundwire 3210000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.904906] qcom-soundwire 3230000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.907208] qcom-soundwire 3230000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.909642] qcom-soundwire 3230000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+[   59.912254] qcom-soundwire 3230000.soundwire: qcom_swrm_irq_handler: SWR read FIFO underflow fifo status 0x0
+=== arecord ===
+正在录音 WAVE '/tmp/rec.wav' : Signed 16 bit Little Endian, 频率48000Hz， Stereo
+arecord: pcm_read:2240: 读取错误：输入/输出错误
+DONE

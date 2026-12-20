@@ -1,0 +1,13 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+  : values=3
+  : values=1
+RX HPH Mode:   : values=3
+wav ok 12 s 440 Hz
+PLAY_START 16:41:53
+--- during play codec ---
+3008: c3 3009: fc 3098: 3a 3099: 02 30af: f0 3133: 81 3136: 81 3138: 00 3465: 13 3466: 13 346c: 9f 346f: 00 
+PLAY_END rc=0
+Playing WAVE '/tmp/tone.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+TONE_TEST_DONE
+RC=0

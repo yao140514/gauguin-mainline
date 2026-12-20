@@ -1,0 +1,40 @@
+=== los24 lagoon dts files ===
+=== sm6350.dtsi key addresses ===
+1166:		ufs_mem_hc: ufshc@1d84000 {
+1543:		gpu: gpu@3d00000 {
+2085:		usb_1: usb@a6f8800 {
+2123:			usb_1_dwc3: usb@a600000 {
+2601:		tsens0: thermal-sensor@c263000 {
+2602:			compatible = "qcom,sm6350-tsens", "qcom,tsens-v2";
+2612:		tsens1: thermal-sensor@c265000 {
+2613:			compatible = "qcom,sm6350-tsens", "qcom,tsens-v2";
+2638:		spmi_bus: spmi@c440000 {
+2977:		watchdog@17c10000 {
+3170:			thermal-sensors = <&tsens0 0>;
+3182:			thermal-sensors = <&tsens1 0>;
+3194:			thermal-sensors = <&tsens1 2>;
+3206:			thermal-sensors = <&tsens1 5>;
+3218:			thermal-sensors = <&tsens0 1>;
+3243:			thermal-sensors = <&tsens0 2>;
+3268:			thermal-sensors = <&tsens0 3>;
+3293:			thermal-sensors = <&tsens0 4>;
+3318:			thermal-sensors = <&tsens0 5>;
+3343:			thermal-sensors = <&tsens0 6>;
+3368:			thermal-sensors = <&tsens0 9>;
+3393:			thermal-sensors = <&tsens0 10>;
+3418:			thermal-sensors = <&tsens0 11>;
+3443:			thermal-sensors = <&tsens0 12>;
+3468:			thermal-sensors = <&tsens0 7>;
+3480:			thermal-sensors = <&tsens0 8>;
+3492:			thermal-sensors = <&tsens1 1>;
+3504:			thermal-sensors = <&tsens1 3>;
+3518:			thermal-sensors = <&tsens0 13>;
+3545:			thermal-sensors = <&tsens0 14>;
+3570:			thermal-sensors = <&tsens1 6>;
+3582:			thermal-sensors = <&tsens1 7>;
+3594:			thermal-sensors = <&tsens1 9>;
+3606:			thermal-sensors = <&tsens1 8>;
+3618:			thermal-sensors = <&tsens1 10>;
+3630:			thermal-sensors = <&tsens1 4>;
+3642:			thermal-sensors = <&tsens1 11>;
+GAUGUIN_HW_INFO_DONE

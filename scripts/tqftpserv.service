@@ -1,0 +1,13 @@
+[Unit]
+Description=Qualcomm TFTP server (serves wlanmdsp.mbn to modem over QRTR)
+After=local-fs.target
+Before=modem-start.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/tqftpserv
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

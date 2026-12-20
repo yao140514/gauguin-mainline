@@ -1,0 +1,118 @@
+=== libqmi include dir ===
+libqmi-glib.h
+qmi-atr.h
+qmi-client.h
+qmi-compat.h
+qmi-device.h
+qmi-dms.h
+qmi-dpm.h
+qmi-dsd.h
+qmi-enum-types.h
+qmi-enums-dms.h
+=== protocol error 46 ===
+ProtocolError found
+44 <enum QMI_PROTOCOL_ERROR_FLOW_SUSPENDED of type Qmi.ProtocolError>
+45 <enum QMI_PROTOCOL_ERROR_INVALID_DATA_FORMAT of type Qmi.ProtocolError>
+46 <enum QMI_PROTOCOL_ERROR_GENERAL_ERROR of type Qmi.ProtocolError>
+47 <enum QMI_PROTOCOL_ERROR_UNKNOWN_ERROR of type Qmi.ProtocolError>
+--- nmea enums ---
+IndicationLocDeleteAssistanceDataOutput
+IndicationLocEngineStateOutput
+IndicationLocFixRecurrenceTypeOutput
+IndicationLocGetEngineLockOutput
+IndicationLocGetNmeaTypesOutput
+IndicationLocGetOperationModeOutput
+IndicationLocGetPredictedOrbitsDataSourceOutput
+IndicationLocGetServerOutput
+IndicationLocGnssSvInfoOutput
+IndicationLocGnssSvInfoOutputListElement
+IndicationLocInjectPredictedOrbitsDataOutput
+IndicationLocInjectXtraDataOutput
+IndicationLocNmeaOutput
+IndicationLocPositionReportOutput
+IndicationLocSetEngineLockOutput
+IndicationLocSetNmeaTypesOutput
+IndicationLocSetOperationModeOutput
+IndicationLocSetServerOutput
+LocDeleteCellDatabase
+LocDeleteClockInfo
+LocDeleteGnssData
+LocDeleteSvInfo
+LocEngineState
+LocEventRegistrationFlag
+LocFixRecurrenceType
+LocIntermediateReportState
+LocLockType
+LocNavigationData
+LocNmeaType
+LocOperationMode
+LocPredictedOrbitsDataFormat
+LocReliability
+LocSatelliteValidInformation
+LocSensorDataUsage
+LocServerAddressType
+LocServerType
+LocSystem
+LocTechnologyUsed
+LocTimeSource
+MessageDmsGetUserLockStateOutput
+MessageDmsSetUserLockCodeInput
+MessageDmsSetUserLockCodeOutput
+MessageDmsSetUserLockStateInput
+MessageDmsSetUserLockStateOutput
+MessageLocDeleteAssistanceDataInput
+MessageLocDeleteAssistanceDataInputDeleteSvInfoElement
+MessageLocDeleteAssistanceDataOutput
+MessageLocGetEngineLockOutput
+MessageLocGetNmeaTypesOutput
+MessageLocGetOperationModeOutput
+MessageLocGetPredictedOrbitsDataSourceOutput
+MessageLocGetServerInput
+MessageLocGetServerOutput
+MessageLocInjectPredictedOrbitsDataInput
+MessageLocInjectPredictedOrbitsDataOutput
+MessageLocInjectXtraDataInput
+MessageLocInjectXtraDataOutput
+MessageLocRegisterEventsInput
+MessageLocRegisterEventsOutput
+MessageLocSetEngineLockInput
+MessageLocSetEngineLockOutput
+MessageLocSetNmeaTypesInput
+MessageLocSetNmeaTypesOutput
+MessageLocSetOperationModeInput
+MessageLocSetOperationModeOutput
+MessageLocSetServerInput
+MessageLocSetServerOutput
+MessageLocStartInput
+MessageLocStartOutput
+MessageLocStopInput
+MessageLocStopOutput
+MessageNasGetCellLocationInfoOutput
+MessageNasGetCellLocationInfoOutputGeranInfoV2CellElement
+MessageNasGetCellLocationInfoOutputInterfrequencyLteInfoFrequencyElementCellElement
+MessageNasGetCellLocationInfoOutputInterfrequencyLteInfoFrequencyElementGir
+MessageNasGetCellLocationInfoOutputIntrafrequencyLteInfoV2CellElement
+MessageNasGetCellLocationInfoOutputLteInfoNeighboringGsmFrequencyElementCellElement
+MessageNasGetCellLocationInfoOutputLteInfoNeighboringGsmFrequencyElementGir
+MessageNasGetCellLocationInfoOutputLteInfoNeighboringWcdmaFrequencyElementCellElement
+MessageNasGetCellLocationInfoOutputLteInfoNeighboringWcdmaFrequencyElementGir
+MessageNasGetCellLocationInfoOutputUmtsInfoNeighboringLteFrequencyElement
+MessageNasGetCellLocationInfoOutputUmtsInfoV2CellElement
+MessageNasGetCellLocationInfoOutputUmtsInfoV2NeighboringGeranElement
+=== ClientLoc methods ===
+100
+bind_property bind_property_full chain check_version compat_control connect connect_after connect_data connect_object connect_object_after delete_assistance_data delete_assistance_data_finish disconnect disconnect_by_func do_process_indication emit emit_stop_by_name find_property force_floating freeze_notify g_type_instance get_cid get_data get_device get_engine_lock get_engine_lock_finish get_next_transaction_id get_nmea_types get_nmea_types_finish get_operation_mode get_operation_mode_finish get_predicted_orbits_data_source get_predicted_orbits_data_source_finish get_properties get_property get_qdata get_server get_server_finish get_service get_version getv handler_block handler_block_by_func handler_disconnect handler_is_connected handler_unblock handler_unblock_by_func inject_predicted_orbits_data inject_predicted_orbits_data_finish inject_xtra_data inject_xtra_data_finish install_properties install_property interface_find_property interface_install_property interface_list_properties is_floating is_valid list_properties newv notify notify_by_pspec override_property parent peek_device priv priv_unused props qdata ref ref_count ref_sink register_events register_events_finish replace_data replace_qdata run_dispose set_data set_engine_lock set_engine_lock_finish set_nmea_types set_nmea_types_finish set_operation_mode set_operation_mode_finish set_properties set_property set_server set_server_finish start start_finish steal_data steal_qdata stop stop_emission stop_emission_by_name stop_finish thaw_notify unref watch_closure weak_ref
+=== gnss strings in modem big bins ===
+/lib/firmware/qcom/modem.b10 3103244: gnss=0 qmiLoc=0
+/lib/firmware/qcom/modem.b22 12304956: gnss=81 qmiLoc=3
+/lib/firmware/qcom/modem.b23 8149125: gnss=3 qmiLoc=0
+/lib/firmware/qcom/modem.b26 38674496: gnss=16 qmiLoc=0
+=== modem fw source? ===
+-rwxr-xr-x 1 root root     1172 Dec 12  2026 /lib/firmware/qcom/modem.b00
+-rwxr-xr-x 1 root root     8248 Dec 12  2026 /lib/firmware/qcom/modem.b01
+-rwxr-xr-x 1 root root    10296 Dec 12  2026 /lib/firmware/qcom/modem.b02
+-rwxr-xr-x 1 root root     9272 Dec 12  2026 /lib/firmware/qcom/modem.b03
+-rwxr-xr-x 1 root root   225216 Dec 12  2026 /lib/firmware/qcom/modem.b04
+567ef0fb18fb36f178d789bcd7c8914a  /lib/firmware/qcom/modem.mdt
+75e5bc5abbdb0efda0a19c20de520a80  /lib/firmware/qcom/modem.b26
+=== DONE ===

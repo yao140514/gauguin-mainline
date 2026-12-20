@@ -1,0 +1,134 @@
+=== where swr_slvdev_datapath_control ===
+/home/yao14/gauguin/los24/techpack/audio/include/soc/soundwire.h:341:extern int swr_slvdev_datapath_control(struct swr_device *swr_dev, u8 dev_num,
+/home/yao14/gauguin/los24/techpack/audio/soc/soundwire.c:254: * swr_slvdev_datapath_control - Enables/Disables soundwire slave device
+/home/yao14/gauguin/los24/techpack/audio/soc/soundwire.c:261:int swr_slvdev_datapath_control(struct swr_device *dev, u8 dev_num,
+/home/yao14/gauguin/los24/techpack/audio/soc/soundwire.c:289:EXPORT_SYMBOL(swr_slvdev_datapath_control);
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:646:		ret = swr_slvdev_datapath_control(rouleur->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:730:		ret = swr_slvdev_datapath_control(rouleur->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:812:		ret = swr_slvdev_datapath_control(rouleur->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:881:		ret = swr_slvdev_datapath_control(rouleur->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:1060:		ret = swr_slvdev_datapath_control(rouleur->tx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:1065:		ret = swr_slvdev_datapath_control(rouleur->tx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c:1672:		ret = swr_slvdev_datapath_control(rouleur->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wsa881x.c:999:		swr_slvdev_datapath_control(wsa881x->swr_slave,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wsa881x.c:1072:		swr_slvdev_datapath_control(wsa881x->swr_slave,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:776:		ret = swr_slvdev_datapath_control(wcd938x->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:912:		ret = swr_slvdev_datapath_control(wcd938x->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1041:		ret = swr_slvdev_datapath_control(wcd938x->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1104:		ret = swr_slvdev_datapath_control(wcd938x->rx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1215:		ret = swr_slvdev_datapath_control(
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1551:		ret = swr_slvdev_datapath_control(wcd938x->tx_swr_dev,
+/home/yao14/gauguin/los24/techpack/audio/asoc/codecs/wcd938x/wcd938x.c:1564:		ret = swr_slvdev_datapath_control(wcd938x->tx_swr_dev,
+=== definition ===
+--- file: /home/yao14/gauguin/los24/techpack/audio/soc/soundwire.c
+261: int swr_slvdev_datapath_control(struct swr_device *dev, u8 dev_num,
+262: 				bool enable)
+263: {
+264: 	struct swr_master *master;
+265: 	int ret = 0;
+266: 
+267: 	if (!dev)
+268: 		return -ENODEV;
+269: 
+270: 	master = dev->master;
+271: 	if (!master)
+272: 		return -EINVAL;
+273: 
+274: 	if (dev->group_id) {
+275: 		/* Broadcast */
+276: 		if (master->gr_sid != dev_num) {
+277: 			if (!master->gr_sid)
+278: 				master->gr_sid = dev_num;
+279: 			else
+280: 				return 0;
+281: 		}
+282: 	}
+283: 
+284: 	if (master->slvdev_datapath_control)
+285: 		ret = master->slvdev_datapath_control(master, enable);
+286: 
+287: 	return ret;
+288: }
+--- file: /home/yao14/gauguin/los24/techpack/audio/asoc/codecs/rouleur/rouleur.c
+716: static int rouleur_codec_enable_hphl_pa(struct snd_soc_dapm_widget *w,
+717: 					struct snd_kcontrol *kcontrol,
+718: 					int event)
+719: {
+720: 	struct snd_soc_component *component =
+721: 			snd_soc_dapm_to_component(w->dapm);
+722: 	struct rouleur_priv *rouleur = snd_soc_component_get_drvdata(component);
+723: 	int ret = 0;
+724: 
+725: 	dev_dbg(component->dev, "%s wname: %s event: %d\n", __func__,
+726: 		w->name, event);
+727: 
+728: 	switch (event) {
+729: 	case SND_SOC_DAPM_PRE_PMU:
+730: 		ret = swr_slvdev_datapath_control(rouleur->rx_swr_dev,
+731: 				    rouleur->rx_swr_dev->dev_num,
+732: 				    true);
+733: 		set_bit(HPH_PA_DELAY, &rouleur->status_mask);
+734: 		usleep_range(200, 210);
+735: 		if (rouleur->foundry_id == FOUNDRY_ID_SEC)
+736: 			rouleur->update_wcd_event(rouleur->handle,
+737: 						WCD_BOLERO_EVT_HPHL_HD2_ENABLE,
+738: 						0x04);
+739: 		snd_soc_component_update_bits(component,
+740: 				ROULEUR_DIG_SWR_PDM_WD_CTL0,
+741: 				0x03, 0x03);
+742: 		break;
+743: 	case SND_SOC_DAPM_POST_PMU:
+744: 		/*
+745: 		 * 5ms sleep is required after PA is enabled as per
+746: 		 * HW requirement.
+747: 		 */
+748: 		if (test_bit(HPH_PA_DELAY, &rouleur->status_mask)) {
+749: 			usleep_range(5000, 5100);
+750: 			clear_bit(HPH_PA_DELAY, &rouleur->status_mask);
+751: 		}
+752: 
+753: 		if (rouleur->update_wcd_event)
+754: 			rouleur->update_wcd_event(rouleur->handle,
+755: 						WCD_BOLERO_EVT_RX_MUTE,
+756: 						(WCD_RX1 << 0x10));
+757: 		wcd_enable_irq(&rouleur->irq_info,
+758: 				ROULEUR_IRQ_HPHL_PDM_WD_INT);
+759: 		break;
+760: 	case SND_SOC_DAPM_PRE_PMD:
+761: 		wcd_disable_irq(&rouleur->irq_info,
+762: 				ROULEUR_IRQ_HPHL_PDM_WD_INT);
+763: 		if (rouleur->update_wcd_event)
+764: 			rouleur->update_wcd_event(rouleur->handle,
+765: 						WCD_BOLERO_EVT_RX_MUTE,
+766: 						(WCD_RX1 << 0x10 | 0x1));
+767: 		blocking_notifier_call_chain(&rouleur->mbhc->notifier,
+768: 					     WCD_EVENT_PRE_HPHL_PA_OFF,
+769: 					     &rouleur->mbhc->wcd_mbhc);
+770: 		set_bit(HPH_PA_DELAY, &rouleur->status_mask);
+771: 		break;
+772: 	case SND_SOC_DAPM_POST_PMD:
+773: 		/*
+774: 		 * 5ms sleep is required after PA is disabled as per
+775: 		 * HW requirement.
+776: 		 */
+777: 		if (test_bit(HPH_PA_DELAY, &rouleur->status_mask)) {
+778: 			usleep_range(5000, 5100);
+779: 			clear_bit(HPH_PA_DELAY, &rouleur->status_mask);
+780: 		}
+781: 
+782: 		if (rouleur->foundry_id == FOUNDRY_ID_SEC)
+783: 			rouleur->update_wcd_event(rouleur->handle,
+784: 						WCD_BOLERO_EVT_HPHL_HD2_ENABLE,
+785: 						0x00);
+786: 		blocking_notifier_call_chain(&rouleur->mbhc->notifier,
+787: 					     WCD_EVENT_POST_HPHL_PA_OFF,
+788: 					     &rouleur->mbhc->wcd_mbhc);
+789: 		snd_soc_component_update_bits(component,
+790: 			ROULEUR_DIG_SWR_PDM_WD_CTL0,
+791: 			0x03, 0x00);
+792: 
+793: 		break;
+794: 	};
+795: 	return ret;
+796: }
+V_SLVDEV_DONE

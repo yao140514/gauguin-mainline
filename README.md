@@ -18,17 +18,20 @@
 | microSD | sdhc_2 (exFAT/NTFS/ext4/Btrfs 全支持) | ✅ |
 | 充电 / OTG | PM7250B SMB5（5V 输出） | ✅ |
 | USB | dwc3 双角色（host / peripheral） | ✅ |
-| 音频 | WCD938x + LPASS | 🚧 |
-| 移动网络 | modem remoteproc + QMI | 🚧 |
-| 传感器 / 指纹 / NFC / 摄像头 | — | ❌ |
+| 音频 | WCD9370 + LPASS SWR（寄存器/DAPM 已对齐 LOS，仍无声） | 🚧 |
+| 移动网络 | modem remoteproc + IPA（5G 数据可用；补丁版 ModemManager） | ✅ |
+| GNSS / GPS | modem QMI LOC + `qmi-loc-gan` 守护进程（`gpsfix` 查看） | ✅ |
+| 传感器 | SSC（加速度/光感/磁力计）；距感失败 | ✅ |
+| 指纹 / NFC / 摄像头 | — | ❌ |
 
 ## 目录结构
 
 ```
 patches/      内核补丁（幂等 python 脚本 + 面板/触摸驱动源码 + DTS 基线）
 scripts/      build-gauguin.sh 一键构建（下载→补丁→编译→打包 boot.img）
-out/          设备侧运维脚本（dd 刷机、USB 模式切换、调试）
+out/          设备侧运维脚本（dd 刷机、USB 模式切换、调试）+ GPS 守护 qmi-loc-gan.py / 补丁版 MM 补丁脚本
 CONVERSATION_LOG.md  完整开发日志（含踩坑记录）
+HW_AUDIT_LOG_*.md / TX_VOICE_RESEARCH_LOG.md / CAMERA_RESEARCH_LOG.md  专项调研报告
 ```
 
 ## 构建
@@ -67,6 +70,8 @@ fastboot reboot
 4. **WiFi 消失 / ADSP 每 40s 崩溃**：`reserved-memory` 缺 `rmtfs@efe01000`，ADSP 无法通过共享内存通信 → sensor PD watchdog 崩溃 → wlan PD 起不来
 5. **OTG 5V 不出**：`qcom_usb_vbus` 是固定电压（`n_voltages=0`），DTS 里设 min/max 会让 `regulator_register` 返回 -EINVAL
 6. **文件系统不可用**：rootfs 没有 `/lib/modules`，所有 `=m` 的文件系统（exFAT/NTFS3/Btrfs…）必须改成 `=y`
+7. **GPS 不可用 / ModemManager 启用 GPS 报 QMI GeneralError(46)**：modem 的 QMI LOC `get-nmea-types` 指示先于 response 到达，MM 1.23.4 在响应回调里才 connect 信号导致丢失→超时→Start 被拒；最终方案：给 MM 打补丁不再分配 LOC 客户端（`QMI_SERVICE_LOC` 从服务表移除），GPS 交给独立守护 `qmi-loc-gan.py` 独占 LOC（`out/patch_mm_nmea_race.py`、`out/patch_mm_no_loc.py`、`out/qmi-loc-gan.py`）
+8. **音频（进行中）**：ASM 数据消费 / ADM 矩阵 / AFE prepare / SWR 端口使能均正常，寄存器与 DAPM 与 LOS golden 对齐，但耳机仍无声；详见 `CONVERSATION_LOG.md` 续 9~34、续 42
 
 ## 仓库内容说明
 

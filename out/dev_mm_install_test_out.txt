@@ -1,0 +1,33 @@
+=== ninja install ===
+Installing /tmp/mm-src/src/80-mm-candidate.rules to /usr/lib/udev/rules.d
+Installing symlink pointing to libmm-glib.so.0.10.0 to /opt/mm-patched/lib/aarch64-linux-gnu/libmm-glib.so.0
+Installing symlink pointing to libmm-glib.so.0 to /opt/mm-patched/lib/aarch64-linux-gnu/libmm-glib.so
+=== installed files ===
+/opt/mm-patched/bin/:
+total 876
+-rwxr-xr-x 1 root root 895024 Oct 16 04:04 mmcli
+
+/opt/mm-patched/sbin/:
+total 8044
+-rwxr-xr-x 1 root root 8233608 Oct 16 04:04 ModemManager
+ModemManager
+libmm-glib.so
+libmm-glib.so.0
+libmm-glib.so.0.10.0
+pkgconfig
+=== write systemd drop-in ===
+active
+=== version check ===
+ModemManager 1.23.4
+Copyright (C) 2008-2023 The ModemManager authors
+=== wait modem ===
+waited 28 s
+=== loc status ===
+  ------------------------
+  Location | capabilities: 3gpp-lac-ci, gps-raw, gps-nmea, agps-msa, agps-msb
+           |      enabled: 3gpp-lac-ci
+           |      signals: no
+  ------------------------
+  GPS      | refresh rate: 30 seconds
+=== enable gps-nmea + gps-raw ===
+error: couldn't setup location gathering: 'GDBus.Error:org.freedesktop.ModemManager1.Error.MobileEquipment.PhoneFailure: QMI protocol error: Couldn't enable location 'gps-nmea' gathering: Couldn't start GPS engine: QMI protocol error (46): 'GeneralError''

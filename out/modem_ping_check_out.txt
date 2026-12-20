@@ -1,0 +1,33 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== bearer 1
+  ------------------------------------
+  Properties         |            apn: ctnet
+                     |        roaming: allowed
+  ------------------------------------
+  IPv4 configuration |         method: static
+                     |        address: 10.128.61.11
+                     |         prefix: 29
+                     |        gateway: 10.128.61.12
+                     |            dns: 59.51.78.211, 59.51.78.210
+                     |            mtu: 1410
+  ------------------------------------
+  Statistics         |     start date: 2026-10-15T16:14:01Z
+                     |       duration: 299
+                     |       attempts: 1
+                     | total-duration: 299
+=== ip qmap
+6: qmapmux0.0@rmnet_ipa0: <UP,LOWER_UP> mtu 1496 qdisc pfifo_fast state UNKNOWN group default qlen 1000
+    link/[519] 
+    inet 10.128.61.11/29 scope global qmapmux0.0
+       valid_lft forever preferred_lft forever
+=== ping gw
+2 packets transmitted, 0 received, 100% packet loss, time 1008ms
+
+=== ping 223
+3 packets transmitted, 3 received, 0% packet loss, time 2010ms
+rtt min/avg/max/mdev = 913.834/1386.269/1731.828/345.786 ms, pipe 2
+=== dns ping
+2 packets transmitted, 0 received, 100% packet loss, time 1013ms
+
+=== curl via qmap
+bash: line 12: curl: command not found

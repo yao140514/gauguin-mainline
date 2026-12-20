@@ -1,0 +1,3 @@
+state: RUNNING
+hw_ptr      : 156000
+正在播放 WAVE '/tmp/hp.wav' : Signed 16 bit Little Endian, 频率48000Hz， Stereo

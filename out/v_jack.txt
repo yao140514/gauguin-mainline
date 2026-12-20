@@ -1,0 +1,26 @@
+=== gauguin dts files ===
+gauguin-audio-overlay.dtsi
+gauguin-pinctrl.dtsi
+gauguin-sm6350-overlay.dts
+gauguin-sm6350.dts
+gauguin-sm6350.dtsi
+qg-gauguin-cosmx-4820mah.dtsi
+qg-gauguin-sunwd-4820mah.dtsi
+=== grep jack / fsa / switch / headphone in gauguin audio dts ===
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:58:		"IN1_HPHL", "HPHL_OUT",
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:59:		"IN2_HPHR", "HPHR_OUT",
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:100:	qcom,msm-mbhc-hphl-swh = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:152:	fsa4480: fsa4480@42 {
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:154:		compatible = "qcom,fsa4480-i2c";
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:157:		pinctrl-0 = <&fsa_usbc_ana_en>;
+=== wcd937x node in gauguin audio overlay ===
+--- /home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi
+11:&wcd937x_codec {
+13:	qcom,cdc-micbias1-mv = <2750>;
+14:	qcom,cdc-micbias2-mv = <2750>;
+15:	qcom,cdc-micbias3-mv = <2750>;
+16:	qcom,cdc-micbias4-mv = <2750>;
+23:&wcd937x_rx_slave {
+27:&wcd937x_tx_slave {
+110:	qcom,codec-aux-devs = <&wcd937x_codec>;
+V_JACK_DONE

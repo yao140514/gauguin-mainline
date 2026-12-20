@@ -1,0 +1,29 @@
+=== scp LOS files to device ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== sha256 on device ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+19305fd0e4ba5274af87f7512e8367146ca780c86a1ac02cd011f7c5879da579  /root/los-boot.img
+eb1ffb3414696598d69333f99053043768dd92a74cfae182e73dccc0a6b1c94c  /root/los-dtbo.img
+=== flash boot/dtbo ===
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname / uptime ===
+Linux gauguin 7.3.7 #144 SMP PREEMPT Sat Dec 19 20:28:35 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+ 17:09:47 up 8 min,  3 users,  load average: 0.08, 0.15, 0.11
+=== stop pyhttp ===
+stopped
+=== sizes ===
+-rwxr-xr-x 1 root root 134217728 Oct 15 17:09 /root/los-boot.img
+-rwxr-xr-x 1 root root  33554432 Oct 15 17:09 /root/los-dtbo.img
+lrwxrwxrwx 1 root root 11 Oct 15 17:01 /dev/disk/by-partlabel/boot -> ../../sde55
+lrwxrwxrwx 1 root root 11 Oct 15 17:01 /dev/disk/by-partlabel/dtbo -> ../../sde45
+=== write boot ===
+134217728 bytes (134 MB, 128 MiB) copied, 0.70681 s, 190 MB/s
+=== write dtbo ===
+33554432 bytes (34 MB, 32 MiB) copied, 0.181369 s, 185 MB/s
+=== verify ===
+BOOT_VERIFY_OK
+DTBO_VERIFY_OK
+sha boot readback: 19305fd0e4ba5274af87f7512e8367146ca780c86a1ac02cd011f7c5879da579  -
+FLASH_LOS_PARTS_DONE
+RC=0

@@ -1,0 +1,28 @@
+=== stop MM ===
+=== run gps_loc_test.py ===
+new_from_node doc: new_from_node(node:Qrtr.Node, cancellable:Gio.Cancellable=None, callback:Gio.AsyncReadyCallback=None, user_data=None)
+qrtr node: <Qrtr.Node object at 0xffffaddd4c40 (QrtrNode at 0x39bab50)> id= 0
+device created
+device open OK
+client created: <class 'gi.repository.Qmi.ClientLoc'>
+client is ClientLoc? True
+connected position-report handler 23
+connected gnss-sv-info handler 24
+connected nmea handler 25
+connected engine-state handler 26
+connect fix-session-state ERR: <Qmi.ClientLoc object at 0xffffaddd7f00 (QmiClientLoc at 0x39eb950)>: unknown signal name: fix-session-state
+== calling set_nmea_types ==
+nmea mask int: 31
+set_nmea_types_finish OK
+OUT nmea_types {'result': None}
+== calling register_events ==
+register_events_finish OK
+OUT register {'result': None}
+== calling start ==
+start_finish OK: <Qmi.MessageLocStartOutput object at 0xffffaddba3f0 (QmiMessageLocStartOutput at 0x3a022e0)>
+OUT start {}
+== overall timeout ==
+EXIT pos=0 nmea=0 sv=0
+=== start MM ===
+active
+=== DONE ===

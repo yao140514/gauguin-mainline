@@ -1,0 +1,17 @@
+===== MODE instant =====
+[inst instant] calling get_nmea_types
+[inst instant] get_nmea_types RESP
+[inst instant] calling start
+[inst instant] START OK
+===== MODE set_instant =====
+[inst set_instant] calling set_nmea_types
+[inst set_instant] set_nmea_types RESP
+[inst set_instant] calling start
+[inst set_instant] START OK
+===== MODE delayed =====
+[inst delayed] calling get_nmea_types
+[inst delayed] get_nmea_types RESP
+[inst delayed] calling start
+[inst delayed] START OK
+active
+=== DONE ===

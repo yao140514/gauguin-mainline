@@ -1,0 +1,129 @@
+=== mainline qcom.c offset defines (PORT/HCTRL) ===
+42:#define SWRM_COMP_PARAMS_DOUT_PORTS_MASK			GENMASK(4, 0)
+43:#define SWRM_COMP_PARAMS_DIN_PORTS_MASK				GENMASK(9, 5)
+59:#define SWRM_INTERRUPT_STATUS_DOUT_PORT_COLLISION		BIT(8)
+93:#define SWRM_MCP_FRAME_CTRL_BANK_ADDR(m)		(0x101C + 0x40 * (m))
+94:#define SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK			GENMASK(2, 0)
+95:#define SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK			GENMASK(7, 3)
+96:#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK		GENMASK(23, 16)
+97:#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_SHFT		16
+99:#define SWRM_MCP_BUS_CTRL					0x1044
+110:#define SWRM_DPn_PORT_CTRL_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+111:#define SWRM_DPn_PORT_CTRL_2_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+112:#define SWRM_DPn_BLOCK_CTRL_1(offset, n)	(offset + 0x100 * (n - 1))
+113:#define SWRM_DPn_BLOCK_CTRL2_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+114:#define SWRM_DPn_PORT_HCTRL_BANK(offset,  n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+115:#define SWRM_DPn_BLOCK_CTRL3_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+116:#define SWRM_DPn_SAMPLECTRL2_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+121:#define SWRM_V2_0_CLK_CTRL					0x5060
+122:#define SWRM_V2_0_CLK_CTRL_CLK_START				BIT(0)
+125:#define SWRM_DP_PORT_CTRL_EN_CHAN_SHFT				0x18
+126:#define SWRM_DP_PORT_CTRL_OFFSET2_SHFT				0x10
+127:#define SWRM_DP_PORT_CTRL_OFFSET1_SHFT				0x08
+=== mainline qcom_swrm_transport_params ===
+1070: static int qcom_swrm_transport_params(struct sdw_bus *bus,
+1071: 				      struct sdw_transport_params *params,
+1072: 				      enum sdw_reg_bank bank)
+1073: {
+1074: 	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+1075: 	struct qcom_swrm_port_config *pcfg;
+1076: 	u32 value;
+1077: 	int reg, offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_BANK];
+1078: 	int ret;
+1079: 
+1080: 	reg = SWRM_DPn_PORT_CTRL_BANK(offset, params->port_num, bank);
+1081: 
+1082: 	pcfg = &ctrl->pconfig[params->port_num];
+1083: 
+1084: 	dev_info(ctrl->dev,
+1085: 		 "SWRTP port=%d bank=%d reg=0x%x pcfg{hs=%d,he=%d,si=%d,o1=%d,o2=%d,wl=%d} params{hs=%d,he=%d}\n",
+1086: 		 params->port_num, bank, reg,
+1087: 		 pcfg->hstart, pcfg->hstop, pcfg->si,
+1088: 		 pcfg->off1, pcfg->off2, pcfg->word_length,
+1089: 		 params->hstart, params->hstop);
+1090: 
+1091: 	value = pcfg->off1 << SWRM_DP_PORT_CTRL_OFFSET1_SHFT;
+1092: 	value |= pcfg->off2 << SWRM_DP_PORT_CTRL_OFFSET2_SHFT;
+1093: 	value |= pcfg->si & 0xff;
+1094: 
+1095: 	ret = ctrl->reg_write(ctrl, reg, value);
+1096: 	if (ret)
+1097: 		goto err;
+1098: 
+1099: 	if (pcfg->si > 0xff) {
+1100: 		offset = ctrl->reg_layout[SWRM_OFFSET_DP_SAMPLECTRL2_BANK];
+1101: 		value = (pcfg->si >> 8) & 0xff;
+1102: 		reg = SWRM_DPn_SAMPLECTRL2_BANK(offset, params->port_num, bank);
+1103: 
+1104: 		ret = ctrl->reg_write(ctrl, reg, value);
+1105: 		if (ret)
+1106: 			goto err;
+1107: 	}
+1108: 
+1109: 	if (pcfg->lane_control != SWR_INVALID_PARAM) {
+1110: 		offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_2_BANK];
+1111: 		reg = SWRM_DPn_PORT_CTRL_2_BANK(offset, params->port_num, bank);
+1112: 
+1113: 		value = pcfg->lane_control;
+1114: 		ret = ctrl->reg_write(ctrl, reg, value);
+1115: 		if (ret)
+1116: 			goto err;
+1117: 	}
+1118: 
+1119: 	if (pcfg->blk_group_count != SWR_INVALID_PARAM) {
+1120: 		offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK];
+1121: 
+1122: 		reg = SWRM_DPn_BLOCK_CTRL2_BANK(offset, params->port_num, bank);
+1123: 
+1124: 		value = pcfg->blk_group_count;
+1125: 		ret = ctrl->reg_write(ctrl, reg, value);
+1126: 		if (ret)
+1127: 			goto err;
+1128: 	}
+1129: 
+1130: 	offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_HCTRL_BANK];
+1131: 	reg = SWRM_DPn_PORT_HCTRL_BANK(offset, params->port_num, bank);
+1132: 
+1133: 	if (pcfg->hstart != SWR_INVALID_PARAM && pcfg->hstop != SWR_INVALID_PARAM) {
+1134: 		value = (pcfg->hstop << 4) | pcfg->hstart;
+1135: 	} else if (params->hstart != SWR_INVALID_PARAM &&
+1136: 		   params->hstop != SWR_INVALID_PARAM) {
+1137: 		/*
+1138: 		 * DTS 未指定 hstart/hstop 时使用 core 计算出的窗口。
+1139: 		 * 原先退回 0xF0，在 SM7225 的 SWR 主控上会被丢弃，
+1140: 		 * 读回 0，导致该端口数据窗口为 0（完全无声）。
+1141: 		 */
+1142: 		value = (params->hstop << 4) | params->hstart;
+1143: 	} else {
+1144: 		value = (SWR_HSTOP_MAX_VAL << 4) | SWR_HSTART_MIN_VAL;
+1145: 	}
+1146: 
+1147: 	dev_info(ctrl->dev, "SWRTP-HCTRL port=%d bank=%d value=0x%x\n",
+1148: 		 params->port_num, bank, value);
+1149: 
+1150: 	ret = ctrl->reg_write(ctrl, reg, value);
+1151: 
+1152: 	if (ret)
+1153: 		goto err;
+1154: 
+1155: 	if (pcfg->bp_mode != SWR_INVALID_PARAM) {
+1156: 		offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK];
+1157: 		reg = SWRM_DPn_BLOCK_CTRL3_BANK(offset, params->port_num, bank);
+1158: 		ret = ctrl->reg_write(ctrl, reg, pcfg->bp_mode);
+1159: 	}
+1160: 
+1161: err:
+1162: 	return ret;
+1163: }
+=== vendor HCTRL refs ===
+697:		swrm->mport_cfg[i].hstart = config[i].hstart;
+698:		swrm->mport_cfg[i].hstop = config[i].hstop;
+1328:			if (mport->hstart != SWR_INVALID_PARAM
+1329:				&& mport->hstop != SWR_INVALID_PARAM) {
+1330:				hparams = (mport->hstart << 4) | mport->hstop;
+1402:		if (mport->hstart != SWR_INVALID_PARAM
+1403:				&& mport->hstop != SWR_INVALID_PARAM) {
+1404:			reg[len] = SWRM_DP_PORT_HCTRL_BANK(i + 1, bank);
+1405:			hparams = (mport->hstop << 4) | mport->hstart;
+1408:			reg[len] = SWRM_DP_PORT_HCTRL_BANK(i + 1, bank);
+REFS_HCTRL_DONE

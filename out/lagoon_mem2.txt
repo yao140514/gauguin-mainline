@@ -1,0 +1,271 @@
+=== lagoon.dts ===
+/dts-v1/;
+
+#include "lagoon.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Lagoon SoC";
+	compatible = "qcom,lagoon";
+	qcom,board-id = <0 0>;
+};
+=== gauguin overlay ===
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include "gauguin-sm6350.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Gauguin";
+	compatible = "qcom,lagoon-qrd", "qcom,lagoon", "qcom,qrd";
+	qcom,msm-id = <434 0x10000>, <459 0x10000>;
+	qcom,board-id = <0x23 0>;
+};
+=== files ===
+gauguin-audio-overlay.dtsi
+gauguin-pinctrl.dtsi
+gauguin-sm6350-overlay.dts
+gauguin-sm6350.dts
+gauguin-sm6350.dtsi
+ipcc-test-lagoon.dtsi
+lagoon-atp-overlay.dts
+lagoon-atp.dts
+lagoon-atp.dtsi
+lagoon-audio-overlay.dtsi
+lagoon-audio.dtsi
+lagoon-bus.dtsi
+lagoon-cdp-overlay.dts
+lagoon-cdp.dts
+lagoon-cdp.dtsi
+lagoon-coresight.dtsi
+lagoon-gdsc.dtsi
+lagoon-gpu.dtsi
+lagoon-ion.dtsi
+lagoon-lpi.dtsi
+lagoon-mtp-overlay.dts
+lagoon-mtp-usbc-overlay.dts
+lagoon-mtp-usbc.dts
+lagoon-mtp-usbc.dtsi
+lagoon-mtp.dts
+lagoon-mtp.dtsi
+lagoon-npu.dtsi
+lagoon-pinctrl.dtsi
+lagoon-pm.dtsi
+lagoon-qrd-overlay.dts
+lagoon-qrd.dts
+lagoon-qrd.dtsi
+lagoon-qupv3.dtsi
+lagoon-regulators.dtsi
+lagoon-rumi-overlay.dts
+lagoon-rumi.dts
+lagoon-rumi.dtsi
+lagoon-sde-display.dtsi
+lagoon-sde-pll.dtsi
+lagoon-sde.dtsi
+=== grep reserved-memory files ===
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon.dtsi
+=== find lagoon reserved-memory content (first match) ===
+F=/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon.dtsi
+LINE=325
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		hyp_region: hyp_region@80000000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x80000000 0x0 0x600000>;
+		};
+
+		xbl_aop_mem: xbl_aop_mem@80700000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x80600000 0x0 0x260000>;
+		};
+
+		sec_apps_mem: sec_apps_region@808ff000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x808ff000 0x0 0x1000>;
+		};
+
+		smem_region: smem@80900000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x80900000 0x0 0x200000>;
+		};
+
+		cdsp_sec_mem: cdsp_sec_regions@80b00000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x80b00000 0x0 0x1e00000>;
+		};
+
+		pil_camera_mem: camera_region@86000000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x86000000 0x0 0x500000>;
+		};
+
+		pil_npu_mem: pil_npu_region@86500000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x86500000 0x0 0x500000>;
+		};
+
+		pil_video_mem: pil_video_region@86a00000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x86a00000 0x0 0x500000>;
+		};
+
+		pil_cdsp_mem: cdsp_regions@86f00000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x86f00000 0x0 0x1e00000>;
+		};
+
+		pil_adsp_mem: pil_adsp_region@88d00000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x88d00000 0x0 0x2800000>;
+		};
+
+		wlan_fw_mem: wlan_fw_region@8b500000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x8b500000 0x0 0x200000>;
+		};
+
+		pil_ipa_fw_mem: ipa_fw_region@8b700000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x8b700000 0x0 0x10000>;
+		};
+
+		pil_ipa_gsi_mem: ipa_gsi_region@8b710000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x8b710000 0x0 0x5400>;
+		};
+
+		pil_gpu_mem: gpu_region@8b715400 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x8b715400 0x0 0x2000>;
+		};
+
+		pil_modem_mem: modem_region@8b800000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0x8b800000 0x0 0xf800000>;
+		};
+
+		removed_region: removed_region@c0000000 {
+			compatible = "removed-dma-pool";
+			no-map;
+			reg = <0x0 0xc0000000 0x0 0x7b00000>;
+		};
+
+		qseecom_mem: qseecom_region {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+			reusable;
+			alignment = <0x0 0x400000>;
+			size = <0x0 0x1400000>;
+		};
+
+		qseecom_ta_mem: qseecom_ta_region {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+			reusable;
+			alignment = <0x0 0x400000>;
+			size = <0x0 0x1000000>;
+		};
+
+		secure_display_memory: secure_display_region {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0 0x00000000 0 0xffffffff>;
+			reusable;
+			alignment = <0 0x400000>;
+			size = <0 0x8c00000>;
+		};
+
+		cont_splash_memory: cont_splash_region {
+			reg = <0x0 0xA0000000 0x0 0x02300000>;
+			label = "cont_splash_region";
+		};
+
+		dfps_data_memory: dfps_data_region {
+			reg = <0x0 0xA2300000 0x0 0x0100000>;
+			label = "dfps_data_region";
+		};
+
+		cmd_db: reserved-memory@80860000 {
+			reg = <0x0 0x80860000 0x0 0x20000>;
+			compatible = "qcom,cmd-db";
+			no-map;
+		};
+
+		adsp_mem: adsp_region {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0 0x00000000 0 0xffffffff>;
+			reusable;
+			alignment = <0 0x400000>;
+			size = <0 0x800000>;
+		};
+
+		/* global autoconfigured region for contiguous allocations */
+		linux,cma {
+			compatible = "shared-dma-pool";
+			alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+			reusable;
+			alignment = <0x0 0x400000>;
+			size = <0x0 0x2000000>;
+			linux,cma-default;
+		};
+	};
+};
+
+&soc {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	ranges = <0 0 0 0xffffffff>;
+	compatible = "simple-bus";
+
+	slim_aud: slim@3ac0000 {
+		cell-index = <1>;
+		compatible = "qcom,slim-ngd";
+		reg = <0x3ac0000 0x2c000>,
+			<0x3a84000 0x2a000>;
+		reg-names = "slimbus_physical", "slimbus_bam_physical";
+		interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "slimbus_irq", "slimbus_bam_irq";
+		qcom,apps-ch-pipes = <0x0>;
+		qcom,ea-pc = <0x380>;
+		iommus = <&apps_smmu 0x1026 0x0>;
+		qcom,iommu-dma-addr-pool = <0x40000000 0xc0000000>;
+		qcom,iommu-dma = "fastmap";
+		status = "ok";
+
+		/* Slimbus Slave DT for WCN3990 */
+		btfmslim_codec: wcn3990 {
+			compatible = "qcom,btfmslim_slave";
+			elemental-addr = [00 01 20 02 17 02];
+			qcom,btfm-slim-ifd = "btfmslim_slave_ifd";
+			qcom,btfm-slim-ifd-elemental-addr = [00 00 20 02 17 02];
+		};
+	};
+
+	bluetooth: bt_wcn3990 {
+		compatible = "qca,wcn3990";
+		qca,bt-sw-ctrl-gpio = <&tlmm 69 0>; /* SW_CTRL */
+		qca,bt-vdd-io-supply =   <&L11A>;  /* IO */
+		qca,bt-vdd-core-supply = <&L2E>; /* RFA */
+		qca,bt-vdd-pa-supply =   <&L10E>; /* CH0 */
+		qca,bt-vdd-xtal-supply = <&L7A>; /* XO */
+
+		qca,bt-vdd-io-voltage-level = <1700000 1900000>;
+LAGOON_MEM_DUMP2_DONE

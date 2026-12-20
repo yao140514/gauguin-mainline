@@ -1,0 +1,53 @@
+=== reg names ===
+128:#define WCD937X_CLASSH_MODE_2			0x3098
+129:#define WCD937X_CLASSH_MODE_3			0x3099
+140:#define WCD937X_FLYBACK_EN			0x30A4
+144:#define WCD937X_FLYBACK_VNEG_CTRL_4		0x30A8
+151:#define WCD937X_FLYBACK_VNEGDAC_CTRL_2		0x30AF
+167:#define WCD937X_RX_BIAS_HPH_LOWPOWER		0x30BF
+185:#define WCD937X_HPH_PA_CTL1			0x30D1
+189:#define WCD937X_HPH_L_EN			0x30D3
+192:#define WCD937X_HPH_R_EN			0x30D6
+257:#define WCD937X_HPH_NEW_INT_PA_MISC2		0x3138
+259:#define WCD937X_HPH_NEW_INT_HPH_TIMER1		0x313A
+371:#define WCD937X_DIGITAL_CDC_HPH_GAIN_CTL	0x344E
+=== wcd-clsh-v2.c function list ===
+119:static inline void wcd_enable_clsh_block(struct wcd_clsh_ctrl *ctrl,
+133:static inline void wcd_clsh_set_buck_mode(struct snd_soc_component *comp,
+147:static void wcd_clsh_v3_set_buck_mode(struct snd_soc_component *component,
+161:static inline void wcd_clsh_set_flyback_mode(struct snd_soc_component *comp,
+175:static void wcd_clsh_buck_ctrl(struct wcd_clsh_ctrl *ctrl,
+194:static void wcd_clsh_v3_buck_ctrl(struct snd_soc_component *component,
+224:static void wcd_clsh_flyback_ctrl(struct wcd_clsh_ctrl *ctrl,
+246:static void wcd_clsh_set_gain_path(struct wcd_clsh_ctrl *ctrl, int mode)
+273:static void wcd_clsh_v2_set_hph_mode(struct snd_soc_component *comp, int mode)
+317:static void wcd_clsh_v3_set_hph_mode(struct snd_soc_component *component,
+348:void wcd_clsh_set_hph_mode(struct wcd_clsh_ctrl *ctrl, int mode)
+360:static void wcd_clsh_set_flyback_current(struct snd_soc_component *comp,
+372:static void wcd_clsh_set_buck_regulator_mode(struct snd_soc_component *comp,
+385:static void wcd_clsh_v3_set_buck_regulator_mode(struct snd_soc_component *component,
+392:static void wcd_clsh_v3_set_flyback_mode(struct snd_soc_component *component,
+413:static void wcd_clsh_v3_force_iq_ctl(struct snd_soc_component *component,
+452:static void wcd_clsh_v3_flyback_ctrl(struct snd_soc_component *component,
+479:static void wcd_clsh_v3_set_flyback_current(struct snd_soc_component *component,
+490:static void wcd_clsh_v3_state_aux(struct wcd_clsh_ctrl *ctrl, int req_state,
+509:static void wcd_clsh_state_lo(struct wcd_clsh_ctrl *ctrl, int req_state,
+536:static void wcd_clsh_v3_state_hph_r(struct wcd_clsh_ctrl *ctrl, int req_state,
+568:static void wcd_clsh_state_hph_r(struct wcd_clsh_ctrl *ctrl, int req_state,
+626:static void wcd_clsh_v3_state_hph_l(struct wcd_clsh_ctrl *ctrl, int req_state,
+658:static void wcd_clsh_state_hph_l(struct wcd_clsh_ctrl *ctrl, int req_state,
+716:static void wcd_clsh_v3_state_ear(struct wcd_clsh_ctrl *ctrl, int req_state,
+742:static void wcd_clsh_state_ear(struct wcd_clsh_ctrl *ctrl, int req_state,
+777:static int _wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl, int req_state,
+820:static bool wcd_clsh_is_state_valid(int state)
+844:int wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl,
+872:int wcd_clsh_ctrl_get_state(struct wcd_clsh_ctrl *ctrl)
+895:void wcd_clsh_ctrl_free(struct wcd_clsh_ctrl *ctrl)
+=== set_state impl ===
+=== lines around wcd_clsh_ctrl_set_state full ===
+777:static int _wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl, int req_state,
+844:int wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl,
+858:		_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_ENABLE, mode);
+861:		_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_DISABLE, mode);
+870:EXPORT_SYMBOL_GPL(wcd_clsh_ctrl_set_state);
+REFS_CLSH_DONE

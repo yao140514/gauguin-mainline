@@ -1,0 +1,5 @@
+# SD 卡 / U 盘热插拔自动挂载（按 blkid 类型）
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="mmcblk[0-9]p[0-9]*", RUN+="/usr/local/sbin/automount-block.sh add %k"
+ACTION=="remove", SUBSYSTEM=="block", KERNEL=="mmcblk[0-9]", RUN+="/usr/local/sbin/automount-block.sh remove %k"
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", ENV{ID_BUS}=="usb", RUN+="/usr/local/sbin/automount-block.sh add %k"
+ACTION=="remove", SUBSYSTEM=="block", KERNEL=="sd[a-z][0-9]*", RUN+="/usr/local/sbin/automount-block.sh remove %k"

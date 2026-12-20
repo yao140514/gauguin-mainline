@@ -1,0 +1,112 @@
+=== grep whole los24 for block-packing ===
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/bengal-audio-overlay.dtsi:50:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/bengal-audio-overlay.dtsi:89:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/scuba-audio-overlay.dtsi:50:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/scuba-audio-overlay.dtsi:89:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-audio-overlay-ar.dtsi:39:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-audio-overlay-ar.dtsi:84:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-audio-overlay-ar.dtsi:123:			qcom,mipi-sdw-block-packing-mode = <0>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lito-audio-overlay.dtsi:42:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lito-audio-overlay.dtsi:87:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lito-audio-overlay.dtsi:126:			qcom,mipi-sdw-block-packing-mode = <0>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-audio-overlay.dtsi:43:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-audio-overlay.dtsi:88:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-audio-overlay.dtsi:127:			qcom,mipi-sdw-block-packing-mode = <0>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-iot-rb5-audio.dtsi:58:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-iot-rb5-audio.dtsi:103:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/kona-iot-rb5-audio.dtsi:140:			qcom,mipi-sdw-block-packing-mode = <0>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-audio-overlay.dtsi:42:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-audio-overlay.dtsi:92:			qcom,mipi-sdw-block-packing-mode = <1>;
+/home/yao14/gauguin/los24/arch/arm64/boot/dts/vendor/qcom/lagoon-audio-overlay.dtsi:136:			qcom,mipi-sdw-block-packing-mode = <0>;
+=== lagoon-audio-overlay.dtsi 75-140 ===
+		clock-names = "rx_core_clk", "rx_npl_clk";
+		clocks = <&clock_audio_rx_1 0>,
+			 <&clock_audio_rx_2 0>;
+		qcom,rx-swr-gpios = <&rx_swr_gpios>;
+		qcom,rx_mclk_mode_muxsel = <0x033240D8>;
+		qcom,rx-bcl-pmic-params = /bits/ 8 <0x00 0x02 0x1E>;
+		qcom,default-clk-id = <TX_CORE_CLK>;
+		swr1: rx_swr_master {
+			compatible = "qcom,swr-mstr";
+			#address-cells = <2>;
+			#size-cells = <0>;
+			clock-names = "lpass_core_hw_vote",
+					"lpass_audio_hw_vote";
+			clocks = <&lpass_core_hw_vote 0>,
+					<&lpass_audio_hw_vote 0>;
+			qcom,swr-master-version = <0x01050001>;
+			qcom,swr_master_id = <2>;
+			qcom,mipi-sdw-block-packing-mode = <1>;
+			swrm-io-base = <0x3210000 0x0>;
+			interrupts = <GIC_SPI 297 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "swr_master_irq";
+			qcom,swr-num-ports = <5>;
+			qcom,disable-div2-clk-switch = <1>;
+			qcom,swr-port-mapping = <1 HPH_L 0x1>,
+				<1 HPH_R 0x2>, <2 CLSH 0x1>,
+				<3 COMP_L 0x1>, <3 COMP_R 0x2>,
+				<4 LO 0x1>, <5 DSD_L 0x1>,
+				<5 DSD_R 0x2>;
+			qcom,swr-num-dev = <1>;
+			qcom,swr-clock-stop-mode0 = <1>;
+			wcd938x_rx_slave: wcd938x-rx-slave {
+				compatible = "qcom,wcd938x-slave";
+				reg = <0x0D 0x01170224>;
+			};
+			wcd937x_rx_slave: wcd937x_rx_slave {
+				status = "disabled";
+				compatible = "qcom,wcd937x-slave";
+				reg = <0x0A 0x01170224>;
+			};
+		};
+	};
+
+	wsa_macro: wsa-macro@3240000 {
+		compatible = "qcom,wsa-macro";
+		reg = <0x3240000 0x0>;
+		clock-names = "wsa_core_clk", "wsa_npl_clk";
+		clocks = <&clock_audio_wsa_1 0>,
+			 <&clock_audio_wsa_2 0>;
+		qcom,wsa-swr-gpios = <&wsa_swr_gpios>;
+		qcom,wsa-bcl-pmic-params = /bits/ 8 <0x00 0x02 0x1E>;
+		qcom,default-clk-id = <TX_CORE_CLK>;
+		swr0: wsa_swr_master {
+			compatible = "qcom,swr-mstr";
+			#address-cells = <2>;
+			#size-cells = <0>;
+			clock-names = "lpass_core_hw_vote",
+					"lpass_audio_hw_vote";
+			clocks = <&lpass_core_hw_vote 0>,
+					<&lpass_audio_hw_vote 0>;
+			qcom,swr-master-version = <0x01050001>;
+			qcom,swr_master_id = <1>;
+			qcom,mipi-sdw-block-packing-mode = <0>;
+			swrm-io-base = <0x3250000 0x0>;
+			interrupts = <GIC_SPI 295 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-names = "swr_master_irq";
+			qcom,swr-num-ports = <8>;
+=== mainline dts swr1 swr2 nodes ===
+=== mainline gauguin dts swr ===
+838:	swr1: soundwire@3210000 {
+847:		qcom,ports-sinterval-low = /bits/ 8 <0x03 0x1f 0x1f 0x07 0x00>;
+848:		qcom,ports-offset1 = /bits/ 8 <0x00 0x00 0x0b 0x01 0x00>;
+849:		qcom,ports-offset2 = /bits/ 8 <0x00 0x00 0x0b 0x00 0x00>;
+850:		qcom,ports-hstart = /bits/ 8 <0xff 0x03 0xff 0xff 0xff>;
+851:		qcom,ports-hstop = /bits/ 8 <0xff 0x06 0xff 0xff 0xff>;
+852:		qcom,ports-word-length = /bits/ 8 <0x01 0x07 0x04 0xff 0xff>;
+853:		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0x00 0x01 0xff 0xff>;
+854:		qcom,ports-lane-control = /bits/ 8 <0x01 0x00 0x00 0x00 0x00>;
+855:		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0x00>;
+869:	swr2: soundwire@3230000 {
+878:		qcom,ports-sinterval-low = /bits/ 8 <0xff 0x01 0x01 0x03 0x03>;
+879:		qcom,ports-offset1 = /bits/ 8 <0xff 0x01 0x00 0x02 0x00>;
+880:		qcom,ports-offset2 = /bits/ 8 <0xff 0x00 0x00 0x00 0x00>;
+881:		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+882:		qcom,ports-hstart = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+883:		qcom,ports-hstop = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+884:		qcom,ports-word-length = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+885:		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+886:		qcom,ports-lane-control = /bits/ 8 <0xff 0x00 0x01 0x00 0x01>;
+926:			sound-dai = <&wcd9370 0>, <&swr1 0>, <&rxmacro 0>;
+942:			sound-dai = <&wcd9370 1>, <&swr2 1>, <&txmacro 0>;
+REFS_PACKMODE2_DONE

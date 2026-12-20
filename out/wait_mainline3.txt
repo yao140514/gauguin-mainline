@@ -1,0 +1,20 @@
+BACK_OK
+Linux gauguin 7.3.7 #144 SMP PREEMPT Sat Dec 19 20:28:35 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+ 16:54:37 up 0 min,  3 users,  load average: 0.75, 0.16, 0.05
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== services ===
+ssh                          active
+NetworkManager               active
+phosh                        activating
+iio-sensor-proxy             active
+hexagonrpcd-adsp-sensorspd   active
+modem-boot-fix               activating
+=== snd ===
+by-path controlC0 pcmC0D0c pcmC0D0p timer 
+**** List of PLAYBACK Hardware Devices ****
+card 0: X5G [Xiaomi Redmi Note 9 Pro 5G], device 0: MultiMedia1 (*) []
+  Subdevices: 1/1
+=== nm ===
+STATE      CONNECTIVITY  WIFI-HW  WIFI     WWAN-HW  WWAN    
+connected  full          enabled  enabled  missing  enabled 
+WAIT_MAINLINE_DONE

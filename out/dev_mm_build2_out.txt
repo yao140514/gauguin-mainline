@@ -1,0 +1,17 @@
+=== meson setup ===
+    systemd_journal            : false
+    systemd_suspend_resume     : false
+    tests                      : false
+    udevdir                    : /usr/lib/udev
+
+Found ninja-1.11.1 at /usr/bin/ninja
+=== ninja ===
+[429/434] Compiling C object examples/sms-c/sms-c-async.p/sms-c-async.c.o
+[430/434] Linking target cli/mmcli
+[431/434] Linking target examples/sms-c/sms-c-async
+[432/434] Compiling C object examples/sms-c/sms-c-sync.p/sms-c-sync.c.o
+[433/434] Linking target src/ModemManager
+[434/434] Linking target examples/sms-c/sms-c-sync
+=== result ===
+-rwxr-xr-x 1 root root 8233608 Oct 16 04:02 /tmp/mm-build/src/ModemManager
+BUILD_OK

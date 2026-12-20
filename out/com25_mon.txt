@@ -1,0 +1,3 @@
+﻿
+[EXC] Exception calling "Open" with "0" argument(s): "The port 'COM25' does not exist."
+

@@ -1,0 +1,41 @@
+=== bank_switch references ===
+1043:static int qcom_swrm_pre_bank_switch(struct sdw_bus *bus)
+1045:	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+1061:				 unsigned int bank)
+1072:				      enum sdw_reg_bank bank)
+1080:	reg = SWRM_DPn_PORT_CTRL_BANK(offset, params->port_num, bank);
+1085:		 "SWRTP port=%d bank=%d reg=0x%x pcfg{hs=%d,he=%d,si=%d,o1=%d,o2=%d,wl=%d} params{hs=%d,he=%d}\n",
+1086:		 params->port_num, bank, reg,
+1102:		reg = SWRM_DPn_SAMPLECTRL2_BANK(offset, params->port_num, bank);
+1111:		reg = SWRM_DPn_PORT_CTRL_2_BANK(offset, params->port_num, bank);
+1122:		reg = SWRM_DPn_BLOCK_CTRL2_BANK(offset, params->port_num, bank);
+1131:	reg = SWRM_DPn_PORT_HCTRL_BANK(offset, params->port_num, bank);
+1147:	dev_info(ctrl->dev, "SWRTP-HCTRL port=%d bank=%d value=0x%x\n",
+1148:		 params->port_num, bank, value);
+1157:		reg = SWRM_DPn_BLOCK_CTRL3_BANK(offset, params->port_num, bank);
+1167:				 unsigned int bank)
+1174:	reg = SWRM_DPn_PORT_CTRL_BANK(offset, enable_ch->port_num, bank);
+1185:		dev_info(ctrl->dev, "SWRPE port=%d bank=%d en=%d ch_mask=0x%x reg=0x%x before=0x%x after=0x%x\n",
+1186:			 enable_ch->port_num, bank, enable_ch->enable,
+1202:	.pre_bank_switch = qcom_swrm_pre_bank_switch,
+1707:	params->curr_bank = val & SWRM_MCP_STATUS_BANK_NUM_MASK;
+1708:	params->next_bank = !params->curr_bank;
+=== pre_bank_switch ===
+1043: static int qcom_swrm_pre_bank_switch(struct sdw_bus *bus)
+1044: {
+1045: 	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+1046: 	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+1047: 	u32 val;
+1048: 
+1049: 	ctrl->reg_read(ctrl, reg, &val);
+1050: 
+1051: 	u32p_replace_bits(&val, ctrl->cols_index, SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK);
+1052: 	u32p_replace_bits(&val, ctrl->rows_index, SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK);
+1053: 	u32p_replace_bits(&val, qcom_swrm_ssp_period(bus) - 1,
+1054: 			  SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+1055: 
+1056: 	return ctrl->reg_write(ctrl, reg, val);
+1057: }
+=== bank_switch ===
+=== post_bank_switch ===
+REFS_QCOM_BANK_DONE

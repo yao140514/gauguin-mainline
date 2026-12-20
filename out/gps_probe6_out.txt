@@ -1,0 +1,25 @@
+=== fstab ===
+tmpfs	/tmp	tmpfs	defaults	0	0
+=== stop MM ===
+=== set nmea types ===
+error: unknown NMEA type value given: 'gga,gsa,gsv,rmc,vtg'
+error: couldn't parse input string as NMEA types: 'gga,gsa,gsv,rmc,vtg'
+=== start ===
+error: could not start location tracking: QMI protocol error (46): 'GeneralError'
+=== get position report (timeout 45) ===
+error: operation failed: timeout
+=== get sv info ===
+error: operation failed: timeout
+=== stop ===
+[qrtr://0/] Successfully stopped location tracking (session id 0)
+=== start MM ===
+active
+=== python gi / qmi typelib ===
+Qmi GI OK ['Client', 'ClientAtr', 'ClientAtrClass', 'ClientClass', 'ClientDms', 'ClientDmsClass', 'ClientDpm', 'ClientDpmClass', 'ClientDsd', 'ClientDsdClass', 'ClientFox', 'ClientFoxClass', 'ClientGas', 'ClientGasClass', 'ClientGms', 'ClientGmsClass', 'ClientIms', 'ClientImsClass', 'ClientImsa', 'ClientImsaClass', 'ClientImsp', 'ClientImspClass', 'ClientLoc', 'ClientLocClass', 'ClientNas', 'ClientNasClass', 'ClientOma', 'ClientOmaClass', 'ClientPbm', 'ClientPbmClass', 'ClientPdc', 'ClientPdcClass', 'ClientPds', 'ClientPdsClass', 'ClientPrivate', 'ClientQos', 'ClientQosClass', 'ClientSar', 'ClientSarClass', 'ClientSsc']
+=== python gi install check ===
+gir1.2-qmi-1.0:arm64 1.35.2-0ubuntu2
+gir1.2-qrtr-1.0:arm64 1.2.2-1ubuntu4
+python3-gi 3.48.2-1
+Qmi-1.0.typelib
+Qrtr-1.0.typelib
+=== DONE ===

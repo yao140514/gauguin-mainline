@@ -1,0 +1,74 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname ===
+Linux gauguin 7.3.7 #144 SMP PREEMPT Sat Dec 19 20:28:35 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== lsblk ===
+NAME                SIZE TYPE PARTLABEL
+sda         126747672576 disk 
+├─sda1              8192 part switch
+├─sda2             32768 part ssd
+├─sda3             32768 part dbg
+├─sda4             32768 part bk01
+├─sda5            131072 part bk02
+├─sda6            262144 part bk03
+├─sda7            524288 part bk04
+├─sda8            524288 part keystore
+├─sda9            524288 part frp
+├─sda10          2097152 part bk05
+├─sda11          4194304 part misc
+├─sda12          8388608 part bk06
+├─sda13          8388608 part logfs
+├─sda14          8388608 part bk07
+├─sda15         16777216 part oops
+├─sda16         16777216 part devinfo
+├─sda17          1048576 part oem_misc1
+├─sda18         16777216 part metadata
+├─sda19         15728640 part bk08
+├─sda20         33554432 part bk19
+├─sda21         33554432 part splash
+├─sda22         33554432 part bk09
+├─sda23         67108864 part persist
+├─sda24         67108864 part persistbak
+├─sda25         67108864 part logdump
+├─sda26        134217728 part rawdump
+├─sda27        100663296 part minidump
+├─sda28         33554432 part mtdblk
+├─sda29        134217728 part recovery
+├─sda30        402653184 part cache
+├─sda31        402653184 part exaid
+├─sda32       1073741824 part cust
+├─sda33       9126805504 part super
+├─sda34         16777216 part oops
+└─sda35     114919714816 part userdata
+sdb             16777216 disk 
+├─sdb1           7327744 part xbl
+└─sdb2            524288 part xbl_config
+sdc             16777216 disk 
+├─sdc1           7327744 part xblbak
+└─sdc2            524288 part xbl_configbak
+sdd             33554432 disk 
+├─sdd1            106496 part ALIGN_TO_128K_1
+├─sdd2            917504 part cdt
+└─sdd3           2097152 part ddr
+sde           1073741824 disk 
+├─sde1             32768 part multiimgoem
+├─sde2             32768 part multiimgoembak
+=== by-partlabel boot / userdata ===
+lrwxrwxrwx 1 root root 11 Oct 15 16:38 /dev/disk/by-partlabel/boot -> ../../sde55
+lrwxrwxrwx 1 root root 11 Oct 15 16:38 /dev/disk/by-partlabel/userdata -> ../../sda35
+=== block size ===
+262144
+224452568
+=== tune2fs ===
+Filesystem volume name:   userdata
+Filesystem state:         clean
+Block count:              1179648
+Reserved block count:     58982
+Block size:               4096
+=== df ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda35      4.4G  3.2G  960M  78% /
+tmpfs           2.7G   11M  2.7G   1% /tmp
+=== python ===
+Python 3.12.3
+PART_INFO_DONE
+RC=0

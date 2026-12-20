@@ -1,0 +1,187 @@
+-rwxrwxrwx 1 yao14 yao14   149 Dec 20  2026 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_android.hardware.gnss@2.1-service-qti.rc
+-rwxrwxrwx 1 yao14 yao14   724 Dec 19 20:23 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_clsh.sh
+-rwxrwxrwx 1 yao14 yao14  2716 Dec 19 20:23 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_clsh.txt
+-rwxrwxrwx 1 yao14 yao14   314 Dec 19 20:23 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_clsh2.sh
+-rwxrwxrwx 1 yao14 yao14  9994 Dec 19 20:23 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_clsh2.txt
+-rwxrwxrwx 1 yao14 yao14   338 Dec 19 20:27 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_clsh3.sh
+-rwxrwxrwx 1 yao14 yao14  6528 Dec 19 20:27 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_clsh3.txt
+-rwxrwxrwx 1 yao14 yao14  5753 Dec 20  2026 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_gnss_antenna_info.conf
+-rwxrwxrwx 1 yao14 yao14 11864 Dec 20  2026 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_gps.conf
+-rwxrwxrwx 1 yao14 yao14   919 Dec 20  2026 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_gps_dump.sh
+-rwxrwxrwx 1 yao14 yao14   898 Dec 20 08:20 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_gps_inspect.sh
+-rwxrwxrwx 1 yao14 yao14  7951 Dec 20  2026 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_izat.conf
+-rwxrwxrwx 1 yao14 yao14   546 Dec 19 10:41 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/vendor_rxfuncs.sh
+=== rc ===
+service gnss_service /vendor/bin/hw/android.hardware.gnss@2.1-service-qti
+    class hal
+    user gps
+    group system gps radio vendor_qti_diag inet
+=== gps.conf (filtered) ===
+ERR_ESTIMATE=0
+NTP_SERVER=time.xtracloud.net
+NTP_SERVER_2=asia.pool.ntp.org
+NTP_SERVER_3=0.cn.pool.ntp.org
+XTRA_CA_PATH=/usr/lib/ssl-1.1/certs
+DEBUG_LEVEL = 2
+INTERMEDIATE_POS=0
+SUPL_VER=0x20000
+SUPL_ES=0
+USE_EMERGENCY_PDN_FOR_EMERGENCY_SUPL=0
+SUPL_MODE=3
+CAPABILITIES=0x17
+ACCURACY_THRES=70
+LPP_PROFILE = 2
+DATUM_TYPE = 0
+NMEA_PROVIDER=0
+CUSTOM_NMEA_GGA_FIX_QUALITY_ENABLED = 0
+NMEA_REPORT_RATE=NHZ
+SGLTE_TARGET=0
+A_GLONASS_POS_PROTOCOL_SELECT = 7
+AGPS_CONFIG_INJECT = 1
+AP_TIMESTAMP_UNCERTAINTY = 10
+DR_SYNC_ENABLED = 0
+PPS_DEVICENAME = /dev/pps0
+IGNORE_PPS_PULSE_COUNT = 1
+GNSS_OUTAGE_DURATION = 10
+AP_CLOCK_PPM = 100
+MISSING_PULSE_TIME_DELTA = 900
+PROPAGATION_TIME_UNCERTAINTY = 1
+MODEM_TYPE = 1
+PROXY_APP_PACKAGE_NAME = com.google.android.carrierlocation
+CP_MTLR_ES=0
+LOG_BUFFER_ENABLED = 0
+E_LEVEL_TIME_DEPTH = 600
+E_LEVEL_MAX_CAPACITY = 50
+W_LEVEL_TIME_DEPTH = 500
+W_LEVEL_MAX_CAPACITY = 100
+I_LEVEL_TIME_DEPTH = 400
+I_LEVEL_MAX_CAPACITY = 200
+D_LEVEL_TIME_DEPTH = 30
+D_LEVEL_MAX_CAPACITY = 300
+V_LEVEL_TIME_DEPTH = 200
+V_LEVEL_MAX_CAPACITY = 400
+XTRA_TEST_ENABLED = 1
+XTRA_THROTTLE_ENABLED = 0
+XTRA_SYSTEM_TIME_INJECT = 1
+XTRA_SOCK_KEEPALIVE=1
+BUFFER_DIAG_LOGGING = 1
+RF_LOSS_GPS = 0
+RF_LOSS_GPS_L5 = 0
+RF_LOSS_GLO_LEFT = 0
+RF_LOSS_GLO_CENTER = 0
+RF_LOSS_GLO_RIGHT = 0
+RF_LOSS_BDS = 0
+RF_LOSS_BDS_B2A = 0
+RF_LOSS_GAL = 0
+RF_LOSS_GAL_E5 = 0
+RF_LOSS_NAVIC = 0
+=== vendor firmware ls ===
+    785   40755 (2)      0   2000    4096  1-Jan-2009 08:00 .
+      2   40755 (2)      0   2000    4096  1-Jan-2009 08:00 ..
+    786  100644 (1)      0      0   3796632  1-Jan-2009 08:00 CAMERA_ICP.elf
+    787  100644 (1)      0      0    1396  1-Jan-2009 08:00 RCV-cs35l41-dsp1-spk-cali.bin
+    788  100644 (1)      0      0    4428  1-Jan-2009 08:00 RCV-cs35l41-dsp1-spk-prot.bin
+    789  100644 (1)      0      0    1408  1-Jan-2009 08:00 RCV-cs35l41-revB2-dsp1-spk-cali.bin
+    790  100644 (1)      0      0    4416  1-Jan-2009 08:00 RCV-cs35l41-revB2-dsp1-spk-prot.bin
+    791  100644 (1)      0      0     148  1-Jan-2009 08:00 a615_zap.b00
+    792  100644 (1)      0      0    6712  1-Jan-2009 08:00 a615_zap.b01
+    793  100644 (1)      0      0    1984  1-Jan-2009 08:00 a615_zap.b02
+    794  100644 (1)      0      0   14272  1-Jan-2009 08:00 a615_zap.elf
+    795  100644 (1)      0      0    6860  1-Jan-2009 08:00 a615_zap.mdt
+    796  100644 (1)      0      0   32768  1-Jan-2009 08:00 a619_gmu.bin
+    797  100644 (1)      0      0   32264  1-Jan-2009 08:00 a630_sqe.fw
+    798  100644 (1)      0      0    6115  1-Jan-2009 08:00 aw8624_haptic.bin
+    799  100644 (1)      0      0   120000  1-Jan-2009 08:00 aw8624_rtp.bin
+    800  100644 (1)      0      0     360  1-Jan-2009 08:00 cs35l41-delta-rcv-handset.txt
+    801  100644 (1)      0      0     355  1-Jan-2009 08:00 cs35l41-delta-rcv-handsfree.txt
+    802  100644 (1)      0      0     335  1-Jan-2009 08:00 cs35l41-delta-rcv-music.txt
+    803  100644 (1)      0      0     279  1-Jan-2009 08:00 cs35l41-delta-spk-handsfree.txt
+=== vendor lib64 gnss service bin ===
+    176  100755 (1)   1021   1021   94368  1-Jan-2009 08:00 loc_launcher
+#####
+=== libqmi loc header find ===
+/usr/include/python3.12/internal/pycore_blocks_output_buffer.h
+/usr/include/python3.12/internal/pycore_obmalloc.h
+/usr/include/python3.12/internal/pycore_obmalloc_init.h
+/usr/include/python3.12/internal/pycore_tracemalloc.h
+/usr/include/python3.12/tracemalloc.h
+/usr/include/xen/gntalloc.h
+/usr/include/malloc.h
+/usr/include/locale.h
+/usr/include/alloca.h
+/usr/include/glib-2.0/glib/galloca.h
+=== QmiLocStatus enum in gi ===
+LocHealthStatus {0: <enum QMI_LOC_HEALTH_STATUS_UNHEALTHY of type Qmi.LocHealthStatus>, 1: <enum QMI_LOC_HEALTH_STATUS_HEALTHY of type Qmi.LocHealthStatus>}
+LocIndicationStatus {0: <enum QMI_LOC_INDICATION_STATUS_SUCCESS of type Qmi.LocIndicationStatus>, 1: <enum QMI_LOC_INDICATION_STATUS_GENERAL_FAILURE of type Qmi.LocIndicationStatus>, 2: <enum QMI_LOC_INDICATION_STATUS_UNSUPPORTED of type Qmi.LocIndicationStatus>, 3: <enum QMI_LOC_INDICATION_STATUS_INVALID_PARAMETER of type Qmi.LocIndicationStatus>, 4: <enum QMI_LOC_INDICATION_STATUS_ENGINE_BUSY of type Qmi.LocIndicationStatus>, 5: <enum QMI_LOC_INDICATION_STATUS_PHONE_OFFLINE of type Qmi.LocIndicationStatus>, 6: <enum QMI_LOC_INDICATION_STATUS_TIMEOUT of type Qmi.LocIndicationStatus>}
+LocSatelliteStatus {0: <enum QMI_LOC_SATELLITE_STATUS_IDLE of type Qmi.LocSatelliteStatus>, 1: <enum QMI_LOC_SATELLITE_STATUS_SEARCHING of type Qmi.LocSatelliteStatus>, 2: <enum QMI_LOC_SATELLITE_STATUS_TRACKING of type Qmi.LocSatelliteStatus>}
+LocSessionStatus {0: <enum QMI_LOC_SESSION_STATUS_SUCCESS of type Qmi.LocSessionStatus>, 1: <enum QMI_LOC_SESSION_STATUS_IN_PROGRESS of type Qmi.LocSessionStatus>, 2: <enum QMI_LOC_SESSION_STATUS_GENERAL_FAILURE of type Qmi.LocSessionStatus>, 3: <enum QMI_LOC_SESSION_STATUS_TIMEOUT of type Qmi.LocSessionStatus>, 4: <enum QMI_LOC_SESSION_STATUS_USER_ENDED of type Qmi.LocSessionStatus>, 5: <enum QMI_LOC_SESSION_STATUS_BAD_PARAMETER of type Qmi.LocSessionStatus>, 6: <enum QMI_LOC_SESSION_STATUS_PHONE_OFFLINE of type Qmi.LocSessionStatus>}
+=== firmware listing ===
+-rwxr-xr-x 1 root    root        1172 Dec 12  2026 modem.b00
+-rwxr-xr-x 1 root    root        8248 Dec 12  2026 modem.b01
+-rwxr-xr-x 1 root    root       10296 Dec 12  2026 modem.b02
+-rwxr-xr-x 1 root    root        9272 Dec 12  2026 modem.b03
+-rwxr-xr-x 1 root    root      225216 Dec 12  2026 modem.b04
+-rwxr-xr-x 1 root    root      180448 Dec 12  2026 modem.b05
+-rwxr-xr-x 1 root    root      208632 Dec 12  2026 modem.b06
+-rwxr-xr-x 1 root    root       57136 Dec 12  2026 modem.b07
+-rwxr-xr-x 1 root    root      134888 Dec 12  2026 modem.b08
+-rwxr-xr-x 1 root    root      413780 Dec 12  2026 modem.b09
+-rwxr-xr-x 1 root    root     3103244 Dec 12  2026 modem.b10
+-rwxr-xr-x 1 root    root       57536 Dec 12  2026 modem.b11
+-rwxr-xr-x 1 root    root          45 Dec 12  2026 modem.b12
+-rwxr-xr-x 1 root    root       20480 Dec 12  2026 modem.b13
+-rwxr-xr-x 1 root    root     2683280 Dec 12  2026 modem.b14
+-rwxr-xr-x 1 root    root      327680 Dec 12  2026 modem.b15
+-rwxr-xr-x 1 root    root     4014080 Dec 12  2026 modem.b16
+-rwxr-xr-x 1 root    root     2317960 Dec 12  2026 modem.b18
+-rwxr-xr-x 1 root    root      650160 Dec 12  2026 modem.b19
+-rwxr-xr-x 1 root    root     2154496 Dec 12  2026 modem.b20
+-rwxr-xr-x 1 root    root     9210760 Dec 12  2026 modem.b21
+-rwxr-xr-x 1 root    root    12304956 Dec 12  2026 modem.b22
+-rwxr-xr-x 1 root    root     8149125 Dec 12  2026 modem.b23
+-rwxr-xr-x 1 root    root      106688 Dec 12  2026 modem.b25
+-rwxr-xr-x 1 root    root    38674496 Dec 12  2026 modem.b26
+-rwxr-xr-x 1 root    root     1128248 Dec 12  2026 modem.b27
+-rwxr-xr-x 1 root    root      114688 Dec 12  2026 modem.b28
+-rwxr-xr-x 1 root    root       86052 Dec 12  2026 modem.b29
+-rwxr-xr-x 1 root    root        4984 Dec 12  2026 modem.b30
+-rwxr-xr-x 1 root    root         176 Dec 12  2026 modem.b31
+=== gnss strings in modem fw ===
+/lib/firmware/qcom/modem.mdt: 0
+/lib/firmware/qcom/modem.b00: 0
+/lib/firmware/qcom/modem.b01: 0
+=== persist mount (ro) ===
+total 232
+drwxrwx--x. 27 root    gauguin  4096 Jan 13  1970 .
+drwxr-xr-x   3 root    root     4096 Oct 16 03:21 ..
+drwxrwx---.  2 gauguin gauguin  4096 Jan 13  1970 alarm
+drwxr-xr-x.  2 gauguin gauguin  4096 Nov 17  2020 audio
+drwxrwx---.  2    1002    1002  4096 Jan 13  1970 bluetooth
+drwxr-xr-x.  2 gauguin    1047  4096 Nov  3  2020 camera
+drwxrwxr-x.  2    1001    1001  4096 Oct 22  2020 coresight
+drwx------. 13 gauguin gauguin  4096 Dec 11  2022 data
+drwxrwx---.  2 gauguin    1003  4096 Jan  1  1970 display
+drwx------.  2 root    gauguin  4096 Sep  5 03:38 fdsd
+drwxrwx---.  2 gauguin gauguin  4096 Jan 21  1971 fpc
+drwxrwx---.  2 gauguin gauguin  4096 Jan  1  1970 goodix
+drwxr-xr-x.  2 gauguin gauguin  4096 Nov 16  2020 haptics
+drwxrwx---.  3    2903    2904  4096 Jan  1  1970 hlos_rfs
+drwxrwx---.  2 root    gauguin  4096 Jan  1  1970 hvdcp_opti
+drwxrwx---.  2 gauguin gauguin  4096 Jan  1  1970 iar_db
+drwxr-xr-x.  2 root    gauguin  4096 Nov 17  2020 keytemp
+drwx------.  2 root    root    16384 Oct 22  2020 lost+found
+drwxr-xr-x.  2 gauguin gauguin  4096 Jan  1  1970 misys
+drwx------.  6    2903    2903  4096 Jan  1  1970 rfs
+drwxrwx---.  2 gauguin gauguin  4096 Jan  1  1970 secnvm
+drwxrwxr-x.  3 gauguin gauguin  4096 Nov 16  2020 sensors
+drwxrwx---.  2 gauguin gauguin  4096 Jan  1  1970 silead
+drwxr-xr-x.  2 gauguin gauguin  4096 Nov 28  2021 stability
+drwxrwx---.  2 root    gauguin  4096 Dec  7  2021 subsys
+drwxrwx---.  2 gauguin gauguin  4096 Nov 16  2020 time
+drwxrwx---.  2    1013    1013  4096 Jan  1  1970 vpp
+-rw-r--r--.  1 gauguin gauguin    18 Jan 15  1970 wlan_mac.bin
+ls: cannot access '/mnt/persist/gnss': No such file or directory
+ls: cannot access '/mnt/persist/gnss/*': No such file or directory
+=== mount result ===
+/dev/sda23 on /mnt/persist type ext4 (ro,relatime)
+=== DONE ===
