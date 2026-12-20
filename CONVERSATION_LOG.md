@@ -3949,3 +3949,11 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
   3. 防呆：新增 `/usr/local/bin/wait-ssc`（`timeout 6 ssccli --sensor accelerometer 2>/dev/null | grep -q "Accelerometer sensor measurement"`，30 次×1s）并加 `iio-sensor-proxy.service.d/after-hexagon.conf` 的 `[Service] ExecStartPre=/usr/local/bin/wait-ssc`；`phosh.service.d/wait-iio.conf` 加 `TimeoutStartSec=120`。踩坑：第一版 wait-ssc 用 `timeout 5 ssccli >/dev/null`（无 grep）——ssccli 流式输出不自行退出，被 timeout 杀返回 124 → 判定永远失败 → iio-sensor-proxy 卡 210s 超时 failed；已改 grep 版并验证 restart iio-sensor-proxy 快速 active + HasAccelerometer=true。
 - 同步：rootfs 树 `/home/yao14/gauguin/ubuntu/root/` 已同步（wait-ssc、spk-play、wdt-feed.service、after-hexagon.conf、wait-iio.conf、asound.state）SYNC_OK；工作区 out/ 备份 out/wait-ssc、out/spk-play、out/wdt-feed.service、out/after-hexagon.conf、out/wait-iio.conf、out/sys_state_chk1..5.sh、out/sys_fix1..5.sh、out/sync_rootfs_after_spk.sh。
 - 说明：phosh 当前 active；如屏幕仍停在文本 console 按一次电源键/切 vt 即可（chvt 7 已由 drop-in 处理）。
+
+### 续47（2026-12-20）用户问"为什么感觉用 apt 这么慢" → 设备 DNS 是 WSL 残留坏配置 + arm64 用错 ubuntu 源路径；已修复
+
+- 设备（gauguin）实测：`/etc/resolv.conf` 是 rootfs 继承的 WSL 自动生成文件（`nameserver 10.255.255.254`、`search 192.168.1.1`）→ 设备上该 DNS 不可达：`getent hosts mirrors.tuna.tsinghua.edu.cn` 超时（rc=124）→ apt 每个域名解析都卡到超时，所以极慢（同时 NM 记录的 wlan0 DNS 192.168.0.1/223.5.5.5 没被应用）。外网 IP 层是通的（ping 223.5.5.5 27ms）。
+- 修复 1（DNS）：备份 resolv.conf.bak-wsl-*；写 `nameserver 223.5.5.5` + `nameserver 192.168.0.1` → getent 31ms。
+- 修复 2（apt 源，arm64 需 ubuntu-ports）：`/etc/apt/sources.list.d/ubuntu.sources` URIs 原为 `https://mirrors.tuna.tsinghua.edu.cn/ubuntu/`（x86 仓库）→ 报 `.../ubuntu/dists/noble/main/binary-arm64/Packages 404`；改 `https://mirrors.tuna.tsinghua.edu.cn/ubuntu-ports/`（备份 ubuntu.sources.bak-*）→ `apt-get update` rc=0、1 秒（前一轮曾 3s 抓 6.9MB 但 404）；下载速度约 2MB/s（1985 kB/s）。
+- 持久化：已同步到 rootfs 树 `/home/yao14/gauguin/ubuntu/root/etc/{resolv.conf,apt/sources.list.d/ubuntu.sources}`（SYNC_APT_OK），工作区备份 out/resolv.conf.device、out/ubuntu.sources.device、out/apt_slow_chk_dev*.sh、out/apt_fix_dev*.sh、out/sync_rootfs_apt.sh。
+- 备注：WSL 侧到 tuna 速度正常（走代理 0.49s / 不走 0.32s）；用户若指 WSL 内 apt 慢，多因 http_proxy=127.0.0.1:7897（VPN）环境变量让 apt 走代理，可 `sudo env -u http_proxy -u https_proxy apt-get ...` 对比。
