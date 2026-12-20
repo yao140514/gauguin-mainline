@@ -1,0 +1,69 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== wdt check ===
+[Unit]
+Description=Hardware watchdog feeder
+[Service]
+ExecStart=/bin/sh -c 'while true; do echo 1 > /dev/watchdog; sleep 2; done'
+Restart=always
+[Install]
+WantedBy=multi-user.target
+root          76  0.0  0.0      0     0 ?        S    10:40   0:00 [watchdogd]
+root         740  0.0  0.0   2392  1596 ?        Ss   10:40   0:00 /bin/sh -c while true; do echo 1 > /dev/watchdog; sleep 2; done
+RuntimeWatchdogUSec=0
+RebootWatchdogUSec=10min
+=== install strace ===
+apt rc=100
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 2947 (apt)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+=== setup mixers ===
+--- status @0.10:
+state: RUNNING
+owner_pid   : 24925
+trigger_time: 1473.111588503
+txm TX_AIF1 CAP     : TX_AIF1 CAP: On  in 1 out 1  stream TX_AIF
+txm TX DEC1 MUX     : TX DEC1 MUX: On  in 1 out 1  widget-type m
+txm TX SMIC MUX1    : TX SMIC MUX1: On  in 1 out 1  widget-type 
+txm TX SWR_ADC2     : TX SWR_ADC2: On  in 1 out 1  widget-type i
+codec ADC2_OUTPUT   : ADC2_OUTPUT: Off  in 1 out 0  widget-type 
+codec ADC2          : ADC2: Off  in 1 out 0  widget-type adc  ou
+codec MIC BIAS3     : MIC BIAS3: Off  in 0 out 0  widget-type su
+--- status @0.35:
+state: RUNNING
+owner_pid   : 24925
+trigger_time: 1473.111588503
+=== rc ===
+rc=1
+Recording WAVE '/tmp/rec5.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+arecord: pcm_read:2240: read error: Input/output error
+=== dmesg tail 30 ===
+[ 1473.518619] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=2
+[ 1473.525580] Q6EV op=0x10d93 state=0
+[ 1473.527959] Q6EV op=0x0 state=0
+[ 1473.528166] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=120 path=2 rate=48000 ch=1 bits=16
+[ 1473.535434] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=249 port=120 copps=1
+[ 1473.536302] Q6EV op=0x0 state=0
+[ 1473.537186] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=1 state=2
+[ 1473.538062] Q6EV op=0x1008 state=2
+[ 1473.733482] watchdog: watchdog0: watchdog did not stop!
+[ 1473.894258] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[ 1473.895281] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=4
+[ 1473.895369] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=8
+[ 1473.895498] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=1 en=0 ch_mask=0x1 reg=0x1264 before=0x101 after=0x101
+[ 1473.896051] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[ 1473.896244] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0xf0
+[ 1473.896894] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=0 en=0 ch_mask=0x1 reg=0x1224 before=0x1000101 after=0x101
+[ 1473.897035] qcom-soundwire 3230000.soundwire: SWRCMP slave_port=2 m_port=2 pidx=2 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} ch_mask=0x1
+[ 1473.897580] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[ 1473.897713] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0xf0
+[ 1473.899031] Q6EV op=0x100a state=2
+[ 1473.899111] Q6EV op=0x0 state=2
+[ 1473.902540] Q6EV op=0x100a state=2
+[ 1473.902630] Q6EV op=0x100a state=2
+[ 1473.902713] Q6EV op=0x100a state=2
+[ 1473.902847] Q6EV op=0x100a state=2
+[ 1473.902930] Q6EV op=0x100a state=2
+[ 1473.903013] Q6EV op=0x100a state=2
+[ 1473.903095] Q6EV op=0x100a state=2
+[ 1473.903228] Q6EV op=0x100a state=2
+[ 1473.903517] Q6EV op=0x1004 state=2
+TX5_DONE

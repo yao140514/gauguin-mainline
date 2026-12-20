@@ -1,0 +1,30 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+1489 /tmp/swr2_regs_idle.txt
+--- status @0.12:
+state: RUNNING
+owner_pid   : 3859
+trigger_time: 260.077755049
+txm TX_AIF1 CAP       : TX_AIF1 CAP: On  in 1 out 1  stream TX_AIF1 
+txm TX_SWR_CLK        : TX_SWR_CLK: On  in 0 out 0  widget-type supp
+txm TX_MCLK           : TX_MCLK: On  in 0 out 0  widget-type supply 
+txm TX_AIF1_CAP Mixer : TX_AIF1_CAP Mixer: On  in 1 out 1  widget-ty
+1489 /tmp/swr2_regs_during.txt
+=== rc ===
+rc=1
+Recording WAVE '/tmp/rec8.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+arecord: pcm_read:2240: read error: Input/output error
+=== diff idle vs during (changed regs) ===
+129c129
+< 0x200: 0x00
+---
+> 0x200: 0x200
+1089c1089
+< 0x1100: 0x00
+---
+> 0x1100: 0x01
+1162c1162
+< 0x1224: 0x101
+---
+> 0x1224: 0x1000101
+=== during regs of interest ===
+TX10_DONE

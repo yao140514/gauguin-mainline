@@ -1,0 +1,27 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== setup mixers ===
+--- status @0.15s:
+state: RUNNING
+owner_pid   : 24299
+trigger_time: 1442.233443680
+tstamp      : 0.000000000
+--- status @0.5s:
+closed
+--- dapm @0.5s:
+txmacro TX_AIF1 CAP         : TX_AIF1 CAP: Off  in 1 out 0  stream TX_AIF1 Capture inactive  widget-
+txmacro TX_AIF1_CAP Mixer   : TX_AIF1_CAP Mixer: Off  in 1 out 0  widget-type mixer  out  "static" "
+txmacro TX DEC1 MUX         : TX DEC1 MUX: Off  in 1 out 0  widget-type mux  out  "DEC1" "TX_AIF1_CA
+txmacro TX SMIC MUX1        : TX SMIC MUX1: Off  in 1 out 0  widget-type mux  out  "SWR_MIC" "TX DEC
+txmacro TX SWR_ADC2         : TX SWR_ADC2: Off  in 1 out 0  widget-type input  out  "ADC2" "TX SMIC 
+codec ADC2_MIXER          : ADC2_MIXER: Off  in 1 out 0  widget-type mixer  out  "static" "ADC2_OU
+codec ADC2_OUTPUT         : ADC2_OUTPUT: Off  in 1 out 0  widget-type output  out  "static" "TX SW
+codec ADC2                : ADC2: Off  in 1 out 0  widget-type adc  out  "static" "ADC2 REQ" "audi
+codec MIC BIAS3           : MIC BIAS3: Off  in 0 out 0  widget-type supply  out  "static" "AMIC3" 
+codec MIC BIAS2           : MIC BIAS2: Off  in 0 out 0  widget-type supply  out  "static" "AMIC2" 
+=== arecord rc ===
+rc=1
+Recording WAVE '/tmp/rec3.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+arecord: pcm_read:2240: read error: Input/output error
+-rw-r--r-- 1 root root 44 Dec 20 11:04 /tmp/rec3.wav
+=== dmesg new (from 2058) ===
+TX3_DONE

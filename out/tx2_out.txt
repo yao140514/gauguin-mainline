@@ -1,0 +1,66 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname ===
+Linux gauguin 7.3.7 #147 SMP PREEMPT Sun Dec 20 10:10:38 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== setup mixers (TX path) ===
+  : values=off
+  : values=on
+  : values=1
+  : values=1
+  : values=3
+  : values=on
+  : values=on
+  | dBscale-min=0.00dB,step=0.25dB,mute=1
+  : values=on
+=== arecord 3s ===
+=== dmesg during ===
+[ 1365.314106] Q6EV op=0x10d93 state=0
+[ 1365.316078] Q6EV op=0x0 state=0
+[ 1365.316083] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=120 path=2 rate=48000 ch=1 bits=16
+[ 1365.320274] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=250 port=120 copps=1
+[ 1365.321368] Q6EV op=0x0 state=0
+[ 1365.322393] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=1 state=2
+[ 1365.323186] Q6EV op=0x1008 state=2
+[ 1365.543352] watchdog: watchdog0: watchdog did not stop!
+[ 1365.685121] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[ 1365.685765] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=4
+[ 1365.685887] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=8
+[ 1365.686048] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=1 en=0 ch_mask=0x1 reg=0x1264 before=0x101 after=0x101
+[ 1365.686696] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[ 1365.686877] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0xf0
+[ 1365.687591] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=0 en=0 ch_mask=0x1 reg=0x1224 before=0x1000101 after=0x101
+[ 1365.687690] qcom-soundwire 3230000.soundwire: SWRCMP slave_port=2 m_port=2 pidx=2 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} ch_mask=0x1
+[ 1365.688212] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[ 1365.688416] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0xf0
+[ 1365.689881] Q6EV op=0x100a state=2
+[ 1365.690027] Q6EV op=0x0 state=2
+[ 1365.693585] Q6EV op=0x100a state=2
+[ 1365.693761] Q6EV op=0x100a state=2
+[ 1365.693900] Q6EV op=0x100a state=2
+[ 1365.694038] Q6EV op=0x100a state=2
+[ 1365.694241] Q6EV op=0x100a state=2
+[ 1365.694379] Q6EV op=0x100a state=2
+[ 1365.694499] Q6EV op=0x100a state=2
+[ 1365.694687] Q6EV op=0x100a state=2
+[ 1365.700576] Q6EV op=0x1004 state=2
+[ 1366.854851] watchdog: watchdog0: watchdog did not stop!
+=== pcm capture status ===
+closed
+arecord rc=1
+Recording WAVE '/tmp/rec2.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+arecord: pcm_read:2240: read error: Input/output error
+-rw-r--r-- 1 root root 44 Dec 20 11:03 /tmp/rec2.wav
+=== dmesg after ===
+[ 1365.689881] Q6EV op=0x100a state=2
+[ 1365.690027] Q6EV op=0x0 state=2
+[ 1365.693585] Q6EV op=0x100a state=2
+[ 1365.693761] Q6EV op=0x100a state=2
+[ 1365.693900] Q6EV op=0x100a state=2
+[ 1365.694038] Q6EV op=0x100a state=2
+[ 1365.694241] Q6EV op=0x100a state=2
+[ 1365.694379] Q6EV op=0x100a state=2
+[ 1365.694499] Q6EV op=0x100a state=2
+[ 1365.694687] Q6EV op=0x100a state=2
+[ 1365.700576] Q6EV op=0x1004 state=2
+[ 1366.854851] watchdog: watchdog0: watchdog did not stop!
+=== restore (keep speaker route) ===
+TX2_DONE

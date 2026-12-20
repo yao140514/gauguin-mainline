@@ -1,0 +1,59 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== uname ===
+Linux gauguin 7.3.7 #148 SMP PREEMPT Sun Dec 20 11:06:17 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== wdt-feed unit ===
+ExecStart=/bin/sh -c 'while true; do echo 1 > /dev/watchdog; sleep 2; done'
+128
+=== mixer pre ===
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+=== setup TX mixers ===
+--- status @0.3
+state: RUNNING
+owner_pid   : 3260
+trigger_time: 137.882651849
+txm TX_AIF1 CAP     : TX_AIF1 CAP: On  in 1 out 1  stream TX_AIF
+txm TX DEC1 MUX     : TX DEC1 MUX: On  in 1 out 1  widget-type m
+txm TX SMIC MUX1    : TX SMIC MUX1: On  in 1 out 1  widget-type 
+txm TX SWR_ADC2     : TX SWR_ADC2: On  in 1 out 1  widget-type i
+codec ADC2_OUTPUT   : ADC2_OUTPUT: On  in 1 out 1  widget-type o
+codec ADC2_MIXER    : ADC2_MIXER: On  in 1 out 1  widget-type mi
+codec ADC2          : ADC2: On  in 1 out 1  widget-type adc  out
+codec MIC BIAS3     : MIC BIAS3: On  in 0 out 0  widget-type sup
+codec AMIC3         : AMIC3: On  in 1 out 1  widget-type input  
+--- status @1.3
+closed
+=== rc ===
+rc=1
+Recording WAVE '/tmp/rec6.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+arecord: pcm_read:2240: read error: Input/output error
+-rw-r--r-- 1 root root 44 Dec 20 11:10 /tmp/rec6.wav
+=== wav stats ===
+err min() iterable argument is empty
+=== dmesg tail 25 ===
+[  138.304174] WCDFX req ADC2 REQ ev=8
+[  138.304239] WCDFX txswr ADC2_MIXER ev=8
+[  138.304295] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=4
+[  138.304419] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=8
+[  138.304491] WCDFX micb MIC BIAS3 ev=8
+[  138.304670] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=1 en=0 ch_mask=0x1 reg=0x1264 before=0x101 after=0x101
+[  138.305209] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[  138.305343] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0xf0
+[  138.305968] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=0 en=0 ch_mask=0x1 reg=0x1224 before=0x1000101 after=0x101
+[  138.306085] qcom-soundwire 3230000.soundwire: SWRCMP slave_port=2 m_port=2 pidx=2 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} ch_mask=0x1
+[  138.306600] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[  138.306730] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0xf0
+[  138.308081] Q6EV op=0x100a state=2
+[  138.308291] Q6EV op=0x0 state=2
+[  138.311727] Q6EV op=0x100a state=2
+[  138.311857] Q6EV op=0x100a state=2
+[  138.311976] Q6EV op=0x100a state=2
+[  138.312161] Q6EV op=0x100a state=2
+[  138.312278] Q6EV op=0x100a state=2
+[  138.312397] Q6EV op=0x100a state=2
+[  138.312586] Q6EV op=0x100a state=2
+[  138.312706] Q6EV op=0x100a state=2
+[  138.312847] Q6EV op=0x1004 state=2
+[  138.399282] watchdog: watchdog0: watchdog did not stop!
+[  138.997898] watchdog: watchdog0: watchdog did not stop!
+TX6_DONE

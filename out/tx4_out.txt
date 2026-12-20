@@ -1,0 +1,62 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== setup mixers ===
+--- @0.12 status:
+closed
+txm TX_AIF1 CAP     : TX_AIF1 CAP: Off  in 1 out 0  stream TX_AIF1 C
+txm TX DEC1 MUX     : TX DEC1 MUX: Off  in 1 out 0  widget-type mux 
+txm TX SMIC MUX1    : TX SMIC MUX1: Off  in 1 out 0  widget-type mux
+txm TX SWR_ADC2     : TX SWR_ADC2: Off  in 1 out 0  widget-type inpu
+codec ADC2_OUTPUT   : ADC2_OUTPUT: Off  in 1 out 0  widget-type outp
+codec ADC2          : ADC2: Off  in 1 out 0  widget-type adc  out  "
+codec MIC BIAS3     : MIC BIAS3: Off  in 0 out 0  widget-type supply
+=== rc ===
+rc=127
+timeout: failed to run command ‘strace’: No such file or directory
+=== strace tail ===
+=== dmesg tail 45 ===
+[ 1442.648397] Q6EV op=0x0 state=0
+[ 1442.648419] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT open port=120 path=2 rate=48000 ch=1 bits=16
+[ 1442.652657] q6routing 3000000.remoteproc:glink-edge:apr:service@8:routing: Q6RT matrix ret=250 port=120 copps=1
+[ 1442.653865] Q6EV op=0x0 state=0
+[ 1442.654639] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=1 state=2
+[ 1442.655621] Q6EV op=0x1008 state=2
+[ 1442.992741] watchdog: watchdog0: watchdog did not stop!
+[ 1443.009862] q6asm-dai 3000000.remoteproc:glink-edge:apr:service@7:dais: Q6TRIG cmd=0 state=2
+[ 1443.010821] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=4
+[ 1443.010950] tx_macro 3220000.txmacro: TXMDEC dec=1 ev=8
+[ 1443.011747] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=1 en=0 ch_mask=0x1 reg=0x1264 before=0x101 after=0x101
+[ 1443.012302] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=1 reg=0x1264 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[ 1443.012469] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=1 value=0xf0
+[ 1443.013104] qcom-soundwire 3230000.soundwire: SWRPE port=2 bank=0 en=0 ch_mask=0x1 reg=0x1224 before=0x1000101 after=0x101
+[ 1443.013197] qcom-soundwire 3230000.soundwire: SWRCMP slave_port=2 m_port=2 pidx=2 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} ch_mask=0x1
+[ 1443.013694] qcom-soundwire 3230000.soundwire: SWRTP port=2 bank=0 reg=0x1224 pcfg{hs=255,he=255,si=1,o1=1,o2=0,wl=255} params{hs=255,he=255}
+[ 1443.013787] qcom-soundwire 3230000.soundwire: SWRTP-HCTRL port=2 bank=0 value=0xf0
+[ 1443.015384] Q6EV op=0x100a state=2
+[ 1443.015530] Q6EV op=0x0 state=2
+[ 1443.023862] Q6EV op=0x100a state=2
+[ 1443.024003] Q6EV op=0x100a state=2
+[ 1443.024124] Q6EV op=0x100a state=2
+[ 1443.024314] Q6EV op=0x100a state=2
+[ 1443.024433] Q6EV op=0x100a state=2
+[ 1443.024553] Q6EV op=0x100a state=2
+[ 1443.024743] Q6EV op=0x100a state=2
+[ 1443.024863] Q6EV op=0x100a state=2
+[ 1443.025007] Q6EV op=0x1004 state=2
+[ 1443.678454] watchdog: watchdog0: watchdog did not stop!
+[ 1444.996346] watchdog: watchdog0: watchdog did not stop!
+[ 1445.683237] watchdog: watchdog0: watchdog did not stop!
+[ 1446.265809] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[ 1446.266051] qcom-q6afe aprsvc:service:4:4: Unknown cmd 0x100f6
+[ 1446.998657] watchdog: watchdog0: watchdog did not stop!
+[ 1447.686512] watchdog: watchdog0: watchdog did not stop!
+[ 1449.001958] watchdog: watchdog0: watchdog did not stop!
+[ 1449.689868] watchdog: watchdog0: watchdog did not stop!
+[ 1451.005493] watchdog: watchdog0: watchdog did not stop!
+[ 1451.694912] watchdog: watchdog0: watchdog did not stop!
+[ 1453.008086] watchdog: watchdog0: watchdog did not stop!
+[ 1453.698668] watchdog: watchdog0: watchdog did not stop!
+[ 1455.011079] watchdog: watchdog0: watchdog did not stop!
+[ 1455.701108] watchdog: watchdog0: watchdog did not stop!
+[ 1457.015698] watchdog: watchdog0: watchdog did not stop!
+[ 1457.703448] watchdog: watchdog0: watchdog did not stop!
+TX4_DONE

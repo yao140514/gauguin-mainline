@@ -1,0 +1,42 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+Register  Value
+
+DP0
+  0	 0
+  1	 0
+463 /tmp/slv_idle.txt
+463 /tmp/slv_during.txt
+=== rc ===
+rc=1
+arecord: pcm_read:2240: read error: Input/output error
+=== diff slave idle vs during ===
+109c109
+< 220	 0
+---
+> 220	 1
+119c119
+< 230	 0
+---
+> 230	 1
+=== slave during head 20 ===
+Register  Value
+
+DP0
+  0	 0
+  1	 0
+  2	 0
+  3	 0
+  4	 0
+  5	 0
+Bank0
+ 20	 0
+ 22	 0
+ 23	 0
+ 24	 0
+ 25	 0
+ 26	 0
+ 27	 0
+ 28	 0
+Bank1
+ 30	 0
+TX11_DONE

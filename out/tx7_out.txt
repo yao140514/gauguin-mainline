@@ -1,0 +1,67 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== install strace ===
+apt rc=0
+/usr/bin/strace
+=== setup TX mixers ===
+=== strace arecord ===
+rc=1
+Recording WAVE '/tmp/rec7.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Mono
+arecord: pcm_read:2240: read error: Input/output error
+=== errno lines in strace ===
+12:3427  11:10:36.381856 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_IDENTIFICATION", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+15:3427  11:10:36.382625 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_MEASUREMENT", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+17:3427  11:10:36.383005 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_TELEPHONE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+19:3427  11:10:36.383378 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_ADDRESS", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+21:3427  11:10:36.383822 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_NAME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+23:3427  11:10:36.384331 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_PAPER", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+25:3427  11:10:36.384725 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+28:3427  11:10:36.385321 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_MONETARY", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+30:3427  11:10:36.385711 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_COLLATE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+32:3427  11:10:36.386113 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_TIME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+34:3427  11:10:36.386503 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_NUMERIC", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+36:3427  11:10:36.386890 openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+38:3427  11:10:36.387359 ioctl(1, TCGETS, 0xffffdb6bd230) = -1 ENOTTY (Inappropriate ioctl for device)
+168:3427  11:10:36.444755 ioctl(4, SNDRV_PCM_IOCTL_READI_FRAMES, 0xffffdb6ba170) = -1 EIO (Input/output error)
+=== snd ioctls tail ===
+137:3427  11:10:36.410151 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+138:3427  11:10:36.410284 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+139:3427  11:10:36.410418 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+140:3427  11:10:36.410546 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+141:3427  11:10:36.410674 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+142:3427  11:10:36.410816 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+143:3427  11:10:36.410949 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9948) = 0
+144:3427  11:10:36.411078 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9968) = 0
+145:3427  11:10:36.411212 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9968) = 0
+146:3427  11:10:36.411340 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9968) = 0
+147:3427  11:10:36.411468 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9968) = 0
+148:3427  11:10:36.411604 ioctl(4, SNDRV_PCM_IOCTL_HW_REFINE, 0xffffdb6b9db0) = 0
+149:3427  11:10:36.411731 ioctl(4, SNDRV_PCM_IOCTL_HW_PARAMS, 0xffffdb6b9db0) = 0
+150:3427  11:10:36.412458 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+151:3427  11:10:36.412643 ioctl(4, SNDRV_PCM_IOCTL_SW_PARAMS, 0xffffdb6b9880) = 0
+152:3427  11:10:36.412777 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+153:3427  11:10:36.412901 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+154:3427  11:10:36.413022 ioctl(4, SNDRV_PCM_IOCTL_PREPARE, 0) = 0
+155:3427  11:10:36.441331 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+156:3427  11:10:36.441896 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+167:3427  11:10:36.444595 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+168:3427  11:10:36.444755 ioctl(4, SNDRV_PCM_IOCTL_READI_FRAMES, 0xffffdb6ba170) = -1 EIO (Input/output error)
+172:3427  11:10:36.803719 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+173:3427  11:10:36.804014 ioctl(4, SNDRV_PCM_IOCTL_DROP, 0) = 0
+174:3427  11:10:36.805254 ioctl(4, SNDRV_PCM_IOCTL_HW_FREE, 0) = 0
+=== strace tail 15 ===
+3427  11:10:36.442995 write(2, "\n", 1) = 1
+3427  11:10:36.443298 openat(AT_FDCWD, "/tmp/rec7.wav", O_WRONLY|O_CREAT, 0644) = 3
+3427  11:10:36.443611 write(3, "RIFF$e\4\0WAVE", 12) = 12
+3427  11:10:36.443887 write(3, "fmt \20\0\0\0", 8) = 8
+3427  11:10:36.444121 write(3, "\1\0\1\0\200\273\0\0\0w\1\0\2\0\20\0", 16) = 16
+3427  11:10:36.444363 write(3, "data\0e\4\0", 8) = 8
+3427  11:10:36.444595 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+3427  11:10:36.444755 ioctl(4, SNDRV_PCM_IOCTL_READI_FRAMES, 0xffffdb6ba170) = -1 EIO (Input/output error)
+3427  11:10:36.801695 write(2, "arecord: pcm_read:2240: ", 24) = 24
+3427  11:10:36.802432 write(2, "read error: Input/output error", 30) = 30
+3427  11:10:36.803187 write(2, "\n", 1) = 1
+3427  11:10:36.803719 ioctl(4, SNDRV_PCM_IOCTL_SYNC_PTR, 0xaaaaddf87900) = 0
+3427  11:10:36.804014 ioctl(4, SNDRV_PCM_IOCTL_DROP, 0) = 0
+3427  11:10:36.805254 ioctl(4, SNDRV_PCM_IOCTL_HW_FREE, 0) = 0
+3427  11:10:36.821738 +++ exited with 1 +++
+TX7_DONE
