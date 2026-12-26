@@ -6,6 +6,6 @@ for i in $(seq 1 90); do
 done
 amixer -c 0 cset name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1' 0 >/dev/null 2>&1
 amixer -c 0 cset name='TERT_MI2S_RX Audio Mixer MultiMedia1' 1 >/dev/null 2>&1
-amixer -c 0 cset name='Digital PCM Volume' 0dB >/dev/null 2>&1
+amixer -c 0 cset name='Digital PCM Volume' 817 >/dev/null 2>&1
 amixer -c 0 cset name='Analog PCM Volume' 0.5dB >/dev/null 2>&1
 exit 0

@@ -4009,3 +4009,14 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
 - 验证：`su gauguin ... pw-play /tmp/t440.wav`（3s 440Hz）→ dmesg `Q6PREP id=20 start_rc=0` + `Q6RT open port=20 path=1 rate=48000 ch=2 bits=16` + `Q6EV op=0x1008`（走 TERT MI2S2 → CS35L41 扬声器）。
 - 持久化：`alsactl store`（当前 TERT=true、RX=false、Digital PCM 0dB、Analog PCM 0.5dB → /var/lib/alsa/asound.state 已更新）；/usr/local/bin/spk-route-on.sh 去掉 `sleep 2`；/etc/systemd/system/spk-route.service 增加 `Before=phosh.service`（确保 phosh/pipewire 在 mixer 就绪后启动）；已同步 rootfs 树（64-70-gauguin-alsa-sink.conf、spk-route-on.sh、spk-route.service、asound.state）SYNC_PW_OK；工作区备份 out/70-gauguin-alsa-sink.conf、out/spk-route-on.sh、out/spk-route.service 及 spkchk*.sh / wait_and_chk.sh / fix_wp*.sh / pwplay_test.sh / fix_persist.sh / sync_rootfs_pw.sh。
 - 备注：Firefox 之前是以 Dummy 为默认输出启动的，重开/直接在音量里选 "Gauguin Speaker (ALSA hw:0,0)" 即可；重启后配置仍在（如需验证：reboot → wpctl status 直接有该 Sink、mixer on）。
+
+### 续53（2026-12-26）用户"还是没声音" → 根因：CS35L41 'Digital PCM Volume' 为 0（=mute 静音）→ 改 raw 817（0dB）出声；用户确认"有声音"
+
+- 排查（out/diag_spk_now.sh、diag2-5.sh、test_play1.sh、spk_volchk.sh、spk_vol2.sh、spk_vol3.sh、spk_vol4_store.sh）：
+  - 设备 13:38 重启（#148）。wpctl：默认 Sink "Gauguin Speaker (ALSA hw:0,0)" 存在（70-gauguin-alsa-sink.conf 持久生效）；mixer TERT=on、RX_CODEC_DMA_RX_0 又为 on；dmesg 有 20 次 `qcom-q6afe: Invalid Channel mode` + `fail to prepare AFE port 14`（pipewire 探测以 >2ch 打开 TERT_MI2S_RX 失败，无害）；watchdog 刷屏复发（wdt-feed.service 又变回 182B 旧版 mtime 1970，/usr/lib 无同名文件，bak2-1220-110603 为 0 字节）。
+  - aplay -D plughw:0,0 /tmp/t440.wav：rc=0；Q6PREP id=20 rc=0、Q6RT open port=20 path=1 ch=2 bits=16、matrix 成功、Q6EV 0x1008 + 周期 0x1009（数据流正常）；DAPM：TERT_MI2S_RX On、cs35l41 AMP Playback On、ASPRX1 On、CLASS H On；f100000.pinctrl pin 60/72/73/74 = mi2s_2（aprsvc:service:4:4）✓；CS35L41 regmap 播放前后变化（PWR_CTRL1 0→1、0x4308 0→0x000a000a 等）→ 通路正常。
+  - `amixer -c 0 cget name='Digital PCM Volume'`：raw **0**；dBscale：rangemin=0 → -99999.99dB **mute=1**；1..913 → -102.00..+12.00dB（控件定义在 sound/soc/codecs/cs35l41.c:330 SOC_SINGLE_SX_TLV）。asound.state 里该控件 value 0（12/20 fix_persist 的 `amixer cset 0dB` 并未生效，存了 0）→ 开机静音。
+  - `amixer cset name='Digital PCM Volume' 0dB` 对该 SX_TLV 控件不生效（values 仍 0）；改设 raw：`amixer -c 0 cset name='Digital PCM Volume' 817`（=0dB）→ values=817，播放时 cs35l41 0x4308 0x000a000a→0x000c000c → **用户确认"有声音"** ✓。
+- 持久化：`alsactl store` → asound.state：Digital PCM Volume=817、TERT=true、RX=false（grep 验证）；/usr/local/bin/spk-route-on.sh 音量行改为 raw 817；wdt-feed.service 重写 fd 常开版（193B，12/26 14:02，备份 wdt-feed.service.bak-old-1226-*；`systemctl daemon-reload && restart`，PID 6424 命令行 `exec 3>/dev/watchdog` 确认；刷屏停）。
+- 已同步 rootfs 树（SYNC_FINAL_OK）：70-gauguin-alsa-sink.conf、spk-route-on.sh、spk-route.service、wdt-feed.service、asound.state；工作区 out/ 备份同名文件 + 诊断脚本。
+- 备注：Firefox/Thorium 放歌可再确认（默认 sink = Gauguin Speaker；音量可调 amixer Digital PCM Volume 817(0dB)~913(+12dB)，别过载）。下一步继续：麦克风(SWR2 read-enable-mismatch/CLK_DIV)、摄像头、指纹。
