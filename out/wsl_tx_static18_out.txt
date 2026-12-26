@@ -1,0 +1,96 @@
+=== vendor swrm_get_clk_div ===
+110:static u8 swrm_get_clk_div(int mclk_freq, int bus_clk_freq)
+111-{
+112-	int clk_div = 0;
+113-	u8 div_val = 0;
+114-
+115-	if (!mclk_freq || !bus_clk_freq)
+116-		return 0;
+117-
+118-	clk_div = (mclk_freq / bus_clk_freq);
+119-
+120-	switch (clk_div) {
+121-	case 32:
+122-		div_val = 5;
+123-		break;
+124-	case 16:
+125-		div_val = 4;
+126-		break;
+127-	case 8:
+128-		div_val = 3;
+129-		break;
+130-	case 4:
+131-		div_val = 2;
+132-		break;
+133-	case 2:
+134-		div_val = 1;
+135-		break;
+136-	case 1:
+137-	default:
+138-		div_val = 0;
+=== vendor CLK_DIV_VALUE & MCP_FRAME_CTRL macros ===
+143:#define SWRM_MCP_FRAME_CTRL_BANK_ADDR(m)    (SWRM_BASE_ADDRESS+0x101C+0x40*m)
+144:#define SWRM_MCP_FRAME_CTRL_BANK_RMSK			0x00ff07ff
+145:#define SWRM_MCP_FRAME_CTRL_BANK_SHFT			0
+146:#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK	0xff0000
+147:#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_SHFT	16
+148:#define SWRM_MCP_FRAME_CTRL_BANK_PHASE_BMSK		0xf800
+149:#define SWRM_MCP_FRAME_CTRL_BANK_PHASE_SHFT		11
+150:#define SWRM_MCP_FRAME_CTRL_BANK_CLK_DIV_VALUE_BMSK	0x700
+151:#define SWRM_MCP_FRAME_CTRL_BANK_CLK_DIV_VALUE_SHFT	8
+152:#define SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK		0xF8
+153:#define SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_SHFT		3
+154:#define SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK		0x7
+155:#define SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_SHFT		0
+=== vendor swrm_get_ssp_period ===
+445:static int swrm_get_ssp_period(struct swr_mstr_ctrl *swrm,
+446-				int row, int col,
+447-				int frame_sync)
+448-{
+449-	if (!swrm || !row || !col || !frame_sync)
+450-		return 1;
+451-
+452-	return ((swrm->bus_clk * 2) / ((row * col) * frame_sync));
+453-}
+454-
+455-static int swrm_core_vote_request(struct swr_mstr_ctrl *swrm, bool enable)
+456-{
+457-	int ret = 0;
+458-
+459-	if (!swrm->handle)
+460-		return -EINVAL;
+461-
+462-	mutex_lock(&swrm->clklock);
+463-	if (!swrm->dev_up) {
+464-		ret = -ENODEV;
+465-		goto exit;
+466-	}
+467-	if (swrm->core_vote) {
+468-		ret = swrm->core_vote(swrm->handle, enable);
+469-		if (ret)
+470-			dev_err_ratelimited(swrm->dev,
+=== mainline CLK_DIV / MCP_FRAME_CTRL / BUS_CTRL ===
+93:#define SWRM_MCP_FRAME_CTRL_BANK_ADDR(m)		(0x101C + 0x40 * (m))
+94:#define SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK			GENMASK(2, 0)
+95:#define SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK			GENMASK(7, 3)
+96:#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK		GENMASK(23, 16)
+97:#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_SHFT		16
+99:#define SWRM_MCP_BUS_CTRL					0x1044
+100:#define SWRM_MCP_BUS_CLK_START					BIT(1)
+885: *   ssp_period = (bus_clk * 2) / (rows * cols * frame_sync)
+904:	val = FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK, ctrl->rows_index);
+905:	val |= FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK, ctrl->cols_index);
+906:	val |= FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK,
+915:	ctrl->reg_write(ctrl, SWRM_MCP_FRAME_CTRL_BANK_ADDR(0), val);
+933:		ctrl->reg_write(ctrl, SWRM_MCP_BUS_CTRL,
+934:				SWRM_MCP_BUS_CLK_START << SWRM_EE_CPU);
+940:		ctrl->reg_write(ctrl, SWRM_MCP_BUS_CTRL, SWRM_MCP_BUS_CLK_START);
+1045:	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+1051:	u32p_replace_bits(&val, ctrl->cols_index, SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK);
+1052:	u32p_replace_bits(&val, ctrl->rows_index, SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK);
+1054:			  SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+1831:			ctrl->reg_write(ctrl, SWRM_MCP_BUS_CTRL,
+1832:					SWRM_MCP_BUS_CLK_START << SWRM_EE_CPU);
+1838:			ctrl->reg_write(ctrl, SWRM_MCP_BUS_CTRL, SWRM_MCP_BUS_CLK_START);
+1885:		ret = sdw_bus_clk_stop(&ctrl->bus);
+=== done ===

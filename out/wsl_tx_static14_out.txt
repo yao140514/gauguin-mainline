@@ -1,0 +1,79 @@
+=== HSTART/HSTOP constants ===
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:140:#define SWR_INVALID_PARAM					0xFF
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:141:#define SWR_HSTOP_MAX_VAL					0xF
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:142:#define SWR_HSTART_MIN_VAL					0x0
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1109:	if (pcfg->lane_control != SWR_INVALID_PARAM) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1119:	if (pcfg->blk_group_count != SWR_INVALID_PARAM) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1133:	if (pcfg->hstart != SWR_INVALID_PARAM && pcfg->hstop != SWR_INVALID_PARAM) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1135:	} else if (params->hstart != SWR_INVALID_PARAM &&
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1136:		   params->hstop != SWR_INVALID_PARAM) {
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1144:		value = (SWR_HSTOP_MAX_VAL << 4) | SWR_HSTART_MIN_VAL;
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1155:	if (pcfg->bp_mode != SWR_INVALID_PARAM) {
+=== bank switch code ===
+1043:static int qcom_swrm_pre_bank_switch(struct sdw_bus *bus)
+1045:	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+1061:				 unsigned int bank)
+1072:				      enum sdw_reg_bank bank)
+1080:	reg = SWRM_DPn_PORT_CTRL_BANK(offset, params->port_num, bank);
+1085:		 "SWRTP port=%d bank=%d reg=0x%x pcfg{hs=%d,he=%d,si=%d,o1=%d,o2=%d,wl=%d} params{hs=%d,he=%d}\n",
+1086:		 params->port_num, bank, reg,
+1102:		reg = SWRM_DPn_SAMPLECTRL2_BANK(offset, params->port_num, bank);
+1111:		reg = SWRM_DPn_PORT_CTRL_2_BANK(offset, params->port_num, bank);
+1122:		reg = SWRM_DPn_BLOCK_CTRL2_BANK(offset, params->port_num, bank);
+1131:	reg = SWRM_DPn_PORT_HCTRL_BANK(offset, params->port_num, bank);
+1147:	dev_info(ctrl->dev, "SWRTP-HCTRL port=%d bank=%d value=0x%x\n",
+1148:		 params->port_num, bank, value);
+1157:		reg = SWRM_DPn_BLOCK_CTRL3_BANK(offset, params->port_num, bank);
+1167:				 unsigned int bank)
+1174:	reg = SWRM_DPn_PORT_CTRL_BANK(offset, enable_ch->port_num, bank);
+1185:		dev_info(ctrl->dev, "SWRPE port=%d bank=%d en=%d ch_mask=0x%x reg=0x%x before=0x%x after=0x%x\n",
+1186:			 enable_ch->port_num, bank, enable_ch->enable,
+1202:	.pre_bank_switch = qcom_swrm_pre_bank_switch,
+1707:	params->curr_bank = val & SWRM_MCP_STATUS_BANK_NUM_MASK;
+1708:	params->next_bank = !params->curr_bank;
+=== swrm_v1_5_data ===
+static const struct qcom_swrm_data swrm_v1_5_data = {
+	/* 与 kodiak/qcm6490 主线 v1.6 (upstream: 50/16, ssp 字段 0) 对齐 */
+	.default_rows = 50,
+	.default_cols = 16,
+	.max_reg = SWR_V1_3_MSTR_MAX_REG_ADDR,
+	.reg_layout = swrm_v1_3_reg_layout,
+};
+
+static const struct qcom_swrm_data swrm_v1_6_data = {
+	.default_rows = 50,
+	.default_cols = 16,
+	.sw_clk_gate_required = true,
+	.max_reg = SWR_V1_3_MSTR_MAX_REG_ADDR,
+	.reg_layout = swrm_v1_3_reg_layout,
+};
+
+static const unsigned int swrm_v2_0_reg_layout[] = {
+	[SWRM_REG_FRAME_GEN_ENABLED] = SWRM_V2_0_LINK_STATUS,
+	[SWRM_REG_INTERRUPT_STATUS] = SWRM_V2_0_INTERRUPT_STATUS,
+	[SWRM_REG_INTERRUPT_MASK_ADDR] = 0, /* Not present */
+	[SWRM_REG_INTERRUPT_CLEAR] = SWRM_V2_0_INTERRUPT_CLEAR,
+	[SWRM_REG_INTERRUPT_CPU_EN] = SWRM_V2_0_INTERRUPT_CPU_EN,
+	[SWRM_REG_CMD_FIFO_WR_CMD] = SWRM_V2_0_CMD_FIFO_WR_CMD,
+	[SWRM_REG_CMD_FIFO_RD_CMD] = SWRM_V2_0_CMD_FIFO_RD_CMD,
+	[SWRM_REG_CMD_FIFO_STATUS] = SWRM_V2_0_CMD_FIFO_STATUS,
+	[SWRM_REG_CMD_FIFO_RD_FIFO_ADDR] = SWRM_V2_0_CMD_FIFO_RD_FIFO_ADDR,
+	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1124,
+	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1128,
+	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x112c,
+	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1130,
+	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1134,
+	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1138,
+	[SWRM_OFFSET_DP_SAMPLECTRL2_BANK]	= 0x113c,
+};
+
+static const struct qcom_swrm_data swrm_v2_0_data = {
+	.default_rows = 50,
+	.default_cols = 16,
+=== port params call sites ===
+1059:static int qcom_swrm_port_params(struct sdw_bus *bus,
+1070:static int qcom_swrm_transport_params(struct sdw_bus *bus,
+1194:	.dpn_set_port_params = qcom_swrm_port_params,
+1231:				sdw_fill_port_params(&p_rt->port_params,
+1268:					sdw_fill_port_params(&p_rt->port_params,
+=== done ===

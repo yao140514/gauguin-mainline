@@ -1,0 +1,560 @@
+=== cs35l41.c 920-1180 ===
+static const struct snd_soc_dapm_route cs35l41_ext_bst_routes[] = {
+	{"Main AMP", NULL, "VSPK"},
+};
+
+static const struct snd_soc_dapm_widget cs35l41_ext_bst_widget[] = {
+	SND_SOC_DAPM_SUPPLY("VSPK", CS35L41_GPIO1_CTRL1, CS35L41_GPIO_LVL_SHIFT, 0, NULL, 0),
+};
+
+static int cs35l41_component_probe(struct snd_soc_component *component)
+{
+	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(component);
+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+	int ret;
+
+	if (cs35l41->hw_cfg.bst_type == CS35L41_EXT_BOOST) {
+		ret = snd_soc_dapm_new_controls(dapm, cs35l41_ext_bst_widget,
+						ARRAY_SIZE(cs35l41_ext_bst_widget));
+		if (ret)
+			return ret;
+
+		ret = snd_soc_dapm_add_routes(dapm, cs35l41_ext_bst_routes,
+					      ARRAY_SIZE(cs35l41_ext_bst_routes));
+		if (ret)
+			return ret;
+	}
+
+	return wm_adsp2_component_probe(&cs35l41->dsp, component);
+}
+
+static void cs35l41_component_remove(struct snd_soc_component *component)
+{
+	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(component);
+
+	wm_adsp2_component_remove(&cs35l41->dsp, component);
+}
+
+static const struct snd_soc_dai_ops cs35l41_ops = {
+	.set_fmt = cs35l41_set_dai_fmt,
+	.hw_params = cs35l41_pcm_hw_params,
+	.set_sysclk = cs35l41_dai_set_sysclk,
+	.set_channel_map = cs35l41_set_channel_map,
+};
+
+#define CS35L41_RATES (		    \
+	SNDRV_PCM_RATE_8000_48000 | \
+	SNDRV_PCM_RATE_12000 |	    \
+	SNDRV_PCM_RATE_24000 |	    \
+	SNDRV_PCM_RATE_88200 |	    \
+	SNDRV_PCM_RATE_96000 |	    \
+	SNDRV_PCM_RATE_176400 |	    \
+	SNDRV_PCM_RATE_192000)
+
+static struct snd_soc_dai_driver cs35l41_dai[] = {
+	{
+		.name = "cs35l41-pcm",
+		.id = 0,
+		.playback = {
+			.stream_name = "AMP Playback",
+			.channels_min = 1,
+			.channels_max = 2,
+			.rates = CS35L41_RATES,
+			.formats = CS35L41_RX_FORMATS,
+		},
+		.capture = {
+			.stream_name = "AMP Capture",
+			.channels_min = 1,
+			.channels_max = 4,
+			.rates = CS35L41_RATES,
+			.formats = CS35L41_TX_FORMATS,
+		},
+		.ops = &cs35l41_ops,
+		.symmetric_rate = 1,
+	},
+};
+
+static const struct snd_soc_component_driver soc_component_dev_cs35l41 = {
+	.name = "cs35l41-codec",
+	.probe = cs35l41_component_probe,
+	.remove = cs35l41_component_remove,
+
+	.dapm_widgets = cs35l41_dapm_widgets,
+	.num_dapm_widgets = ARRAY_SIZE(cs35l41_dapm_widgets),
+	.dapm_routes = cs35l41_audio_map,
+	.num_dapm_routes = ARRAY_SIZE(cs35l41_audio_map),
+
+	.controls = cs35l41_aud_controls,
+	.num_controls = ARRAY_SIZE(cs35l41_aud_controls),
+	.set_sysclk = cs35l41_component_set_sysclk,
+
+	.endianness = 1,
+};
+
+static int cs35l41_handle_pdata(struct device *dev, struct cs35l41_hw_cfg *hw_cfg)
+{
+	struct cs35l41_gpio_cfg *gpio1 = &hw_cfg->gpio1;
+	struct cs35l41_gpio_cfg *gpio2 = &hw_cfg->gpio2;
+	unsigned int val;
+	int ret;
+
+	/* Some ACPI systems received the Shared Boost feature before the upstream driver,
+	 * leaving those systems with deprecated _DSD properties.
+	 * To correctly configure those systems add shared-boost-active and shared-boost-passive
+	 * properties mapped to the correct value in boost-type.
+	 * These two are not DT properties and should not be used in new systems designs.
+	 */
+	if (device_property_read_bool(dev, "cirrus,shared-boost-active")) {
+		hw_cfg->bst_type = CS35L41_SHD_BOOST_ACTV;
+	} else if (device_property_read_bool(dev, "cirrus,shared-boost-passive")) {
+		hw_cfg->bst_type = CS35L41_SHD_BOOST_PASS;
+	} else {
+		ret = device_property_read_u32(dev, "cirrus,boost-type", &val);
+		if (ret >= 0)
+			hw_cfg->bst_type = val;
+	}
+
+	ret = device_property_read_u32(dev, "cirrus,boost-peak-milliamp", &val);
+	if (ret >= 0)
+		hw_cfg->bst_ipk = val;
+	else
+		hw_cfg->bst_ipk = -1;
+
+	ret = device_property_read_u32(dev, "cirrus,boost-ind-nanohenry", &val);
+	if (ret >= 0)
+		hw_cfg->bst_ind = val;
+	else
+		hw_cfg->bst_ind = -1;
+
+	ret = device_property_read_u32(dev, "cirrus,boost-cap-microfarad", &val);
+	if (ret >= 0)
+		hw_cfg->bst_cap = val;
+	else
+		hw_cfg->bst_cap = -1;
+
+	ret = device_property_read_u32(dev, "cirrus,asp-sdout-hiz", &val);
+	if (ret >= 0)
+		hw_cfg->dout_hiz = val;
+	else
+		hw_cfg->dout_hiz = -1;
+
+	/* GPIO1 Pin Config */
+	gpio1->pol_inv = device_property_read_bool(dev, "cirrus,gpio1-polarity-invert");
+	gpio1->out_en = device_property_read_bool(dev, "cirrus,gpio1-output-enable");
+	ret = device_property_read_u32(dev, "cirrus,gpio1-src-select", &val);
+	if (ret >= 0) {
+		gpio1->func = val;
+		gpio1->valid = true;
+	}
+
+	/* GPIO2 Pin Config */
+	gpio2->pol_inv = device_property_read_bool(dev, "cirrus,gpio2-polarity-invert");
+	gpio2->out_en = device_property_read_bool(dev, "cirrus,gpio2-output-enable");
+	ret = device_property_read_u32(dev, "cirrus,gpio2-src-select", &val);
+	if (ret >= 0) {
+		gpio2->func = val;
+		gpio2->valid = true;
+	}
+
+	hw_cfg->valid = true;
+
+	return 0;
+}
+
+static int cs35l41_dsp_init(struct cs35l41_private *cs35l41)
+{
+	struct wm_adsp *dsp;
+	uint32_t dsp1rx5_src;
+	int ret;
+
+	dsp = &cs35l41->dsp;
+	dsp->part = "cs35l41";
+	dsp->fw = 9; /* 9 is WM_ADSP_FW_SPK_PROT in wm_adsp.c */
+	dsp->toggle_preload = true;
+
+	cs35l41_configure_cs_dsp(cs35l41->dev, cs35l41->regmap, &dsp->cs_dsp);
+
+	ret = cs35l41_write_fs_errata(cs35l41->dev, cs35l41->regmap);
+	if (ret < 0)
+		return ret;
+
+	ret = wm_halo_init(dsp);
+	if (ret) {
+		dev_err(cs35l41->dev, "wm_halo_init failed: %d\n", ret);
+		return ret;
+	}
+
+	switch (cs35l41->hw_cfg.bst_type) {
+	case CS35L41_INT_BOOST:
+	case CS35L41_SHD_BOOST_ACTV:
+		dsp1rx5_src = CS35L41_INPUT_SRC_VPMON;
+		break;
+	case CS35L41_EXT_BOOST:
+	case CS35L41_SHD_BOOST_PASS:
+		dsp1rx5_src = CS35L41_INPUT_SRC_VBSTMON;
+		break;
+	default:
+		dev_err(cs35l41->dev, "wm_halo_init failed - Invalid Boost Type: %d\n",
+			cs35l41->hw_cfg.bst_type);
+		goto err_dsp;
+	}
+
+	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX5_SRC, dsp1rx5_src);
+	if (ret < 0) {
+		dev_err(cs35l41->dev, "Write DSP1RX5_SRC: %d failed: %d\n", dsp1rx5_src, ret);
+		goto err_dsp;
+	}
+	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX6_SRC, CS35L41_INPUT_SRC_VBSTMON);
+	if (ret < 0) {
+		dev_err(cs35l41->dev, "Write CS35L41_INPUT_SRC_VBSTMON failed: %d\n", ret);
+		goto err_dsp;
+	}
+	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX7_SRC,
+			   CS35L41_INPUT_SRC_TEMPMON);
+	if (ret < 0) {
+		dev_err(cs35l41->dev, "Write INPUT_SRC_TEMPMON failed: %d\n", ret);
+		goto err_dsp;
+	}
+	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX8_SRC,
+			   CS35L41_INPUT_SRC_RSVD);
+	if (ret < 0) {
+		dev_err(cs35l41->dev, "Write INPUT_SRC_RSVD failed: %d\n", ret);
+		goto err_dsp;
+	}
+
+	return 0;
+
+err_dsp:
+	wm_adsp2_remove(dsp);
+
+	return ret;
+}
+
+static int cs35l41_get_system_name(struct cs35l41_private *cs35l41)
+{
+	struct acpi_device *adev = ACPI_COMPANION(cs35l41->dev);
+	const char *sub = NULL;
+	const char *tmp;
+	int ret = 0;
+
+	/* If there is no acpi_device, there is no ACPI for this system, skip checking ACPI */
+	if (adev) {
+		acpi_handle handle = acpi_device_handle(adev);
+
+		sub = acpi_get_subsystem_id(handle);
+		ret = PTR_ERR_OR_ZERO(sub);
+		if (ret) {
+			sub = NULL;
+			/* If no _SUB, fallback to _HID, otherwise fail */
+			if (ret == -ENODATA) {
+				tmp = acpi_device_hid(adev);
+				/* If dummy hid, return 0 and fallback to legacy firmware path */
+				if (!strcmp(tmp, "device")) {
+					ret = 0;
+					goto err;
+				}
+				sub = kstrdup(tmp, GFP_KERNEL);
+				if (!sub) {
+					ret = -ENOMEM;
+					goto err;
+				}
+			}
+		}
+=== other dts qcom,sd-lines examples ===
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-249-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-250-&q6afedai {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-251-	dai@18 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-252-		reg = <SECONDARY_MI2S_RX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts:253:		qcom,sd-lines = <0>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-254-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-255-	dai@22 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-256-		reg = <QUATERNARY_MI2S_RX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts:257:		qcom,sd-lines = <0>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-258-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts-259-};
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-47-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-48-&q6afedai {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-49-	dai@16 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-50-		reg = <PRIMARY_MI2S_RX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi:51:		qcom,sd-lines = <0 1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-52-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-53-	dai@20 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-54-		reg = <TERTIARY_MI2S_TX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi:55:		qcom,sd-lines = <0 1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-56-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-modem-qdsp6.dtsi-57-};
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi-358-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi-359-&q6afedai {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi-360-	dai@22 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi-361-		reg = <QUATERNARY_MI2S_RX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi:362:		qcom,sd-lines = <1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi-363-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi-364-};
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi-164-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi-165-&q6afedai {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi-166-	dai@22 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi-167-		reg = <QUATERNARY_MI2S_RX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi:168:		qcom,sd-lines = <1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi-169-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi-170-};
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts-416-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts-417-&q6afedai {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts-418-	dai@22 {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts-419-		reg = <QUATERNARY_MI2S_RX>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts:420:		qcom,sd-lines = <1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts-421-	};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts-422-};
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8953.dtsi-2199-							#sound-dai-cells = <1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/msm8953.dtsi-2200-
+=== i2c7 in sm6350.dtsi ===
+1036-						<&aggre2_noc MASTER_QUP_1 0 &clk_virt SLAVE_EBI_CH0 0>;
+1037-				interconnect-names = "qup-core", "qup-config", "qup-memory";
+1038-				status = "disabled";
+1039-			};
+1040-
+1041:			i2c7: i2c@984000 {
+1042-				compatible = "qcom,geni-i2c";
+1043-				reg = <0x0 0x00984000 0x0 0x4000>;
+1044-				clock-names = "se";
+1045-				clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
+1046-				pinctrl-names = "default";
+1047-				pinctrl-0 = <&qup_i2c7_default>;
+1048-				interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
+1049-				dmas = <&gpi_dma1 0 1 QCOM_GPI_I2C>,
+1050-				       <&gpi_dma1 1 1 QCOM_GPI_I2C>;
+1051-				dma-names = "tx", "rx";
+1052-				#address-cells = <1>;
+1053-				#size-cells = <0>;
+1054-				interconnects = <&clk_virt MASTER_QUP_CORE_1 0 &clk_virt SLAVE_QUP_CORE_1 0>,
+1055-						<&gem_noc MASTER_AMPSS_M0 0 &config_noc SLAVE_QUP_1 0>,
+1056-						<&aggre2_noc MASTER_QUP_1 0 &clk_virt SLAVE_EBI_CH0 0>;
+=== i2c7/regulators in gauguin dts ===
+13:#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+44:	lcdb_dummy: regulator-lcdb-dummy {
+45:		compatible = "regulator-fixed";
+46:		regulator-name = "lcdb_dummy";
+47:		regulator-min-microvolt = <5500000>;
+48:		regulator-max-microvolt = <5500000>;
+54:	regulators-0 {
+55:		compatible = "qcom,pm6350-rpmh-regulators";
+58:		vreg_s1a: smps1 {
+59:			regulator-name = "vreg_s1a";
+60:			regulator-min-microvolt = <1000000>;
+61:			regulator-max-microvolt = <1200000>;
+64:		vreg_s2a: smps2 {
+65:			regulator-name = "vreg_s2a";
+66:			regulator-min-microvolt = <1503000>;
+67:			regulator-max-microvolt = <2048000>;
+70:		vreg_l2a: ldo2 {
+71:			regulator-name = "vreg_l2a";
+72:			regulator-min-microvolt = <1503000>;
+73:			regulator-max-microvolt = <1980000>;
+74:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+77:		vreg_l3a: ldo3 {
+78:			regulator-name = "vreg_l3a";
+79:			regulator-min-microvolt = <2700000>;
+80:			regulator-max-microvolt = <3300000>;
+81:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+84:		vreg_l4a: ldo4 {
+85:			regulator-name = "vreg_l4a";
+86:			regulator-min-microvolt = <800000>;
+87:			regulator-max-microvolt = <801000>;
+88:			regulator-boot-on;
+89:			regulator-always-on;
+90:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+93:		vreg_l5a: ldo5 {
+94:			regulator-name = "vreg_l5a";
+95:			regulator-min-microvolt = <1503000>;
+96:			regulator-max-microvolt = <1980000>;
+97:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+100:		vreg_l6a: ldo6 {
+101:			regulator-name = "vreg_l6a";
+102:			regulator-min-microvolt = <1710000>;
+103:			regulator-max-microvolt = <3544000>;
+104:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+107:		vreg_l7a: ldo7 {
+108:			regulator-name = "vreg_l7a";
+109:			regulator-min-microvolt = <1800000>;
+110:			regulator-max-microvolt = <1980000>;
+111:			regulator-boot-on;
+112:			regulator-always-on;
+113:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+116:		vreg_l8a: ldo8 {
+117:			regulator-name = "vreg_l8a";
+118:			regulator-min-microvolt = <2500000>;
+119:			regulator-max-microvolt = <3544000>;
+120:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+123:		vreg_l9a: ldo9 {
+124:			regulator-name = "vreg_l9a";
+125:			regulator-min-microvolt = <1650000>;
+126:			regulator-max-microvolt = <3401000>;
+127:			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+=== common.c qcom_snd_headset_jack_init ===
+342:static int qcom_snd_headset_jack_init(struct snd_soc_card *card,
+343-				      struct snd_soc_jack *jack,
+344-				      bool *jack_setup)
+345-{
+346-	int rval;
+347-
+348-	if (!*jack_setup) {
+349-		rval = snd_soc_card_jack_new_pins(card, "Headset Jack",
+350-					     SND_JACK_HEADSET | SND_JACK_LINEOUT |
+351-					     SND_JACK_MECHANICAL |
+352-					     SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+353-					     SND_JACK_BTN_2 | SND_JACK_BTN_3 |
+354-					     SND_JACK_BTN_4 | SND_JACK_BTN_5,
+355-					     jack, qcom_headset_jack_pins,
+356-					     ARRAY_SIZE(qcom_headset_jack_pins));
+357-
+358-		if (rval < 0) {
+359-			dev_err(card->dev, "Unable to add Headphone Jack\n");
+360-			return rval;
+361-		}
+362-
+363-		snd_jack_set_key(jack->jack, SND_JACK_BTN_0, KEY_MEDIA);
+364-		snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+365-		snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+366-		snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
+367-		*jack_setup = true;
+368-	}
+369-
+370-	return 0;
+371-}
+372-
+373-int qcom_snd_headset_jack_setup(struct snd_soc_pcm_runtime *rtd,
+374-				struct snd_soc_jack *jack, bool *jack_setup)
+375-{
+376-	struct snd_soc_dai *codec_dai;
+377-	struct snd_soc_card *card = rtd->card;
+378-	int rval, i;
+379-
+380:	rval = qcom_snd_headset_jack_init(card, jack, jack_setup);
+381-	if (rval)
+382-		return rval;
+383-
+384-	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+385-		rval = snd_soc_component_set_jack(codec_dai->component, jack, NULL);
+386-		if (rval != 0 && rval != -ENOTSUPP) {
+387-			dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+388-			qcom_snd_headset_jack_cleanup(rtd);
+389-			return rval;
+390-		}
+391-	}
+392-
+393-	return 0;
+394-}
+395-EXPORT_SYMBOL_GPL(qcom_snd_headset_jack_setup);
+396-
+397-void qcom_snd_headset_jack_cleanup(struct snd_soc_pcm_runtime *rtd)
+398-{
+399-	struct snd_soc_dai *codec_dai;
+400-	int i;
+401-
+402-	for_each_rtd_codec_dais(rtd, i, codec_dai)
+403-		snd_soc_component_set_jack(codec_dai->component, NULL, NULL);
+404-}
+405-EXPORT_SYMBOL_GPL(qcom_snd_headset_jack_cleanup);
+406-
+407-int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
+408-			    struct snd_soc_jack *jack, bool *jack_setup)
+409-{
+410-	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+411-	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+412-	struct snd_soc_card *card = rtd->card;
+413-	int rval, i;
+414-
+415:	rval = qcom_snd_headset_jack_init(card, jack, jack_setup);
+416-	if (rval)
+417-		return rval;
+418-
+419-	switch (cpu_dai->id) {
+420-	case LPI_MI2S_RX_0:
+421-	case TX_CODEC_DMA_TX_0:
+=== common.c qcom_snd_parse_of ===
+181:int qcom_snd_parse_of(struct snd_soc_card *card)
+182-{
+183-	struct device *dev = card->dev;
+184-	struct snd_soc_dai_link *link;
+185-	struct of_phandle_args args;
+186-	struct snd_soc_dai_link_component *dlc;
+187-	int ret, num_links;
+188-
+189-	ret = snd_soc_of_parse_card_name(card, "model");
+190-	if (ret == 0 && !card->name)
+191-		/* Deprecated, only for compatibility with old device trees */
+192-		ret = snd_soc_of_parse_card_name(card, "qcom,model");
+193-	if (ret) {
+194-		dev_err(dev, "Error parsing card name: %d\n", ret);
+195-		return ret;
+196-	}
+197-
+198-	if (of_property_present(dev->of_node, "widgets")) {
+199-		ret = snd_soc_of_parse_audio_simple_widgets(card, "widgets");
+200-		if (ret)
+201-			return ret;
+202-	}
+203-
+204-	/* DAPM routes */
+205-	if (of_property_present(dev->of_node, "audio-routing")) {
+206-		ret = snd_soc_of_parse_audio_routing(card, "audio-routing");
+207-		if (ret)
+208-			return ret;
+209-	}
+210-	/* Deprecated, only for compatibility with old device trees */
+211-	if (of_property_present(dev->of_node, "qcom,audio-routing")) {
+212-		ret = snd_soc_of_parse_audio_routing(card, "qcom,audio-routing");
+213-		if (ret)
+214-			return ret;
+215-	}
+216-
+217-	ret = snd_soc_of_parse_pin_switches(card, "pin-switches");
+218-	if (ret)
+219-		return ret;
+220-
+221-	ret = snd_soc_of_parse_aux_devs(card, "aux-devs");
+222-	if (ret)
+223-		return ret;
+224-
+225-	/* Populate links */
+226-	num_links = of_get_available_child_count(dev->of_node);
+227-
+228-	/* Allocate the DAI link array */
+229-	card->dai_link = devm_kcalloc(dev, num_links, sizeof(*link), GFP_KERNEL);
+230-	if (!card->dai_link)
+231-		return -ENOMEM;
+232-
+233-	card->num_links = num_links;
+234-	link = card->dai_link;
+235-
+236-	for_each_available_child_of_node_scoped(dev->of_node, np) {
+237-		dlc = devm_kcalloc(dev, 2, sizeof(*dlc), GFP_KERNEL);
+238-		if (!dlc)
+239-			return -ENOMEM;
+240-
+241-		link->cpus	= &dlc[0];
+242-		link->platforms	= &dlc[1];
+243-
+244-		link->num_cpus		= 1;
+245-		link->num_platforms	= 1;
+246-
+247-		ret = of_property_read_string(np, "link-name", &link->name);
+248-		if (ret) {
+249-			dev_err(dev, "error getting codec dai_link name\n");
+250-			return ret;
+251-		}
+252-
+253-		struct device_node *cpu __free(device_node) =
+254-			of_get_child_by_name(np, "cpu");
+255-		struct device_node *platform __free(device_node) =
+256-			of_get_child_by_name(np, "platform");
+257-		struct device_node *codec __free(device_node) =
+258-			of_get_child_by_name(np, "codec");
+259-
+260-		if (!cpu) {
+261-			dev_err(dev, "%s: Can't find cpu DT node\n", link->name);
+=== done ===

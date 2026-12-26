@@ -1,0 +1,9 @@
+=== sdw.c lines & tail ===
+216 /home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/sdw.c
+=== sdw stream calls in wcd937x ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:2696:	return sdw_stream_remove_slave(wcd->sdev, wcd->sruntime);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:2699:static int wcd937x_codec_set_sdw_stream(struct snd_soc_dai *dai,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x.c:2753:	.set_stream = wcd937x_codec_set_sdw_stream,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:116:	ret = sdw_stream_add_slave(wcd->sdev, &wcd->sconfig,
+=== wcd937x tx trigger / prepare ===
+=== done ===

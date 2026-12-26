@@ -1,0 +1,167 @@
+=== qcom.c register offsets ===
+#define SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK			GENMASK(7, 3)
+#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK		GENMASK(23, 16)
+#define SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_SHFT		16
+#define SWRM_FRAME_SYNC_SEL					4000
+#define SWRM_MCP_BUS_CTRL					0x1044
+#define SWRM_MCP_BUS_CLK_START					BIT(1)
+#define SWRM_MCP_CFG_ADDR					0x1048
+#define SWRM_MCP_CFG_MAX_NUM_OF_CMD_NO_PINGS_BMSK		GENMASK(21, 17)
+#define SWRM_DEF_CMD_NO_PINGS					0x1f
+#define SWRM_MCP_STATUS						0x104C
+#define SWRM_MCP_STATUS_BANK_NUM_MASK				BIT(0)
+#define SWRM_MCP_SLV_STATUS					0x1090
+#define SWRM_MCP_SLV_STATUS_MASK				GENMASK(1, 0)
+#define SWRM_MCP_SLV_STATUS_SZ					2
+
+#define SWRM_DPn_PORT_CTRL_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+#define SWRM_DPn_PORT_CTRL_2_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+#define SWRM_DPn_BLOCK_CTRL_1(offset, n)	(offset + 0x100 * (n - 1))
+#define SWRM_DPn_BLOCK_CTRL2_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+#define SWRM_DPn_PORT_HCTRL_BANK(offset,  n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+#define SWRM_DPn_BLOCK_CTRL3_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+#define SWRM_DPn_SAMPLECTRL2_BANK(offset, n, m)	(offset + 0x100 * (n - 1) + 0x40 * m)
+
+#define SWR_V1_3_MSTR_MAX_REG_ADDR				0x1740
+#define SWR_V2_0_MSTR_MAX_REG_ADDR				0x50ac
+
+#define SWRM_V2_0_CLK_CTRL					0x5060
+#define SWRM_V2_0_CLK_CTRL_CLK_START				BIT(0)
+#define SWRM_V2_0_LINK_STATUS					0x5064
+
+#define SWRM_DP_PORT_CTRL_EN_CHAN_SHFT				0x18
+#define SWRM_DP_PORT_CTRL_OFFSET2_SHFT				0x10
+#define SWRM_DP_PORT_CTRL_OFFSET1_SHFT				0x08
+#define SWRM_AHB_BRIDGE_WR_DATA_0				0xc85
+#define SWRM_AHB_BRIDGE_WR_ADDR_0				0xc89
+#define SWRM_AHB_BRIDGE_RD_ADDR_0				0xc8d
+#define SWRM_AHB_BRIDGE_RD_DATA_0				0xc91
+
+#define SWRM_REG_VAL_PACK(data, dev, id, reg)	\
+			((reg) | ((id) << 16) | ((dev) << 20) | ((data) << 24))
+
+=== interrupt defs ===
+12:#include <linux/of_irq.h>
+17:#include <linux/pm_wakeirq.h>
+42:#define SWRM_COMP_PARAMS_DOUT_PORTS_MASK			GENMASK(4, 0)
+43:#define SWRM_COMP_PARAMS_DIN_PORTS_MASK				GENMASK(9, 5)
+48:#define SWRM_V1_3_INTERRUPT_STATUS				0x200
+49:#define SWRM_V2_0_INTERRUPT_STATUS				0x5000
+50:#define SWRM_INTERRUPT_STATUS_RMSK				GENMASK(16, 0)
+51:#define SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ			BIT(0)
+52:#define SWRM_INTERRUPT_STATUS_NEW_SLAVE_ATTACHED		BIT(1)
+53:#define SWRM_INTERRUPT_STATUS_CHANGE_ENUM_SLAVE_STATUS		BIT(2)
+54:#define SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET			BIT(3)
+55:#define SWRM_INTERRUPT_STATUS_RD_FIFO_OVERFLOW			BIT(4)
+56:#define SWRM_INTERRUPT_STATUS_RD_FIFO_UNDERFLOW			BIT(5)
+57:#define SWRM_INTERRUPT_STATUS_WR_CMD_FIFO_OVERFLOW		BIT(6)
+58:#define SWRM_INTERRUPT_STATUS_CMD_ERROR				BIT(7)
+59:#define SWRM_INTERRUPT_STATUS_DOUT_PORT_COLLISION		BIT(8)
+60:#define SWRM_INTERRUPT_STATUS_READ_EN_RD_VALID_MISMATCH		BIT(9)
+61:#define SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED		BIT(10)
+62:#define SWRM_INTERRUPT_STATUS_AUTO_ENUM_FAILED			BIT(11)
+63:#define SWRM_INTERRUPT_STATUS_AUTO_ENUM_TABLE_IS_FULL		BIT(12)
+64:#define SWRM_INTERRUPT_STATUS_BUS_RESET_FINISHED_V2		BIT(13)
+65:#define SWRM_INTERRUPT_STATUS_CLK_STOP_FINISHED_V2		BIT(14)
+66:#define SWRM_INTERRUPT_STATUS_EXT_CLK_STOP_WAKEUP		BIT(16)
+67:#define SWRM_INTERRUPT_STATUS_CMD_IGNORED_AND_EXEC_CONTINUED	BIT(19)
+69:#define SWRM_V1_3_INTERRUPT_MASK_ADDR				0x204
+82:#define SWRM_RD_CMD_FIFO_CNT_MASK				GENMASK(20, 16)
+83:#define SWRM_WR_CMD_FIFO_CNT_MASK				GENMASK(12, 8)
+89:#define SWRM_RD_FIFO_CMD_ID_MASK				GENMASK(11, 8)
+105:#define SWRM_MCP_STATUS_BANK_NUM_MASK				BIT(0)
+107:#define SWRM_MCP_SLV_STATUS_MASK				GENMASK(1, 0)
+173:	SWRM_REG_INTERRUPT_STATUS,
+174:	SWRM_REG_INTERRUPT_MASK_ADDR,
+206:	int irq;
+208:	int wake_irq;
+239:	[SWRM_REG_INTERRUPT_STATUS] = SWRM_V1_3_INTERRUPT_STATUS,
+240:	[SWRM_REG_INTERRUPT_MASK_ADDR] = SWRM_V1_3_INTERRUPT_MASK_ADDR,
+281:	[SWRM_REG_INTERRUPT_STATUS] = SWRM_V2_0_INTERRUPT_STATUS,
+282:	[SWRM_REG_INTERRUPT_MASK_ADDR] = 0, /* Not present */
+308:	[SWRM_REG_INTERRUPT_STATUS] = SWRM_V2_0_INTERRUPT_STATUS,
+309:	[SWRM_REG_INTERRUPT_MASK_ADDR] = 0, /* Not present */
+=== irq handler body ===
+719:static irqreturn_t qcom_swrm_irq_handler(int irq, void *dev_id)
+720-{
+721-	struct qcom_swrm_ctrl *ctrl = dev_id;
+722-	u32 value, intr_sts, intr_sts_masked, slave_status;
+723-	u32 i;
+724-	int devnum;
+725-	int ret = IRQ_HANDLED;
+726-	clk_prepare_enable(ctrl->hclk);
+727-
+728-	ctrl->reg_read(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_STATUS],
+729-		       &intr_sts);
+730-	intr_sts_masked = intr_sts & ctrl->intr_mask;
+731-
+732-	do {
+733-		for (i = 0; i < SWRM_INTERRUPT_MAX; i++) {
+734-			value = intr_sts_masked & BIT(i);
+735-			if (!value)
+736-				continue;
+737-
+738-			switch (value) {
+739-			case SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ:
+740-				devnum = qcom_swrm_get_alert_slave_dev_num(ctrl);
+741-				if (devnum < 0) {
+742-					dev_err_ratelimited(ctrl->dev,
+743-					    "no slave alert found.spurious interrupt\n");
+744-				} else {
+745-					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+746-				}
+747-
+748-				break;
+749-			case SWRM_INTERRUPT_STATUS_NEW_SLAVE_ATTACHED:
+750-			case SWRM_INTERRUPT_STATUS_CHANGE_ENUM_SLAVE_STATUS:
+751-				dev_dbg_ratelimited(ctrl->dev, "SWR new slave attached\n");
+752-				ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &slave_status);
+753-				if (ctrl->slave_status == slave_status) {
+754-					dev_dbg(ctrl->dev, "Slave status not changed %x\n",
+755-						slave_status);
+756-				} else {
+757-					qcom_swrm_get_device_status(ctrl);
+758-					qcom_swrm_enumerate(&ctrl->bus);
+759-					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
+760-				}
+761-				break;
+762-			case SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET:
+763-				dev_err_ratelimited(ctrl->dev,
+764-						"%s: SWR bus clsh detected\n",
+765-						__func__);
+766-				ctrl->intr_mask &= ~SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET;
+767-				ctrl->reg_write(ctrl,
+768-						ctrl->reg_layout[SWRM_REG_INTERRUPT_CPU_EN],
+769-						ctrl->intr_mask);
+770-				break;
+771-			case SWRM_INTERRUPT_STATUS_RD_FIFO_OVERFLOW:
+772-				ctrl->reg_read(ctrl,
+773-					       ctrl->reg_layout[SWRM_REG_CMD_FIFO_STATUS],
+774-					       &value);
+775-				dev_err_ratelimited(ctrl->dev,
+776-					"%s: SWR read FIFO overflow fifo status 0x%x\n",
+777-					__func__, value);
+778-				break;
+779-			case SWRM_INTERRUPT_STATUS_RD_FIFO_UNDERFLOW:
+=== 0x1100/0x1104 offsets ===
+181:	SWRM_OFFSET_DP_PORT_CTRL_BANK,
+182:	SWRM_OFFSET_DP_PORT_CTRL_2_BANK,
+183:	SWRM_OFFSET_DP_BLOCK_CTRL_1,
+184:	SWRM_OFFSET_DP_BLOCK_CTRL2_BANK,
+185:	SWRM_OFFSET_DP_PORT_HCTRL_BANK,
+186:	SWRM_OFFSET_DP_BLOCK_CTRL3_BANK,
+187:	SWRM_OFFSET_DP_SAMPLECTRL2_BANK,
+247:	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1124,
+248:	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1128,
+249:	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x112c,
+250:	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1130,
+251:	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1134,
+252:	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1138,
+253:	[SWRM_OFFSET_DP_SAMPLECTRL2_BANK]	= 0x113c,
+289:	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1124,
+290:	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1128,
+291:	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x112c,
+292:	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1130,
+293:	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1134,
+294:	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1138,
+=== done ===

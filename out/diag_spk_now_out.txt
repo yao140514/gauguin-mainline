@@ -1,0 +1,108 @@
+Warning: Permanently added '192.168.0.56' (ED25519) to the list of known hosts.
+=== state ===
+Linux gauguin 7.3.7 #148 SMP PREEMPT Sun Dec 20 11:06:17 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+ 13:45:53 up 7 min,  3 users,  load average: 0.19, 0.36, 0.21
+=== mixer ===
+TERT_MI2S_RX Audio Mixer MultiMedia1:   ; type=BOOLEAN,access=rw------,values=1
+RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1:   ; type=BOOLEAN,access=rw------,values=1
+Digital PCM Volume:   ; type=INTEGER,access=rw---R--,values=1,min=0,max=913,step=0
+Analog PCM Volume:   ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+=== wpctl ===
+PipeWire 'pipewire-0' [1.0.5, gauguin@gauguin, cookie:939942714]
+ └─ Clients:
+        33. pipewire                            [1.0.5, gauguin@gauguin, pid:1707]
+        34. WirePlumber                         [1.0.5, gauguin@gauguin, pid:1706]
+        35. WirePlumber [export]                [1.0.5, gauguin@gauguin, pid:1706]
+        44. CallAudio                           [1.0.5, gauguin@gauguin, pid:1938]
+        45. Phone Shell Volume Control          [1.0.5, gauguin@gauguin, pid:1921]
+        46. GNOME Volume Control Media Keys     [1.0.5, gauguin@gauguin, pid:2045]
+        47. xdg-desktop-portal                  [1.0.5, gauguin@gauguin, pid:2718]
+        48. wpctl                               [1.0.5, gauguin@gauguin, pid:3422]
+
+Audio
+ ├─ Devices:
+ │      39. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   31. Gauguin Speaker (ALSA hw:0,0)       [vol: 1.00]
+ │  
+ ├─ Sink endpoints:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Source endpoints:
+ │  
+ └─ Streams:
+
+=== procs ===
+=== cs35l41 devices ===
+ls: 无法访问 '/sys/bus/i2c/devices/7-0040': 没有那个文件或目录
+ls: 无法访问 '/sys/bus/i2c/devices/7-0041': 没有那个文件或目录
+0-00
+0-0040
+0-01
+0-02
+0-04
+0-05
+100000.clock-controller
+1620000.interconnect
+16e0000.interconnect
+1700000.interconnect
+=== dmesg tail (audio) ===
+[   84.308034] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.308268] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.308352] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.308435] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.308663] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.308717] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.308805] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.309017] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.309073] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.309159] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.312771] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.312877] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.312967] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.313416] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.313487] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.313582] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.313961] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.314051] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.314104] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.314467] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.314556] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.314646] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+[   84.314950] qcom-q6afe aprsvc:service:4:4: Invalid Channel mode
+[   84.315004] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: fail to prepare AFE port 14
+[   84.315091] q6afe-dai 3000000.remoteproc:glink-edge:apr:service@4:dais: ASoC error (-22): at snd_soc_dai_prepare() on TERT_MI2S_RX
+=== dapm ===
+3000000.remoteproc:glink-edge:apr:service@4:dais
+3000000.remoteproc:glink-edge:apr:service@4:usbd
+3000000.remoteproc:glink-edge:apr:service@7:dais
+3000000.remoteproc:glink-edge:apr:service@8:routing
+3200000.rxmacro
+3210000.soundwire
+3220000.txmacro
+3230000.soundwire
+audio-codec-0
+cs35l41.0-0040
+LPI_MI2S_RX_0
+LPI_MI2S_RX_1
+LPI_MI2S_RX_2
+LPI_MI2S_RX_3
+LPI_MI2S_RX_4
+LPI_MI2S_RX_5
+LPI_MI2S_RX_6
+LPI_MI2S_TX_0
+LPI_MI2S_TX_1
+LPI_MI2S_TX_2
+LPI_MI2S_TX_3
+LPI_MI2S_TX_4
+LPI_MI2S_TX_5
+LPI_MI2S_TX_6
+LPI RX0 MI2S Playback
+LPI RX1 MI2S Playback
+LPI RX2 MI2S Playback
+LPI RX3 MI2S Playback
+LPI RX4 MI2S Playback
+LPI RX5 MI2S Playback
+DIAG_NOW_DONE

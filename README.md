@@ -81,7 +81,7 @@ fastboot reboot
 
 大文件放在 [Releases · snapshot-20261226](https://github.com/yao140514/gauguin-mainline/releases/tag/snapshot-20261226)：
 - `linux-7.3.7-gauguin-src.tar.gz` — 完整已打补丁内核源码（含 `.config`，可直接 `bash scripts/build-gauguin.sh 7.3.7` 编译）
-- `gauguin-rootfs-20261226.img.gz` — 设备 rootfs 镜像（Ubuntu 24.04 + Phosh，密码已清空）
+- `gauguin-rootfs-20261226.img.xz` — 设备 rootfs 镜像（ext4 6000 MiB，xz 压缩 1,698,876,188 字节，sha256 `4b7e4c842468b0915f4bf315dbc43db8d7bbd27457ed82709e0651dd8d11afe2`；Ubuntu 24.04 + Phosh + 设备现有数据，空密码、无 WiFi 配置，刷写与说明见 REPRODUCE.md）
 - boot 镜像见 `boot/boot-148-txrouting.img`；完整复现/编译/刷机步骤见 [REPRODUCE.md](REPRODUCE.md)
 
 ## 仓库内容说明

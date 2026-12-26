@@ -1,0 +1,883 @@
+=== cs35l41.c head ===
+// SPDX-License-Identifier: GPL-2.0
+//
+// cs35l41.c -- CS35l41 ALSA SoC audio driver
+//
+// Copyright 2017-2021 Cirrus Logic, Inc.
+//
+// Author: David Rhodes <david.rhodes@cirrus.com>
+
+#include <linux/acpi.h>
+#include <acpi/acpi_bus.h>
+#include <linux/delay.h>
+#include <linux/err.h>
+#include <linux/init.h>
+#include <linux/kernel.h>
+#include <linux/module.h>
+#include <linux/moduleparam.h>
+#include <linux/pm_runtime.h>
+#include <linux/property.h>
+#include <sound/initval.h>
+#include <sound/pcm.h>
+#include <sound/pcm_params.h>
+#include <sound/soc.h>
+#include <sound/soc-dapm.h>
+#include <sound/tlv.h>
+
+#include "cs35l41.h"
+
+static const char * const cs35l41_supplies[CS35L41_NUM_SUPPLIES] = {
+	"VA",
+	"VP",
+};
+
+struct cs35l41_pll_sysclk_config {
+	int freq;
+	int clk_cfg;
+};
+
+static const struct cs35l41_pll_sysclk_config cs35l41_pll_sysclk[] = {
+	{ 32768,	0x00 },
+	{ 8000,		0x01 },
+	{ 11025,	0x02 },
+	{ 12000,	0x03 },
+	{ 16000,	0x04 },
+	{ 22050,	0x05 },
+	{ 24000,	0x06 },
+	{ 32000,	0x07 },
+	{ 44100,	0x08 },
+	{ 48000,	0x09 },
+	{ 88200,	0x0A },
+	{ 96000,	0x0B },
+	{ 128000,	0x0C },
+	{ 176400,	0x0D },
+	{ 192000,	0x0E },
+	{ 256000,	0x0F },
+	{ 352800,	0x10 },
+	{ 384000,	0x11 },
+	{ 512000,	0x12 },
+	{ 705600,	0x13 },
+	{ 750000,	0x14 },
+	{ 768000,	0x15 },
+=== cs35l41.c compatible/probe ===
+226:		ret = regmap_read(cs35l41->regmap, CS35L41_DSP_MBOX_2, &fw_status);
+229:				"Failed to read firmware status: %d\n", ret);
+243:		return cs35l41_set_cspl_mbox_cmd(cs35l41->dev, cs35l41->regmap,
+246:		return cs35l41_set_cspl_mbox_cmd(cs35l41->dev, cs35l41->regmap,
+366:		regmap_update_bits(cs35l41->regmap, CS35L41_PWR_CTRL2, CS35L41_BST_EN_MASK,
+378:	regmap_write(cs35l41->regmap, CS35L41_IRQ1_STATUS1, irq_err_bit);
+379:	regmap_write(cs35l41->regmap, CS35L41_PROTECT_REL_ERR_IGN, 0);
+380:	regmap_update_bits(cs35l41->regmap, CS35L41_PROTECT_REL_ERR_IGN, rel_err_bit, rel_err_bit);
+381:	regmap_update_bits(cs35l41->regmap, CS35L41_PROTECT_REL_ERR_IGN, rel_err_bit, 0);
+403:		regmap_read(cs35l41->regmap,
+406:		regmap_read(cs35l41->regmap,
+417:		regmap_update_bits(cs35l41->regmap, CS35L41_IRQ1_MASK4,
+469:		regmap_write(cs35l41->regmap, CS35L41_IRQ1_STATUS3, CS35L41_PLL_LOCK);
+473:			ret = cs35l41_mdsync_up(cs35l41->regmap);
+517:		regmap_multi_reg_write_bypassed(cs35l41->regmap,
+521:		ret = cs35l41_global_enable(cs35l41->dev, cs35l41->regmap, cs35l41->hw_cfg.bst_type,
+525:		ret = cs35l41_global_enable(cs35l41->dev, cs35l41->regmap, cs35l41->hw_cfg.bst_type,
+528:		regmap_multi_reg_write_bypassed(cs35l41->regmap,
+681:	return cs35l41_set_channels(cs35l41->dev, cs35l41->regmap, tx_n, tx_slot, rx_n, rx_slot);
+728:	return regmap_update_bits(cs35l41->regmap, CS35L41_SP_FORMAT,
+776:	regmap_update_bits(cs35l41->regmap, CS35L41_GLOBAL_CLK_CTRL,
+781:		regmap_update_bits(cs35l41->regmap, CS35L41_SP_FORMAT,
+784:		regmap_update_bits(cs35l41->regmap, CS35L41_SP_RX_WL,
+788:		regmap_update_bits(cs35l41->regmap, CS35L41_SP_FORMAT,
+791:		regmap_update_bits(cs35l41->regmap, CS35L41_SP_TX_WL,
+841:	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+844:	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+847:	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+850:	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+852:	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+855:	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+891:	regmap_write(cs35l41->regmap, CS35L41_TST_FS_MON0, val);
+908:	ret = cs35l41_init_boost(cs35l41->dev, cs35l41->regmap, hw_cfg);
+914:		regmap_update_bits(cs35l41->regmap, CS35L41_SP_HIZ_CTRL, CS35L41_ASP_DOUT_HIZ_MASK,
+972:static struct snd_soc_dai_driver cs35l41_dai[] = {
+1093:	cs35l41_configure_cs_dsp(cs35l41->dev, cs35l41->regmap, &dsp->cs_dsp);
+1095:	ret = cs35l41_write_fs_errata(cs35l41->dev, cs35l41->regmap);
+1120:	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX5_SRC, dsp1rx5_src);
+1125:	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX6_SRC, CS35L41_INPUT_SRC_VBSTMON);
+1130:	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX7_SRC,
+1136:	ret = regmap_write(cs35l41->regmap, CS35L41_DSP1_RX8_SRC,
+1169:				/* If dummy hid, return 0 and fallback to legacy firmware path */
+1202:int cs35l41_probe(struct cs35l41_private *cs35l41, const struct cs35l41_hw_cfg *hw_cfg)
+1231:	cs35l41->reset_gpio = devm_gpiod_get_optional(cs35l41->dev, "reset",
+1233:	if (IS_ERR(cs35l41->reset_gpio)) {
+1234:		ret = PTR_ERR(cs35l41->reset_gpio);
+1235:		cs35l41->reset_gpio = NULL;
+1238:				 "Reset line busy, assuming shared reset\n");
+1241:				      "Failed to get reset GPIO\n");
+1245:	if (cs35l41->reset_gpio) {
+1246:		/* satisfy minimum reset pulse width spec */
+1248:		gpiod_set_value_cansleep(cs35l41->reset_gpio, 1);
+1253:	ret = regmap_read_poll_timeout(cs35l41->regmap, CS35L41_IRQ1_STATUS4,
+1262:	regmap_read(cs35l41->regmap, CS35L41_IRQ1_STATUS3, &int_status);
+1269:	ret = regmap_read(cs35l41->regmap, CS35L41_DEVID, &regid);
+1275:	ret = regmap_read(cs35l41->regmap, CS35L41_REVID, &reg_revid);
+1294:	cs35l41_test_key_unlock(cs35l41->dev, cs35l41->regmap);
+1296:	ret = cs35l41_register_errata_patch(cs35l41->dev, cs35l41->regmap, reg_revid);
+1300:	ret = cs35l41_otp_unpack(cs35l41->dev, cs35l41->regmap);
+1306:	cs35l41_test_key_lock(cs35l41->dev, cs35l41->regmap);
+=== cs35l41-i2c.c ===
+// SPDX-License-Identifier: GPL-2.0
+//
+// cs35l41-i2c.c -- CS35l41 I2C driver
+//
+// Copyright 2017-2021 Cirrus Logic, Inc.
+//
+// Author: David Rhodes <david.rhodes@cirrus.com>
+
+#include <linux/acpi.h>
+#include <linux/delay.h>
+#include <linux/i2c.h>
+#include <linux/init.h>
+#include <linux/kernel.h>
+#include <linux/module.h>
+#include <linux/moduleparam.h>
+#include <linux/of.h>
+#include <linux/platform_device.h>
+#include <linux/slab.h>
+
+#include "cs35l41.h"
+
+static const struct i2c_device_id cs35l41_id_i2c[] = {
+	{ .name = "cs35l40" },
+	{ .name = "cs35l41" },
+	{ .name = "cs35l51" },
+	{ .name = "cs35l53" },
+	{ }
+};
+
+MODULE_DEVICE_TABLE(i2c, cs35l41_id_i2c);
+
+static int cs35l41_i2c_probe(struct i2c_client *client)
+{
+	struct cs35l41_private *cs35l41;
+	struct device *dev = &client->dev;
+	struct cs35l41_hw_cfg *hw_cfg = dev_get_platdata(dev);
+	const struct regmap_config *regmap_config = &cs35l41_regmap_i2c;
+
+	cs35l41 = devm_kzalloc(dev, sizeof(struct cs35l41_private), GFP_KERNEL);
+
+	if (!cs35l41)
+		return -ENOMEM;
+
+	cs35l41->dev = dev;
+	cs35l41->irq = client->irq;
+
+	i2c_set_clientdata(client, cs35l41);
+	cs35l41->regmap = devm_regmap_init_i2c(client, regmap_config);
+	if (IS_ERR(cs35l41->regmap))
+		return dev_err_probe(cs35l41->dev, PTR_ERR(cs35l41->regmap),
+				     "Failed to allocate register map\n");
+
+	return cs35l41_probe(cs35l41, hw_cfg);
+}
+
+static void cs35l41_i2c_remove(struct i2c_client *client)
+{
+	struct cs35l41_private *cs35l41 = i2c_get_clientdata(client);
+
+	cs35l41_remove(cs35l41);
+}
+
+#ifdef CONFIG_OF
+static const struct of_device_id cs35l41_of_match[] = {
+	{ .compatible = "cirrus,cs35l40" },
+	{ .compatible = "cirrus,cs35l41" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, cs35l41_of_match);
+#endif
+
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cs35l41_acpi_match[] = {
+	{ "CSC3541", 0 }, /* Cirrus Logic PnP ID + part ID */
+	{},
+};
+MODULE_DEVICE_TABLE(acpi, cs35l41_acpi_match);
+#endif
+
+static struct i2c_driver cs35l41_i2c_driver = {
+	.driver = {
+		.name		= "cs35l41",
+		.pm		= pm_ptr(&cs35l41_pm_ops),
+		.of_match_table = of_match_ptr(cs35l41_of_match),
+		.acpi_match_table = ACPI_PTR(cs35l41_acpi_match),
+	},
+	.id_table	= cs35l41_id_i2c,
+	.probe		= cs35l41_i2c_probe,
+	.remove		= cs35l41_i2c_remove,
+};
+
+module_i2c_driver(cs35l41_i2c_driver);
+
+MODULE_DESCRIPTION("I2C CS35L41 driver");
+MODULE_AUTHOR("David Rhodes, Cirrus Logic Inc, <david.rhodes@cirrus.com>");
+MODULE_LICENSE("GPL");
+=== Kconfig cs35l41 ===
+821:config SND_SOC_CS35L41_LIB
+822-	tristate
+823-
+824:config SND_SOC_CS35L41
+825-	tristate
+826-	select SND_SOC_WM_ADSP
+827-
+828:config SND_SOC_CS35L41_SPI
+829-	tristate "Cirrus Logic CS35L41 CODEC (SPI)"
+830-	depends on SPI_MASTER
+831-	select SND_SOC_CS35L41_LIB
+832-	select SND_SOC_CS35L41
+833-	select REGMAP_SPI
+834-
+835:config SND_SOC_CS35L41_I2C
+836-	tristate "Cirrus Logic CS35L41 CODEC (I2C)"
+837-	depends on I2C
+838-	select SND_SOC_CS35L41_LIB
+839-	select SND_SOC_CS35L41
+840-	select REGMAP_I2C
+841-
+842-config SND_SOC_CS35L45
+843-	tristate
+=== Makefile cs35l41 ===
+72:snd-soc-cs35l41-lib-y := cs35l41-lib.o
+73:snd-soc-cs35l41-y := cs35l41.o
+74:snd-soc-cs35l41-spi-y := cs35l41-spi.o
+75:snd-soc-cs35l41-i2c-y := cs35l41-i2c.o
+516:obj-$(CONFIG_SND_SOC_CS35L41)	+= snd-soc-cs35l41.o
+517:obj-$(CONFIG_SND_SOC_CS35L41_LIB)	+= snd-soc-cs35l41-lib.o
+518:obj-$(CONFIG_SND_SOC_CS35L41_SPI)	+= snd-soc-cs35l41-spi.o
+519:obj-$(CONFIG_SND_SOC_CS35L41_I2C)	+= snd-soc-cs35l41-i2c.o
+=== cs35l41.h ===
+/* SPDX-License-Identifier: GPL-2.0
+ *
+ * cs35l41.h -- CS35L41 ALSA SoC audio driver
+ *
+ * Copyright 2017-2021 Cirrus Logic, Inc.
+ *
+ * Author: David Rhodes <david.rhodes@cirrus.com>
+ */
+
+#ifndef __CS35L41_H__
+#define __CS35L41_H__
+
+#include <linux/gpio/consumer.h>
+#include <linux/regulator/consumer.h>
+#include <linux/firmware.h>
+#include <sound/core.h>
+#include <sound/cs35l41.h>
+
+#include "wm_adsp.h"
+
+#define CS35L41_RX_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE)
+#define CS35L41_TX_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE)
+
+extern const struct dev_pm_ops cs35l41_pm_ops;
+
+struct cs35l41_private {
+	struct wm_adsp dsp; /* needs to be first member */
+	struct snd_soc_codec *codec;
+	struct cs35l41_hw_cfg hw_cfg;
+	struct device *dev;
+	struct regmap *regmap;
+	struct regulator_bulk_data supplies[CS35L41_NUM_SUPPLIES];
+	int irq;
+	/* GPIO for /RST */
+	struct gpio_desc *reset_gpio;
+};
+
+int cs35l41_probe(struct cs35l41_private *cs35l41, const struct cs35l41_hw_cfg *hw_cfg);
+void cs35l41_remove(struct cs35l41_private *cs35l41);
+
+#endif /*__CS35L41_H__*/
+=== q6afe mi2s ===
+123:#define AFE_PORT_ID_PRIMARY_MI2S_RX         0x1000
+124:#define AFE_PORT_ID_PRIMARY_MI2S_TX         0x1001
+125:#define AFE_PORT_ID_SECONDARY_MI2S_RX       0x1002
+126:#define AFE_PORT_ID_SECONDARY_MI2S_TX       0x1003
+127:#define AFE_PORT_ID_TERTIARY_MI2S_RX        0x1004
+128:#define AFE_PORT_ID_TERTIARY_MI2S_TX        0x1005
+129:#define AFE_PORT_ID_QUATERNARY_MI2S_RX      0x1006
+130:#define AFE_PORT_ID_QUATERNARY_MI2S_TX      0x1007
+131:#define AFE_PORT_ID_QUINARY_MI2S_RX	    0x1016
+132:#define AFE_PORT_ID_QUINARY_MI2S_TX	    0x1017
+133:#define AFE_PORT_ID_SENARY_MI2S_RX          0x1018
+134:#define AFE_PORT_ID_SENARY_MI2S_TX          0x1019
+135:#define AFE_PORT_ID_INT0_MI2S_RX	    0x102e
+136:#define AFE_PORT_ID_INT0_MI2S_TX	    0x102f
+137:#define AFE_PORT_ID_INT1_MI2S_RX	    0x1030
+138:#define AFE_PORT_ID_INT1_MI2S_TX	    0x1031
+139:#define AFE_PORT_ID_INT2_MI2S_RX	    0x1032
+140:#define AFE_PORT_ID_INT2_MI2S_TX	    0x1033
+141:#define AFE_PORT_ID_INT3_MI2S_RX	    0x1034
+142:#define AFE_PORT_ID_INT3_MI2S_TX	    0x1035
+143:#define AFE_PORT_ID_INT4_MI2S_RX	    0x1036
+144:#define AFE_PORT_ID_INT4_MI2S_TX	    0x1037
+145:#define AFE_PORT_ID_INT5_MI2S_RX	    0x1038
+146:#define AFE_PORT_ID_INT5_MI2S_TX	    0x1039
+147:#define AFE_PORT_ID_INT6_MI2S_RX	    0x103a
+148:#define AFE_PORT_ID_INT6_MI2S_TX	    0x103b
+488:	u32                  i2s_cfg_minor_version;
+498:	u32                  i2s_cfg_minor_version;
+504:struct afe_param_id_i2s_cfg {
+505:	u32	i2s_cfg_minor_version;
+626:	struct afe_param_id_i2s_cfg	i2s_cfg;
+718:	[PRIMARY_MI2S_RX] = { AFE_PORT_ID_PRIMARY_MI2S_RX,
+719:				PRIMARY_MI2S_RX, 1, 1},
+720:	[PRIMARY_MI2S_TX] = { AFE_PORT_ID_PRIMARY_MI2S_TX,
+721:				PRIMARY_MI2S_RX, 0, 1},
+722:	[SECONDARY_MI2S_RX] = { AFE_PORT_ID_SECONDARY_MI2S_RX,
+723:				SECONDARY_MI2S_RX, 1, 1},
+724:	[SECONDARY_MI2S_TX] = { AFE_PORT_ID_SECONDARY_MI2S_TX,
+725:				SECONDARY_MI2S_TX, 0, 1},
+726:	[TERTIARY_MI2S_RX] = { AFE_PORT_ID_TERTIARY_MI2S_RX,
+727:				TERTIARY_MI2S_RX, 1, 1},
+728:	[TERTIARY_MI2S_TX] = { AFE_PORT_ID_TERTIARY_MI2S_TX,
+729:				TERTIARY_MI2S_TX, 0, 1},
+730:	[QUATERNARY_MI2S_RX] = { AFE_PORT_ID_QUATERNARY_MI2S_RX,
+731:				QUATERNARY_MI2S_RX, 1, 1},
+732:	[QUATERNARY_MI2S_TX] = { AFE_PORT_ID_QUATERNARY_MI2S_TX,
+733:				QUATERNARY_MI2S_TX, 0, 1},
+734:	[QUINARY_MI2S_RX]  =  { AFE_PORT_ID_QUINARY_MI2S_RX,
+735:				QUINARY_MI2S_RX, 1, 1},
+736:	[QUINARY_MI2S_TX] =   { AFE_PORT_ID_QUINARY_MI2S_TX,
+737:				QUINARY_MI2S_TX, 0, 1},
+738:	[SENARY_MI2S_RX]  =  { AFE_PORT_ID_SENARY_MI2S_RX,
+739:				SENARY_MI2S_RX, 1, 1},
+740:	[SENARY_MI2S_TX] =   { AFE_PORT_ID_SENARY_MI2S_TX,
+741:				SENARY_MI2S_TX, 0, 1},
+949:	[LPI_MI2S_RX_0] = { AFE_PORT_ID_INT0_MI2S_RX,
+950:				LPI_MI2S_RX_0, 1, 1},
+951:	[LPI_MI2S_TX_0] = { AFE_PORT_ID_INT0_MI2S_TX,
+952:				LPI_MI2S_TX_0, 0, 1},
+953:	[LPI_MI2S_RX_1] = { AFE_PORT_ID_INT1_MI2S_RX,
+=== q6dsp-lpass-ports mi2s ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:99:#define Q6AFE_MI2S_RX_DAI(pre, did) {				\
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:101:			.stream_name = pre" MI2S Playback",	\
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:117:#define Q6AFE_MI2S_TX_DAI(pre, did) {				\
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:119:			.stream_name = pre" MI2S Capture",	\
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:388:			.stream_name = "Primary MI2S Playback",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:398:		.id = PRIMARY_MI2S_RX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:399:		.name = "PRI_MI2S_RX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:402:			.stream_name = "Primary MI2S Capture",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:412:		.id = PRIMARY_MI2S_TX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:413:		.name = "PRI_MI2S_TX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:416:			.stream_name = "Secondary MI2S Playback",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:425:		.name = "SEC_MI2S_RX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:426:		.id = SECONDARY_MI2S_RX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:429:			.stream_name = "Secondary MI2S Capture",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:439:		.id = SECONDARY_MI2S_TX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:440:		.name = "SEC_MI2S_TX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:443:			.stream_name = "Tertiary MI2S Playback",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:452:		.name = "TERT_MI2S_RX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:453:		.id = TERTIARY_MI2S_RX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:456:			.stream_name = "Tertiary MI2S Capture",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:466:		.id = TERTIARY_MI2S_TX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:467:		.name = "TERT_MI2S_TX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:470:			.stream_name = "Quaternary MI2S Playback",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:479:		.name = "QUAT_MI2S_RX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:480:		.id = QUATERNARY_MI2S_RX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:483:			.stream_name = "Quaternary MI2S Capture",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:493:		.id = QUATERNARY_MI2S_TX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:494:		.name = "QUAT_MI2S_TX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:497:			.stream_name = "Quinary MI2S Playback",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:507:		.id = QUINARY_MI2S_RX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:508:		.name = "QUIN_MI2S_RX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:511:			.stream_name = "Quinary MI2S Capture",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:520:		.id = QUINARY_MI2S_TX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:521:		.name = "QUIN_MI2S_TX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:524:			.stream_name = "Senary MI2S Playback",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:534:		.id = SENARY_MI2S_RX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:535:		.name = "SEN_MI2S_RX",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:538:			.stream_name = "Senary MI2S Capture",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:548:		.id = SENARY_MI2S_TX,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c:549:		.name = "SEN_MI2S_TX",
+=== config q6dsp ===
+4486:CONFIG_SND_SOC_QCOM=y
+4489:CONFIG_SND_SOC_QCOM_COMMON=y
+4490:CONFIG_SND_SOC_QCOM_SDW=y
+4491:CONFIG_SND_SOC_QDSP6_COMMON=y
+4492:CONFIG_SND_SOC_QDSP6_CORE=y
+4493:CONFIG_SND_SOC_QDSP6_AFE=y
+4494:CONFIG_SND_SOC_QDSP6_AFE_DAI=y
+4495:CONFIG_SND_SOC_QDSP6_AFE_CLOCKS=y
+4496:CONFIG_SND_SOC_QDSP6_ADM=y
+4497:CONFIG_SND_SOC_QDSP6_ROUTING=y
+4498:CONFIG_SND_SOC_QDSP6_ASM=y
+4499:CONFIG_SND_SOC_QDSP6_ASM_DAI=y
+4500:CONFIG_SND_SOC_QDSP6_APM_DAI=y
+4501:CONFIG_SND_SOC_QDSP6_APM_LPASS_DAI=y
+4502:CONFIG_SND_SOC_QDSP6_APM=y
+4503:CONFIG_SND_SOC_QDSP6_PRM_LPASS_CLOCKS=y
+4504:CONFIG_SND_SOC_QDSP6_PRM=y
+4505:CONFIG_SND_SOC_QCOM_OFFLOAD_UTILS=y
+4506:CONFIG_SND_SOC_QDSP6_USB=y
+4507:CONFIG_SND_SOC_QDSP6=y
+4809:CONFIG_SND_SOC_LPASS_MACRO_COMMON=y
+4810:# CONFIG_SND_SOC_LPASS_WSA_MACRO is not set
+4811:CONFIG_SND_SOC_LPASS_VA_MACRO=y
+4812:CONFIG_SND_SOC_LPASS_RX_MACRO=y
+4813:CONFIG_SND_SOC_LPASS_TX_MACRO=y
+=== lpasscc sm6350 ===
+camcc-sm6350.c
+camcc-sm6350.o
+dispcc-sm6350.c
+dispcc-sm6350.o
+gcc-sm6350.c
+gcc-sm6350.o
+gpucc-sm6350.c
+gpucc-sm6350.o
+lpass-gfm-sm8250.c
+lpassaudiocc-sc7280.c
+lpasscc-sc7280.c
+lpasscc-sc8280xp.c
+lpasscc-sdm845.c
+lpasscc-sm6115.c
+lpasscorecc-sc7180.c
+lpasscorecc-sc7280.c
+videocc-sm6350.c
+videocc-sm6350.o
+5806:# CONFIG_SC_LPASSCC_7280 is not set
+5807:# CONFIG_SC_LPASSCC_8280XP is not set
+5808:# CONFIG_SC_LPASS_CORECC_7180 is not set
+5809:# CONFIG_SC_LPASS_CORECC_7280 is not set
+5824:# CONFIG_SDM_LPASSCC_845 is not set
+5864:# CONFIG_SM_LPASSCC_6115 is not set
+=== sm6350.dtsi lpass wrap ===
+
+			status = "disabled";
+
+			glink-edge {
+				interrupts-extended = <&ipcc IPCC_CLIENT_LPASS
+							     IPCC_MPROC_SIGNAL_GLINK_QMP
+							     IRQ_TYPE_EDGE_RISING>;
+				mboxes = <&ipcc IPCC_CLIENT_LPASS
+						IPCC_MPROC_SIGNAL_GLINK_QMP>;
+
+				label = "lpass";
+				qcom,remote-pid = <2>;
+
+				apr {
+					compatible = "qcom,apr-v2";
+					qcom,glink-channels = "apr_audio_svc";
+					qcom,domain = <APR_DOMAIN_ADSP>;
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					service@3 {
+						reg = <APR_SVC_ADSP_CORE>;
+						compatible = "qcom,q6core";
+						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+					};
+
+					q6afe: service@4 {
+						compatible = "qcom,q6afe";
+						reg = <APR_SVC_AFE>;
+						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+
+						q6afedai: dais {
+							compatible = "qcom,q6afe-dais";
+							#address-cells = <1>;
+							#size-cells = <0>;
+							#sound-dai-cells = <1>;
+						};
+
+						q6afecc: clock-controller {
+							compatible = "qcom,q6afe-clocks";
+							#clock-cells = <2>;
+						};
+
+						q6usbdai: usbd {
+							compatible = "qcom,q6usb";
+							iommus = <&apps_smmu 0x100f 0x0>;
+							#sound-dai-cells = <1>;
+							qcom,usb-audio-intr-idx = /bits/ 16 <2>;
+						};
+					};
+
+					q6asm: service@7 {
+						compatible = "qcom,q6asm";
+						reg = <APR_SVC_ASM>;
+						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+
+						q6asmdai: dais {
+							compatible = "qcom,q6asm-dais";
+							#address-cells = <1>;
+							#size-cells = <0>;
+							#sound-dai-cells = <1>;
+							iommus = <&apps_smmu 0x1001 0x0>;
+						};
+					};
+
+					q6adm: service@8 {
+						compatible = "qcom,q6adm";
+						reg = <APR_SVC_ADM>;
+						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+
+						q6routing: routing {
+							compatible = "qcom,q6adm-routing";
+							#sound-dai-cells = <0>;
+						};
+					};
+				};
+
+				fastrpc {
+					compatible = "qcom,fastrpc";
+					qcom,glink-channels = "fastrpcglink-apps-dsp";
+					label = "adsp";
+					qcom,non-secure-domain;
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					compute-cb@3 {
+						compatible = "qcom,fastrpc-compute-cb";
+						reg = <3>;
+						iommus = <&apps_smmu 0x1003 0x0>;
+					};
+
+					compute-cb@4 {
+						compatible = "qcom,fastrpc-compute-cb";
+						reg = <4>;
+						iommus = <&apps_smmu 0x1004 0x0>;
+					};
+
+					compute-cb@5 {
+						compatible = "qcom,fastrpc-compute-cb";
+						reg = <5>;
+						iommus = <&apps_smmu 0x1005 0x0>;
+						qcom,nsessions = <5>;
+					};
+				};
+			};
+		};
+
+=== dts sound full ===
+			      <&pm7250b_adc ADC5_USB_IN_V_16>;
+		io-channel-names = "vbat", "usb-in";
+	};
+};
+
+/* gauguin sound card v1: q6dsp 声音卡（MultiMedia1 + USB offload），
+ * 内部 codec（WCD9375/bolero 宏）后续再补。
+ */
+&sound {
+	compatible = "xiaomi,gauguin-sndcard";
+	model = "Xiaomi Redmi Note 9 Pro 5G";
+
+	audio-routing = "IN1_HPHL", "HPHL_OUT",
+			"IN2_HPHR", "HPHR_OUT",
+			"IN3_AUX", "AUX_OUT",
+			"AMIC1", "MIC BIAS1",
+			"AMIC2", "MIC BIAS2",
+			"AMIC3", "MIC BIAS3",
+			"TX SWR_ADC0", "ADC1_OUTPUT",
+			"TX SWR_ADC1", "ADC2_OUTPUT";
+
+	mm1-dai-link {
+		link-name = "MultiMedia1";
+
+		cpu {
+			sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA1>;
+		};
+	};
+
+	usb-dai-link {
+		link-name = "USB Playback";
+
+		codec {
+			sound-dai = <&q6usbdai USB_RX>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai USB_RX>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+};
+
+/* gauguin sound card v2: q6asm 前端 DAI 子节点（MultiMedia1-3） */
+&q6asmdai {
+	dai@0 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA1>;
+	};
+	dai@1 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA2>;
+	};
+	dai@2 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA3>;
+	};
+};
+
+/* gauguin volume keys v1: 音量上 = pm6350_gpios gpio2（下拉有效）, 音量下 = pm6350 resin
+ * 下游参考 gauguin-sm6350.dtsi：vol_up gpios=<&pm6350_gpios 2 GPIO_ACTIVE_LOW>；
+ * key_vol_up_default: gpio2/normal/input-enable/bias-pull-up/power-source <0>
+ */
+&pm6350_gpios {
+	key_vol_up {
+		key_vol_up_default: key_vol_up_default {
+			pins = "gpio2";
+			function = PMIC_GPIO_FUNC_NORMAL;
+			input-enable;
+			bias-pull-up;
+			power-source = <0>;
+		};
+	};
+};
+
+&pm6350_resin {
+	linux,code = <KEY_VOLUMEDOWN>;
+	status = "okay";
+};
+
+/ {
+	gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+
+		vol-up {
+			label = "Volume Up";
+			linux,code = <KEY_VOLUMEUP>;
+			gpios = <&pm6350_gpios 2 GPIO_ACTIVE_LOW>;
+			debounce-interval = <15>;
+			wakeup-source;
+		};
+	};
+};
+
+/* gauguin sound codec v3: 内部音频——WCD9375 codec + LPASS va/rx/tx 宏 + SWR1/SWR2
+ * 地址/中断来自下游 lagoon 配置，与主线 sm8250 布局一致。
+ */
+&lpass_tlmm {
+	rx_swr_active: rx-swr-active-state {
+		clk-pins {
+			pins = "gpio3";
+			function = "swr_rx_clk";
+			drive-strength = <8>;
+			bias-disable;
+		};
+		data-pins {
+			pins = "gpio4";
+			function = "swr_rx_data";
+			drive-strength = <8>;
+			bias-disable;
+		};
+	};
+
+	tx_swr_active: tx-swr-active-state {
+		clk-pins {
+			pins = "gpio0";
+			function = "swr_tx_clk";
+			drive-strength = <8>;
+			bias-disable;
+		};
+		data-pins {
+			pins = "gpio1";
+			function = "swr_tx_data";
+			drive-strength = <8>;
+			bias-disable;
+		};
+	};
+};
+
+&tlmm {
+	wcd_default: wcd-reset-state {
+		pins = "gpio83";
+		function = "gpio";
+	};
+};
+
+&soc {
+	vamacro: codec@3370000 {
+		compatible = "qcom,sm8250-lpass-va-macro";
+		reg = <0x0 0x03370000 0x0 0x1000>;
+		clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
+		clock-names = "mclk", "macro", "dcodec";
+		#clock-cells = <0>;
+		clock-output-names = "fsgen";
+		#sound-dai-cells = <1>;
+	};
+
+	rxmacro: rxmacro@3200000 {
+		compatible = "qcom,sm8250-lpass-rx-macro";
+		reg = <0x0 0x03200000 0x0 0x1000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&rx_swr_active>;
+		clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&vamacro>;
+		clock-names = "mclk", "npl", "macro", "dcodec", "fsgen";
+		#clock-cells = <0>;
+		clock-output-names = "mclk";
+		#sound-dai-cells = <1>;
+	};
+
+	txmacro: txmacro@3220000 {
+		compatible = "qcom,sm8250-lpass-tx-macro";
+		reg = <0x0 0x03220000 0x0 0x1000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tx_swr_active>;
+		clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&vamacro>;
+		clock-names = "mclk", "npl", "macro", "dcodec", "fsgen";
+		#clock-cells = <0>;
+		clock-output-names = "mclk";
+		#sound-dai-cells = <1>;
+	};
+
+	swr1: soundwire@3210000 {
+		compatible = "qcom,soundwire-v1.5.1";
+		reg = <0x0 0x03210000 0x0 0x2000>;
+		interrupts = <GIC_SPI 297 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&rxmacro>;
+		clock-names = "iface";
+		label = "RX";
+		qcom,din-ports = <0>;
+		qcom,dout-ports = <5>;
+		qcom,ports-sinterval-low = /bits/ 8 <0x03 0x1f 0x1f 0x07 0x00>;
+		qcom,ports-offset1 = /bits/ 8 <0x00 0x00 0x0b 0x01 0x00>;
+		qcom,ports-offset2 = /bits/ 8 <0x00 0x00 0x0b 0x00 0x00>;
+		qcom,ports-hstart = /bits/ 8 <0xff 0x03 0xff 0xff 0xff>;
+		qcom,ports-hstop = /bits/ 8 <0xff 0x06 0xff 0xff 0xff>;
+		qcom,ports-word-length = /bits/ 8 <0x01 0x07 0x04 0xff 0xff>;
+		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0x00 0x01 0xff 0xff>;
+		qcom,ports-lane-control = /bits/ 8 <0x01 0x00 0x00 0x00 0x00>;
+		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0x00>;
+		#sound-dai-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		status = "okay";
+
+		wcd937x_rx: codec@0,4 {
+			compatible = "sdw20217010a00";
+			reg = <0 4>;
+			qcom,rx-port-mapping = <1 2 3 4 5>;
+			qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
+		};
+	};
+
+	swr2: soundwire@3230000 {
+		compatible = "qcom,soundwire-v1.5.1";
+		reg = <0x0 0x03230000 0x0 0x2000>;
+		interrupts = <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&txmacro>;
+		clock-names = "iface";
+		label = "TX";
+		qcom,din-ports = <5>;
+		qcom,dout-ports = <0>;
+		qcom,ports-sinterval-low = /bits/ 8 <0xff 0x01 0x01 0x03 0x03>;
+		qcom,ports-offset1 = /bits/ 8 <0xff 0x01 0x00 0x02 0x00>;
+		qcom,ports-offset2 = /bits/ 8 <0xff 0x00 0x00 0x00 0x00>;
+		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-hstart = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-hstop = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-word-length = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-lane-control = /bits/ 8 <0xff 0x00 0x01 0x00 0x01>;
+		#sound-dai-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		status = "okay";
+
+		wcd937x_tx: codec@0,3 {
+			compatible = "sdw20217010a00";
+			reg = <0 3>;
+			qcom,tx-port-mapping = <2 2 3 4>;
+			qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
+		};
+	};
+};
+
+/ {
+	wcd9370: audio-codec-0 {
+		compatible = "qcom,wcd9375-codec";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wcd_default>;
+		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+		vdd-buck-supply = <&vreg_l14a>;
+		vdd-rxtx-supply = <&vreg_l11a>;
+		vdd-px-supply = <&vreg_l11a>;
+		vdd-mic-bias-supply = <&vreg_bob>;
+		qcom,micbias1-microvolt = <2750000>;
+		qcom,micbias2-microvolt = <2750000>;
+		qcom,micbias3-microvolt = <2750000>;
+		qcom,micbias4-microvolt = <2750000>;
+		qcom,rx-device = <&wcd937x_rx>;
+		qcom,tx-device = <&wcd937x_tx>;
+		#sound-dai-cells = <1>;
+	};
+};
+
+&sound {
+	wcd-playback-dai-link {
+		link-name = "WCD Playback";
+
+		codec {
+			sound-dai = <&wcd9370 0>, <&swr1 0>, <&rxmacro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai RX_CODEC_DMA_RX_0>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+
+	wcd-capture-dai-link {
+		link-name = "WCD Capture";
+
+		codec {
+			sound-dai = <&wcd9370 1>, <&swr2 1>, <&txmacro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai TX_CODEC_DMA_TX_3>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+};
+
+/* gauguin sound codec v4: 补 va dmic 采样率 + wcd937x MBHC 阈值 */
+&vamacro {
+	qcom,dmic-sample-rate = <600000>;
+};
+
+&wcd9370 {
+	qcom,mbhc-buttons-vthreshold-microvolt =
+		<75000 150000 237000 500000 500000 500000 500000 500000>;
+	qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
+	qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
+};
+
+
+/* gauguin NFC v1: NXP SN100U on i2c8 (qupv3_se8_i2c @988000), addr 0x28
+ * GPIO: irq=gpio9(level high), ven(en)=gpio6, firm=gpio8; clkreq=gpio7 未接
+ */
+&i2c8 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	nfc@28 {
+		compatible = "nxp,nxp-nci-i2c";
+		reg = <0x28>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <9 IRQ_TYPE_LEVEL_HIGH>;
+		enable-gpios = <&tlmm 6 GPIO_ACTIVE_HIGH>;
+=== done ===

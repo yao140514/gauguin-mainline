@@ -1,0 +1,4 @@
+#!/bin/bash
+H=192.168.0.47
+SSH="ssh -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes root@$H"
+$SSH 'echo === uname/uptime; uptime; echo === nm-run; ls -la /run/NetworkManager/system-connections/; echo === china-y; cat /run/NetworkManager/system-connections/*ChinaNet-Yao.nmconnection 2>/dev/null; echo === nmcli; nmcli -t -f NAME,UUID,DEVICE con show 2>/dev/null; echo === ip; ip -4 -o addr show 2>/dev/null | head -4; echo === boots; journalctl --list-boots 2>/dev/null | tail -3; echo === dmesg; dmesg | grep -iE "panic|watchdog|reset|hardware" | tail -6; echo === shadow; awk -F: "{print \$1, length(\$2)}" /etc/shadow | grep -E "^(root|gauguin) "; echo === sshdconf; grep -iE "^(PermitEmptyPasswords|PermitRootLogin|PasswordAuthentication)" /etc/ssh/sshd_config 2>/dev/null' 2>&1 | tail -50

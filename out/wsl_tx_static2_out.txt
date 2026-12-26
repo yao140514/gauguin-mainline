@@ -1,0 +1,66 @@
+=== files with ports-sinterval-low ===
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.qcm6490-idp.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8250.dtsi
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts.bak-txwin
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sc7280-idp2.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sc7280-crd-r3.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8550.dtsi
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sm8550-qrd.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8650-qrd.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo-pdx203.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sc7280-idp2.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sm8550-samsung-q5q.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/x1e80100-honor-magicbook-art-14.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dtb
+=== files with 3230000 (swr2) ===
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.qcm6490-idp.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.glymur-crd.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8250.dtsi
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts.bak-txwin
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sc7280-idp2.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sc7280-crd-r3.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8550.dtsi
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sm8550-qrd.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8650-qrd.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo-pdx203.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sc7280-idp2.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/.sm8550-samsung-q5q.dtb.dts.tmp
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/x1e80100-honor-magicbook-art-14.dtb
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/mahua-crd.dtb
+=== sm8250 swr2 block example ===
+--- /home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/glymur.dtsi
+--- /home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/hamoa.dtsi
+--- /home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/kodiak.dtsi
+2761:		swr1: soundwire@3230000 {
+2762-			compatible = "qcom,soundwire-v1.6.0";
+2763-			reg = <0 0x03230000 0 0x2000>;
+2764-
+2765-			interrupts-extended = <&intc GIC_SPI 496 IRQ_TYPE_LEVEL_HIGH>,
+2766-					      <&pdc 130 IRQ_TYPE_LEVEL_HIGH>;
+2767-			clocks = <&lpass_tx_macro>;
+2768-			clock-names = "iface";
+2769-
+2770-			qcom,din-ports = <3>;
+2771-			qcom,dout-ports = <0>;
+2772-
+2773-			resets = <&lpass_audiocc LPASS_AUDIO_SWR_TX_CGCR>;
+2774-			reset-names = "swr_audio_cgcr";
+2775-
+2776-			qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x03 0x03>;
+2777-			qcom,ports-offset1 =		/bits/ 8 <0x01 0x00 0x02>;
+2778-			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00>;
+2779-			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff>;
+2780-			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff>;
+2781-			qcom,ports-word-length =	/bits/ 8 <0xff 0x00 0xff>;
+2782-			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff>;
+2783-			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff>;
+2784-			qcom,ports-lane-control =	/bits/ 8 <0x00 0x01 0x00>;
+2785-
+2786-			#sound-dai-cells = <1>;
+2787-			#address-cells = <2>;
+2788-			#size-cells = <0>;
+2789-
+=== done ===

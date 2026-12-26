@@ -1,0 +1,138 @@
+=== Q6EV print location ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm-dai.c:185:	pr_info("Q6EV op=0x%x state=%d\n", opcode, prtd->state);
+=== io_mode / SYNC_IO ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:65:#define ASM_SYNC_IO_MODE		0x0001
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:268:	uint32_t io_mode;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:680:		if (ac->io_mode & ASM_SYNC_IO_MODE) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:707:		if (ac->io_mode & ASM_SYNC_IO_MODE) {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:867:	ac->io_mode = ASM_SYNC_IO_MODE;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:997:	ac->io_mode |= ASM_TUN_WRITE_IO_MODE;
+=== q6asm-dai.c 1-205 head (event handler) ===
+52:struct q6asm_dai_rtd {
+79:struct q6asm_dai_data {
+85:static const struct snd_pcm_hardware q6asm_dai_hardware_capture = {
+108:static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+164:static const struct snd_compr_codec_caps q6asm_compr_caps = {
+179:static void event_handler(uint32_t opcode, uint32_t token,
+182:	struct q6asm_dai_rtd *prtd = priv;
+194:	case ASM_CLIENT_EVENT_DATA_READ_DONE:
+197:			q6asm_read(prtd->audio_client, prtd->stream_id);
+205:static int q6asm_dai_prepare(struct snd_soc_component *component,
+=== q6asm-dai.c 370-485 ===
+
+static int q6asm_dai_open(struct snd_soc_component *component,
+			  struct snd_pcm_substream *substream)
+{
+	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct snd_soc_pcm_runtime *soc_prtd = snd_soc_substream_to_rtd(substream);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(soc_prtd, 0);
+	struct q6asm_dai_rtd *prtd;
+	struct q6asm_dai_data *pdata;
+	struct device *dev = component->dev;
+	int ret = 0;
+	int stream_id;
+
+	stream_id = cpu_dai->driver->id;
+
+	pdata = snd_soc_component_get_drvdata(component);
+	if (!pdata) {
+		dev_err(dev, "Drv data not found ..\n");
+		return -EINVAL;
+	}
+
+	prtd = kzalloc_obj(*prtd);
+	if (prtd == NULL)
+		return -ENOMEM;
+
+	prtd->substream = substream;
+	prtd->audio_client = q6asm_audio_client_alloc(dev,
+				(q6asm_cb)event_handler, prtd, stream_id,
+				LEGACY_PCM_MODE);
+	if (IS_ERR(prtd->audio_client)) {
+		dev_info(dev, "%s: Could not allocate memory\n", __func__);
+		ret = PTR_ERR(prtd->audio_client);
+		kfree(prtd);
+		return ret;
+	}
+
+	/* DSP expects stream id from 1 */
+	prtd->stream_id = 1;
+
+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+		runtime->hw = q6asm_dai_hardware_playback;
+	else if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
+		runtime->hw = q6asm_dai_hardware_capture;
+
+	/* Ensure that buffer size is a multiple of period size */
+	ret = snd_pcm_hw_constraint_integer(runtime,
+					    SNDRV_PCM_HW_PARAM_PERIODS);
+	if (ret < 0)
+		dev_info(dev, "snd_pcm_hw_constraint_integer failed\n");
+
+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		ret = snd_pcm_hw_constraint_minmax(runtime,
+			SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
+			PLAYBACK_MIN_NUM_PERIODS * PLAYBACK_MIN_PERIOD_SIZE,
+			PLAYBACK_MAX_NUM_PERIODS * PLAYBACK_MAX_PERIOD_SIZE);
+		if (ret < 0) {
+			dev_err(dev, "constraint for buffer bytes min max ret = %d\n",
+				ret);
+		}
+	}
+
+	ret = snd_pcm_hw_constraint_step(runtime, 0,
+		SNDRV_PCM_HW_PARAM_PERIOD_SIZE, 480);
+	if (ret < 0) {
+		dev_err(dev, "constraint for period bytes step ret = %d\n",
+								ret);
+	}
+	ret = snd_pcm_hw_constraint_step(runtime, 0,
+		SNDRV_PCM_HW_PARAM_BUFFER_SIZE, 480);
+	if (ret < 0) {
+		dev_err(dev, "constraint for buffer bytes step ret = %d\n",
+								ret);
+	}
+
+	runtime->private_data = prtd;
+
+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		snd_soc_set_runtime_hwparams(substream, &q6asm_dai_hardware_playback);
+		runtime->dma_bytes = q6asm_dai_hardware_playback.buffer_bytes_max;
+	} else {
+		snd_soc_set_runtime_hwparams(substream, &q6asm_dai_hardware_capture);
+		runtime->dma_bytes = q6asm_dai_hardware_capture.buffer_bytes_max;
+	}
+
+	if (pdata->sid < 0)
+		prtd->phys = substream->dma_buffer.addr;
+	else
+		prtd->phys = substream->dma_buffer.addr | (pdata->sid << 32);
+
+	return 0;
+}
+
+static int q6asm_dai_close(struct snd_soc_component *component,
+			   struct snd_pcm_substream *substream)
+{
+	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct snd_soc_pcm_runtime *soc_prtd = snd_soc_substream_to_rtd(substream);
+	struct q6asm_dai_rtd *prtd = runtime->private_data;
+
+	if (prtd->audio_client) {
+		if (prtd->state == Q6ASM_STREAM_RUNNING) {
+			q6asm_cmd(prtd->audio_client, prtd->stream_id,
+				  CMD_CLOSE);
+			q6asm_unmap_memory_regions(substream->stream,
+					   prtd->audio_client);
+		}
+		q6asm_audio_client_free(prtd->audio_client);
+		prtd->audio_client = NULL;
+	}
+	q6routing_stream_close(soc_prtd->dai_link->id,
+						substream->stream);
+	kfree(prtd);
+	return 0;
+}
+
+static snd_pcm_uframes_t q6asm_dai_pointer(struct snd_soc_component *component,
+=== done ===

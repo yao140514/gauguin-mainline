@@ -1,0 +1,181 @@
+=== snd_pcm_stop / xrun in q6asm-dai ===
+69:	uint32_t next_track_stream_id;
+70:	bool next_track;
+108:static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+132:		.playback = {						\
+133:			.stream_name = "MultiMedia"#num" Playback",	\
+247:	/* ALSA resets appl_ptr for every prepare, including xrun recovery. */
+316:static int q6asm_dai_ack(struct snd_soc_component *component, struct snd_pcm_substream *substream)
+329:				dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
+410:		runtime->hw = q6asm_dai_hardware_playback;
+447:		snd_soc_set_runtime_hwparams(substream, &q6asm_dai_hardware_playback);
+448:		runtime->dma_bytes = q6asm_dai_hardware_playback.buffer_bytes_max;
+687:			if (prtd->next_track_stream_id) {
+689:					  prtd->next_track_stream_id,
+974:		if (prtd->next_track_stream_id) {
+976:					       prtd->next_track_stream_id,
+987:								 prtd->next_track_stream_id);
+994:						    prtd->next_track_stream_id,
+996:			prtd->next_track_stream_id = 0;
+1033:		prtd->next_track = true;
+1034:		prtd->next_track_stream_id = (prtd->stream_id == 1 ? 2 : 1);
+1083:	 * Make sure that next track data pointer is aligned at 32 bit boundary
+1086:	if (prtd->next_track) {
+1110:	if (prtd->next_track) {
+1111:		prtd->next_track = false;
+1199:	size_t size = q6asm_dai_hardware_playback.buffer_bytes_max;
+1206:	SND_SOC_DAPM_AIF_IN("MM_DL1", "MultiMedia1 Playback", 0, SND_SOC_NOPM, 0, 0),
+1207:	SND_SOC_DAPM_AIF_IN("MM_DL2", "MultiMedia2 Playback", 0, SND_SOC_NOPM, 0, 0),
+1208:	SND_SOC_DAPM_AIF_IN("MM_DL3", "MultiMedia3 Playback", 0, SND_SOC_NOPM, 0, 0),
+1209:	SND_SOC_DAPM_AIF_IN("MM_DL4", "MultiMedia4 Playback", 0, SND_SOC_NOPM, 0, 0),
+1210:	SND_SOC_DAPM_AIF_IN("MM_DL5", "MultiMedia5 Playback", 0, SND_SOC_NOPM, 0, 0),
+=== component_driver ops ===
+1222-};
+1223-
+1224:static const struct snd_soc_component_driver q6asm_fe_dai_component = {
+1225-	.name			= DRV_NAME,
+1226-	.open			= q6asm_dai_open,
+1227-	.hw_params		= q6asm_dai_hw_params,
+1228-	.close			= q6asm_dai_close,
+1229-	.prepare		= q6asm_dai_prepare,
+1230-	.trigger		= q6asm_dai_trigger,
+1231-	.ack			= q6asm_dai_ack,
+1232-	.pointer		= q6asm_dai_pointer,
+1233-	.pcm_new		= q6asm_dai_pcm_new,
+1234-	.compress_ops		= &q6asm_dai_compress_ops,
+1235-	.dapm_widgets		= q6asm_dapm_widgets,
+1236-	.num_dapm_widgets	= ARRAY_SIZE(q6asm_dapm_widgets),
+1237-	.legacy_dai_naming	= 1,
+1238-};
+1239-
+1240-static struct snd_soc_dai_driver q6asm_fe_dais_template[] = {
+1241-	Q6ASM_FEDAI_DRIVER(1),
+1242-	Q6ASM_FEDAI_DRIVER(2),
+1243-	Q6ASM_FEDAI_DRIVER(3),
+1244-	Q6ASM_FEDAI_DRIVER(4),
+1245-	Q6ASM_FEDAI_DRIVER(5),
+1246-	Q6ASM_FEDAI_DRIVER(6),
+1247-	Q6ASM_FEDAI_DRIVER(7),
+1248-	Q6ASM_FEDAI_DRIVER(8),
+1249-};
+=== hw_params capture region ===
+static int q6asm_dai_hw_params(struct snd_soc_component *component,
+			       struct snd_pcm_substream *substream,
+			       struct snd_pcm_hw_params *params)
+{
+	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct q6asm_dai_rtd *prtd = runtime->private_data;
+
+	prtd->pcm_size = params_buffer_bytes(params);
+	prtd->periods = params_periods(params);
+
+	switch (params_format(params)) {
+	case SNDRV_PCM_FORMAT_S16_LE:
+		prtd->bits_per_sample = 16;
+		break;
+	case SNDRV_PCM_FORMAT_S24_LE:
+		prtd->bits_per_sample = 24;
+		break;
+	}
+
+	return 0;
+}
+
+static void compress_event_handler(uint32_t opcode, uint32_t token,
+				   void *payload, void *priv)
+{
+	struct q6asm_dai_rtd *prtd = priv;
+	struct snd_compr_stream *substream = prtd->cstream;
+	u32 wflags = 0;
+	uint64_t avail;
+	uint32_t bytes_written, bytes_to_write;
+	bool is_last_buffer = false;
+
+	guard(spinlock_irqsave)(&prtd->lock);
+
+	switch (opcode) {
+	case ASM_CLIENT_EVENT_CMD_RUN_DONE:
+		if (!prtd->bytes_sent) {
+			q6asm_stream_remove_initial_silence(prtd->audio_client,
+						    prtd->stream_id,
+						    prtd->initial_samples_drop);
+
+			q6asm_write_async(prtd->audio_client, prtd->stream_id,
+					  prtd->pcm_count, 0, 0, 0);
+			prtd->bytes_sent += prtd->pcm_count;
+		}
+
+		break;
+
+	case ASM_CLIENT_EVENT_CMD_EOS_DONE:
+		if (prtd->notify_on_drain) {
+			if (substream->partial_drain) {
+				/*
+				 * Close old stream and make it stale, switch
+				 * the active stream now!
+				 */
+				q6asm_cmd_nowait(prtd->audio_client,
+						 prtd->stream_id,
+						 CMD_CLOSE);
+				/*
+				 * vaild stream ids start from 1, So we are
+				 * toggling this between 1 and 2.
+				 */
+				prtd->stream_id = (prtd->stream_id == 1 ? 2 : 1);
+			}
+
+			snd_compr_drain_notify(prtd->cstream);
+			prtd->notify_on_drain = false;
+
+		}
+		break;
+
+	case ASM_CLIENT_EVENT_DATA_WRITE_DONE:
+
+		bytes_written = token >> ASM_WRITE_TOKEN_LEN_SHIFT;
+		prtd->copied_total += bytes_written;
+		snd_compr_fragment_elapsed(substream);
+
+		if (prtd->state != Q6ASM_STREAM_RUNNING)
+			break;
+
+		avail = prtd->bytes_received - prtd->bytes_sent;
+		if (avail > prtd->pcm_count) {
+			bytes_to_write = prtd->pcm_count;
+		} else {
+			if (substream->partial_drain || prtd->notify_on_drain)
+				is_last_buffer = true;
+			bytes_to_write = avail;
+		}
+
+		if (bytes_to_write) {
+			if (substream->partial_drain && is_last_buffer) {
+				wflags |= ASM_LAST_BUFFER_FLAG;
+				q6asm_stream_remove_trailing_silence(prtd->audio_client,
+						     prtd->stream_id,
+						     prtd->trailing_samples_drop);
+			}
+
+			q6asm_write_async(prtd->audio_client, prtd->stream_id,
+					  bytes_to_write, 0, 0, wflags);
+
+			prtd->bytes_sent += bytes_to_write;
+		}
+
+		if (prtd->notify_on_drain && is_last_buffer)
+			q6asm_cmd_nowait(prtd->audio_client,
+					 prtd->stream_id, CMD_EOS);
+
+		break;
+
+	default:
+		break;
+	}
+}
+
+=== READ_DONE/event ids in q6asm.c ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:679:		client_event = ASM_CLIENT_EVENT_DATA_WRITE_DONE;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.c:706:		client_event = ASM_CLIENT_EVENT_DATA_READ_DONE;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.h:20:#define ASM_CLIENT_EVENT_DATA_WRITE_DONE	0x1009
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6asm.h:21:#define ASM_CLIENT_EVENT_DATA_READ_DONE		0x100a
+=== done ===

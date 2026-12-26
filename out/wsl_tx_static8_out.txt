@@ -1,0 +1,14 @@
+=== SPA add_master / WCDHWP / active_ports locations ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:91:	wcd->active_ports = 0;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:100:		port_config[wcd->active_ports] = wcd->port_config[i];
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:101:		wcd->active_ports++;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:109:	dev_info(&wcd->sdev->dev, "WCDHWP is_tx=%d active_ports=%d ch_count=%d rate=%d dir=%d\n",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:110:		 wcd->is_tx, wcd->active_ports, wcd->sconfig.ch_count,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:112:	for (i = 0; i < wcd->active_ports; i++)
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:113:		dev_info(&wcd->sdev->dev, "WCDHWP port[%d] num=%d ch_mask=0x%x\n",
+/home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/wcd937x-sdw.c:117:				   &port_config[0], wcd->active_ports,
+/home/yao14/gauguin/linux-7.3.7/drivers/soundwire/qcom.c:1375:		dev_info(ctrl->dev, "SPA add_master ret=%d nports=%d\n", __ret, nports);
+=== wcd937x-sdw hw_params region ===
+116:	ret = sdw_stream_add_slave(wcd->sdev, &wcd->sconfig,
+=== qcom sdw.c prepare ===
+=== done ===

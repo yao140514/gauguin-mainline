@@ -1,0 +1,284 @@
+=== machine driver compat ===
+grep: /home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/sm8250.o: binary file matches
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/sm8250.c.bak-nochfix:209:	{ .compatible = "xiaomi,gauguin-sndcard", .data = "sm7225" },
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/sm8250.c:209:	{ .compatible = "xiaomi,gauguin-sndcard", .data = "sm7225" },
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts:23:	compatible = "xiaomi,gauguin", "qcom,sm7225";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts:653:		compatible = "xiaomi,gauguin-battery";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts:664:	compatible = "xiaomi,gauguin-sndcard";
+=== qcom snd machine drivers in config ===
+4490:CONFIG_SND_SOC_QCOM_SDW=y
+4508:# CONFIG_SND_SOC_MSM8996 is not set
+4509:# CONFIG_SND_SOC_SDM845 is not set
+4510:CONFIG_SND_SOC_SM8250=y
+4512:# CONFIG_SND_SOC_SC7180 is not set
+=== sound/soc/qcom listing ===
+Kconfig
+Makefile
+apq8016_sbc.c
+apq8096.c
+built-in.a
+common.c
+common.h
+common.o
+lpass-apq8016.c
+lpass-cdc-dma.c
+lpass-cpu.c
+lpass-hdmi.c
+lpass-hdmi.h
+lpass-ipq806x.c
+lpass-lpaif-reg.h
+lpass-platform.c
+lpass-sc7180.c
+lpass-sc7280.c
+lpass.h
+qdsp6
+sc7180.c
+sc7280.c
+sc8280xp.c
+sdm845.c
+sdw.c
+sdw.h
+sdw.o
+sm8250.c
+sm8250.c.bak-nochfix
+sm8250.o
+storm.c
+usb_offload_utils.c
+usb_offload_utils.h
+usb_offload_utils.o
+x1e80100.c
+=== q6afe.c mi2s refs ===
+45:#define AFE_PARAM_ID_I2S_CONFIG	0x0001020D
+54:/* I2S config specific */
+55:#define AFE_API_VERSION_I2S_CONFIG	0x1
+56:#define AFE_PORT_I2S_SD0		0x1
+57:#define AFE_PORT_I2S_SD1		0x2
+58:#define AFE_PORT_I2S_SD2		0x3
+59:#define AFE_PORT_I2S_SD3		0x4
+60:#define AFE_PORT_I2S_SD0_MASK		BIT(0x0)
+61:#define AFE_PORT_I2S_SD1_MASK		BIT(0x1)
+62:#define AFE_PORT_I2S_SD2_MASK		BIT(0x2)
+63:#define AFE_PORT_I2S_SD3_MASK		BIT(0x3)
+64:#define AFE_PORT_I2S_SD0_1_MASK		GENMASK(1, 0)
+65:#define AFE_PORT_I2S_SD2_3_MASK		GENMASK(3, 2)
+66:#define AFE_PORT_I2S_SD0_1_2_MASK	GENMASK(2, 0)
+67:#define AFE_PORT_I2S_SD0_1_2_3_MASK	GENMASK(3, 0)
+68:#define AFE_PORT_I2S_QUAD01		0x5
+69:#define AFE_PORT_I2S_QUAD23		0x6
+70:#define AFE_PORT_I2S_6CHS		0x7
+71:#define AFE_PORT_I2S_8CHS		0x8
+72:#define AFE_PORT_I2S_MONO		0x0
+73:#define AFE_PORT_I2S_STEREO		0x1
+74:#define AFE_PORT_CONFIG_I2S_WS_SRC_EXTERNAL	0x0
+75:#define AFE_PORT_CONFIG_I2S_WS_SRC_INTERNAL	0x1
+123:#define AFE_PORT_ID_PRIMARY_MI2S_RX         0x1000
+124:#define AFE_PORT_ID_PRIMARY_MI2S_TX         0x1001
+125:#define AFE_PORT_ID_SECONDARY_MI2S_RX       0x1002
+126:#define AFE_PORT_ID_SECONDARY_MI2S_TX       0x1003
+127:#define AFE_PORT_ID_TERTIARY_MI2S_RX        0x1004
+128:#define AFE_PORT_ID_TERTIARY_MI2S_TX        0x1005
+129:#define AFE_PORT_ID_QUATERNARY_MI2S_RX      0x1006
+130:#define AFE_PORT_ID_QUATERNARY_MI2S_TX      0x1007
+131:#define AFE_PORT_ID_QUINARY_MI2S_RX	    0x1016
+132:#define AFE_PORT_ID_QUINARY_MI2S_TX	    0x1017
+133:#define AFE_PORT_ID_SENARY_MI2S_RX          0x1018
+134:#define AFE_PORT_ID_SENARY_MI2S_TX          0x1019
+135:#define AFE_PORT_ID_INT0_MI2S_RX	    0x102e
+136:#define AFE_PORT_ID_INT0_MI2S_TX	    0x102f
+137:#define AFE_PORT_ID_INT1_MI2S_RX	    0x1030
+138:#define AFE_PORT_ID_INT1_MI2S_TX	    0x1031
+139:#define AFE_PORT_ID_INT2_MI2S_RX	    0x1032
+140:#define AFE_PORT_ID_INT2_MI2S_TX	    0x1033
+141:#define AFE_PORT_ID_INT3_MI2S_RX	    0x1034
+142:#define AFE_PORT_ID_INT3_MI2S_TX	    0x1035
+143:#define AFE_PORT_ID_INT4_MI2S_RX	    0x1036
+144:#define AFE_PORT_ID_INT4_MI2S_TX	    0x1037
+145:#define AFE_PORT_ID_INT5_MI2S_RX	    0x1038
+146:#define AFE_PORT_ID_INT5_MI2S_TX	    0x1039
+147:#define AFE_PORT_ID_INT6_MI2S_RX	    0x103a
+148:#define AFE_PORT_ID_INT6_MI2S_TX	    0x103b
+488:	u32                  i2s_cfg_minor_version;
+498:	u32                  i2s_cfg_minor_version;
+504:struct afe_param_id_i2s_cfg {
+505:	u32	i2s_cfg_minor_version;
+626:	struct afe_param_id_i2s_cfg	i2s_cfg;
+718:	[PRIMARY_MI2S_RX] = { AFE_PORT_ID_PRIMARY_MI2S_RX,
+719:				PRIMARY_MI2S_RX, 1, 1},
+720:	[PRIMARY_MI2S_TX] = { AFE_PORT_ID_PRIMARY_MI2S_TX,
+721:				PRIMARY_MI2S_RX, 0, 1},
+722:	[SECONDARY_MI2S_RX] = { AFE_PORT_ID_SECONDARY_MI2S_RX,
+723:				SECONDARY_MI2S_RX, 1, 1},
+724:	[SECONDARY_MI2S_TX] = { AFE_PORT_ID_SECONDARY_MI2S_TX,
+725:				SECONDARY_MI2S_TX, 0, 1},
+726:	[TERTIARY_MI2S_RX] = { AFE_PORT_ID_TERTIARY_MI2S_RX,
+727:				TERTIARY_MI2S_RX, 1, 1},
+728:	[TERTIARY_MI2S_TX] = { AFE_PORT_ID_TERTIARY_MI2S_TX,
+729:				TERTIARY_MI2S_TX, 0, 1},
+730:	[QUATERNARY_MI2S_RX] = { AFE_PORT_ID_QUATERNARY_MI2S_RX,
+731:				QUATERNARY_MI2S_RX, 1, 1},
+732:	[QUATERNARY_MI2S_TX] = { AFE_PORT_ID_QUATERNARY_MI2S_TX,
+733:				QUATERNARY_MI2S_TX, 0, 1},
+734:	[QUINARY_MI2S_RX]  =  { AFE_PORT_ID_QUINARY_MI2S_RX,
+735:				QUINARY_MI2S_RX, 1, 1},
+736:	[QUINARY_MI2S_TX] =   { AFE_PORT_ID_QUINARY_MI2S_TX,
+737:				QUINARY_MI2S_TX, 0, 1},
+738:	[SENARY_MI2S_RX]  =  { AFE_PORT_ID_SENARY_MI2S_RX,
+739:				SENARY_MI2S_RX, 1, 1},
+740:	[SENARY_MI2S_TX] =   { AFE_PORT_ID_SENARY_MI2S_TX,
+741:				SENARY_MI2S_TX, 0, 1},
+949:	[LPI_MI2S_RX_0] = { AFE_PORT_ID_INT0_MI2S_RX,
+950:				LPI_MI2S_RX_0, 1, 1},
+951:	[LPI_MI2S_TX_0] = { AFE_PORT_ID_INT0_MI2S_TX,
+952:				LPI_MI2S_TX_0, 0, 1},
+953:	[LPI_MI2S_RX_1] = { AFE_PORT_ID_INT1_MI2S_RX,
+954:				LPI_MI2S_RX_1, 1, 1},
+955:	[LPI_MI2S_TX_1] = { AFE_PORT_ID_INT1_MI2S_TX,
+956:				LPI_MI2S_TX_1, 0, 1},
+957:	[LPI_MI2S_RX_2] = { AFE_PORT_ID_INT2_MI2S_RX,
+958:				LPI_MI2S_RX_2, 1, 1},
+959:	[LPI_MI2S_TX_2] = { AFE_PORT_ID_INT2_MI2S_TX,
+960:				LPI_MI2S_TX_2, 0, 1},
+961:	[LPI_MI2S_RX_3] = { AFE_PORT_ID_INT3_MI2S_RX,
+962:				LPI_MI2S_RX_3, 1, 1},
+963:	[LPI_MI2S_TX_3] = { AFE_PORT_ID_INT3_MI2S_TX,
+964:				LPI_MI2S_TX_3, 0, 1},
+965:	[LPI_MI2S_RX_4] = { AFE_PORT_ID_INT4_MI2S_RX,
+966:				LPI_MI2S_RX_4, 1, 1},
+967:	[LPI_MI2S_TX_4] = { AFE_PORT_ID_INT4_MI2S_TX,
+968:				LPI_MI2S_TX_4, 0, 1},
+969:	[LPI_MI2S_RX_5] = { AFE_PORT_ID_INT5_MI2S_RX,
+970:				LPI_MI2S_RX_5, 1, 1},
+971:	[LPI_MI2S_TX_5] = { AFE_PORT_ID_INT5_MI2S_TX,
+972:				LPI_MI2S_TX_5, 0, 1},
+973:	[LPI_MI2S_RX_6] = { AFE_PORT_ID_INT6_MI2S_RX,
+974:				LPI_MI2S_RX_6, 1, 1},
+975:	[LPI_MI2S_TX_6] = { AFE_PORT_ID_INT6_MI2S_TX,
+976:				LPI_MI2S_TX_6, 0, 1},
+1274:		dcfg.i2s_cfg_minor_version = AFE_API_VERSION_I2S_CONFIG;
+1280:		ccfg.i2s_cfg_minor_version = AFE_API_VERSION_I2S_CONFIG;
+1289:		ccfg.i2s_cfg_minor_version = AFE_API_VERSION_I2S_CONFIG;
+1296:	case Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT ... Q6AFE_LPASS_CLK_ID_QUI_MI2S_OSR:
+1545: * @cfg: I2S configuration for the afe port
+1548:int q6afe_i2s_port_prepare(struct q6afe_port *port, struct q6afe_i2s_cfg *cfg)
+1554:	pcfg->i2s_cfg.i2s_cfg_minor_version = AFE_API_VERSION_I2S_CONFIG;
+1555:	pcfg->i2s_cfg.sample_rate = cfg->sample_rate;
+1556:	pcfg->i2s_cfg.bit_width = cfg->bit_width;
+1557:	pcfg->i2s_cfg.data_format = AFE_LINEAR_PCM_DATA;
+1561:		pcfg->i2s_cfg.ws_src = AFE_PORT_CONFIG_I2S_WS_SRC_INTERNAL;
+1565:		pcfg->i2s_cfg.ws_src = AFE_PORT_CONFIG_I2S_WS_SRC_EXTERNAL;
+1579:		case AFE_PORT_I2S_SD0_MASK:
+1580:			pcfg->i2s_cfg.channel_mode = AFE_PORT_I2S_SD0;
+=== q6afe-dai mi2s ops ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:416:	case SENARY_MI2S_RX ... SENARY_MI2S_TX:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:417:	case QUINARY_MI2S_RX ... QUINARY_MI2S_TX:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:418:	case PRIMARY_MI2S_RX ... QUATERNARY_MI2S_TX:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:419:	case LPI_MI2S_RX_0 ... LPI_MI2S_TX_4:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:420:	case LPI_MI2S_RX_5 ... LPI_MI2S_TX_6:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:495:static int q6afe_mi2s_set_sysclk(struct snd_soc_dai *dai,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:510:	case Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT ... Q6AFE_LPASS_CLK_ID_QUI_MI2S_OSR:
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:546:	{"Primary MI2S Playback", NULL, "PRI_MI2S_RX"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:547:	{"Secondary MI2S Playback", NULL, "SEC_MI2S_RX"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:548:	{"Tertiary MI2S Playback", NULL, "TERT_MI2S_RX"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:549:	{"Quaternary MI2S Playback", NULL, "QUAT_MI2S_RX"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:550:	{"Quinary MI2S Playback", NULL, "QUIN_MI2S_RX"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:551:	{"Senary MI2S Playback", NULL, "SEN_MI2S_RX"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:643:	{"TERT_MI2S_TX", NULL, "Tertiary MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:644:	{"PRI_MI2S_TX", NULL, "Primary MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:645:	{"SEC_MI2S_TX", NULL, "Secondary MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:646:	{"QUAT_MI2S_TX", NULL, "Quaternary MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:647:	{"QUIN_MI2S_TX", NULL, "Quinary MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:648:	{"SEN_MI2S_TX", NULL, "Senary MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:676:	{"LPI RX0 MI2S Playback", NULL, "LPI_MI2S_RX_0"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:677:	{"LPI_MI2S_TX_0", NULL, "LPI TX0 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:678:	{"LPI RX1 MI2S Playback", NULL, "LPI_MI2S_RX_1"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:679:	{"LPI_MI2S_TX_1", NULL, "LPI TX1 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:680:	{"LPI RX2 MI2S Playback", NULL, "LPI_MI2S_RX_2"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:681:	{"LPI_MI2S_TX_2", NULL, "LPI TX2 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:682:	{"LPI RX3 MI2S Playback", NULL, "LPI_MI2S_RX_3"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:683:	{"LPI_MI2S_TX_3", NULL, "LPI TX3 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:684:	{"LPI RX4 MI2S Playback", NULL, "LPI_MI2S_RX_4"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:685:	{"LPI_MI2S_TX_4", NULL, "LPI TX4 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:686:	{"LPI RX5 MI2S Playback", NULL, "LPI_MI2S_RX_5"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:687:	{"LPI_MI2S_TX_5", NULL, "LPI TX5 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:688:	{"LPI RX6 MI2S Playback", NULL, "LPI_MI2S_RX_6"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:689:	{"LPI_MI2S_TX_6", NULL, "LPI TX6 MI2S Capture"},
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:749:	.set_sysclk		= q6afe_mi2s_set_sysclk,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:766:	.set_sysclk		= q6afe_mi2s_set_sysclk,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:777:	.set_sysclk		= q6afe_mi2s_set_sysclk,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:798:	SND_SOC_DAPM_AIF_IN("SEN_MI2S_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:799:	SND_SOC_DAPM_AIF_OUT("SEN_MI2S_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:800:	SND_SOC_DAPM_AIF_IN("QUIN_MI2S_RX", NULL,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe-dai.c:802:	SND_SOC_DAPM_AIF_OUT("QUIN_MI2S_TX", NULL,
+=== dtsi sound node ===
+3162-		};
+3163-	};
+3164-
+3165:	sound: sound {
+3166-	};
+3167-
+3168-	thermal-zones {
+3169-		aoss0-thermal {
+3170-			thermal-sensors = <&tsens0 0>;
+3171-
+3172-			trips {
+3173-				aoss0-crit {
+3174-					temperature = <125000>;
+3175-					hysteresis = <0>;
+3176-					type = "critical";
+3177-				};
+=== sm6350 pinctrl mi2s funcs ===
+488:	msm_mux_mi2s_0,
+489:	msm_mux_mi2s_1,
+490:	msm_mux_mi2s_2,
+804:static const char * const mi2s_2_groups[] = {
+828:static const char * const mi2s_1_groups[] = {
+872:static const char * const mi2s_0_groups[] = {
+1062:	MSM_PIN_FUNCTION(mi2s_0),
+1063:	MSM_PIN_FUNCTION(mi2s_1),
+1064:	MSM_PIN_FUNCTION(mi2s_2),
+1212:	[60] = PINGROUP(60, audio_ref, lpass_ext, mi2s_2, _, phase_flag, _, _, _, _),
+1219:	[67] = PINGROUP(67, btfm_slimbus, mi2s_1, _, phase_flag, _, _, _, _, _),
+1220:	[68] = PINGROUP(68, btfm_slimbus, mi2s_1, gp_pdm0, _, phase_flag, _, _, _, _),
+1224:	[72] = PINGROUP(72, mi2s_2, _, _, _, _, _, _, _, _),
+1225:	[73] = PINGROUP(73, mi2s_2, _, _, _, _, _, _, _, _),
+1226:	[74] = PINGROUP(74, mi2s_2, _, _, _, _, _, _, _, _),
+1238:	[86] = PINGROUP(86, btfm_slimbus, mi2s_1, _, qdss_cti, atest_usb, ddr_pxi0, _, _, _),
+1239:	[87] = PINGROUP(87, btfm_slimbus, mi2s_1, adsp_ext, _, qdss_cti, atest_usb, ddr_pxi1, _, _),
+1240:	[88] = PINGROUP(88, mi2s_0, _, qdss_gpio4, _, atest_usb, ddr_pxi2,
+1242:	[89] = PINGROUP(89, mi2s_0, agera_pll, _, qdss_gpio5, _,
+1244:	[90] = PINGROUP(90, mi2s_0, jitter_bist, _, qdss_gpio6, _,
+1246:	[91] = PINGROUP(91, mi2s_0, _, qdss_gpio7, _, wlan2_adc0,
+=== vendor cs35l41 in overlay ===
+=== tmp list ===
+acdbdata.tar.gz
+audio_platform_info.xml
+audiodiag-varb.log
+audiodiag-varb2.log
+gauguin-audio-overlay.dtsi
+gauguin-dts-apps39-stable.dts
+gauguin-full-v4.dts
+gauguin-v4-new.dts
+gauguin-variant-b.dts
+gauguin-variant-b2.dts
+lagoon-audio-overlay.dtsi
+lagoon-audio.dtsi
+lagoon-lpi.dtsi
+lagoon.dtsi
+libqmi_1.35.2.orig.tar.gz
+mixer_paths_lagoonqrd.xml
+mixer_paths_overlay_static.xml
+mm-src
+mm124
+modemmanager_1.23.4.orig.tar.gz
+modemmanager_1.24.2.orig.tar.xz
+msm-audio-lpass.dtsi
+qmi-src
+spk1_probe.sh
+ssc-vendor-files.tar.gz
+super_meta.bin
+vendor-extract
+vendor-gauguin.img
+wsl_spk_static1.sh
+wsl_spk_static2.sh
+wsl_spk_static3.sh
+=== done ===

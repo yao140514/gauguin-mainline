@@ -1,0 +1,446 @@
+=== q6afe-dai.c 120-160 ===
+		dev_err(dai->dev, "%s: invalid format %d\n",
+			__func__, params_format(params));
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int q6i2s_hw_params(struct snd_pcm_substream *substream,
+			   struct snd_pcm_hw_params *params,
+			   struct snd_soc_dai *dai)
+{
+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+	struct q6afe_i2s_cfg *i2s = &dai_data->port_config[dai->id].i2s_cfg;
+
+	i2s->sample_rate = params_rate(params);
+	i2s->bit_width = params_width(params);
+	i2s->num_channels = params_channels(params);
+	i2s->sd_line_mask = dai_data->priv[dai->id].sd_line_mask;
+
+	return 0;
+}
+
+static int q6i2s_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+{
+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+	struct q6afe_i2s_cfg *i2s = &dai_data->port_config[dai->id].i2s_cfg;
+
+	i2s->fmt = fmt;
+
+	return 0;
+}
+
+static int q6tdm_set_tdm_slot(struct snd_soc_dai *dai,
+				unsigned int tx_mask,
+				unsigned int rx_mask,
+				int slots, int slot_width)
+{
+
+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+	struct q6afe_tdm_cfg *tdm = &dai_data->port_config[dai->id].tdm;
+=== q6afe-dai.c 1077-1165 ===
+static void of_q6afe_parse_dai_data(struct device *dev,
+				    struct q6afe_dai_data *data)
+{
+	struct device_node *node;
+	int ret;
+
+	for_each_child_of_node(dev->of_node, node) {
+		unsigned int lines[Q6AFE_MAX_MI2S_LINES];
+		struct q6afe_dai_priv_data *priv;
+		int id, i, num_lines;
+
+		ret = of_property_read_u32(node, "reg", &id);
+		if (ret || id < 0 || id >= AFE_PORT_MAX) {
+			dev_err(dev, "valid dai id not found:%d\n", ret);
+			continue;
+		}
+
+		switch (id) {
+		/* MI2S specific properties */
+		case SENARY_MI2S_RX ... SENARY_MI2S_TX:
+		case QUINARY_MI2S_RX ... QUINARY_MI2S_TX:
+		case PRIMARY_MI2S_RX ... QUATERNARY_MI2S_TX:
+		case LPI_MI2S_RX_0 ... LPI_MI2S_TX_4:
+		case LPI_MI2S_RX_5 ... LPI_MI2S_TX_6:
+			priv = &data->priv[id];
+			ret = of_property_read_variable_u32_array(node,
+							"qcom,sd-lines",
+							lines, 0,
+							Q6AFE_MAX_MI2S_LINES);
+			if (ret < 0)
+				num_lines = 0;
+			else
+				num_lines = ret;
+
+			priv->sd_line_mask = 0;
+
+			for (i = 0; i < num_lines; i++)
+				priv->sd_line_mask |= BIT(lines[i]);
+
+			break;
+		case PRIMARY_TDM_RX_0 ... QUINARY_TDM_TX_7:
+			priv = &data->priv[id];
+			ret = of_property_read_u32(node, "qcom,tdm-sync-mode",
+						   &priv->sync_mode);
+			if (ret) {
+				dev_err(dev, "No Sync mode from DT\n");
+				break;
+			}
+			ret = of_property_read_u32(node, "qcom,tdm-sync-src",
+						   &priv->sync_src);
+			if (ret) {
+				dev_err(dev, "No Sync Src from DT\n");
+				break;
+			}
+			ret = of_property_read_u32(node, "qcom,tdm-data-out",
+						   &priv->data_out_enable);
+			if (ret) {
+				dev_err(dev, "No Data out enable from DT\n");
+				break;
+			}
+			ret = of_property_read_u32(node, "qcom,tdm-invert-sync",
+						   &priv->invert_sync);
+			if (ret) {
+				dev_err(dev, "No Invert sync from DT\n");
+				break;
+			}
+			ret = of_property_read_u32(node, "qcom,tdm-data-delay",
+						   &priv->data_delay);
+			if (ret) {
+				dev_err(dev, "No Data Delay from DT\n");
+				break;
+			}
+			ret = of_property_read_u32(node, "qcom,tdm-data-align",
+						   &priv->data_align);
+			if (ret) {
+				dev_err(dev, "No Data align from DT\n");
+				break;
+			}
+			break;
+		default:
+			break;
+		}
+	}
+}
+
+static int q6afe_dai_dev_probe(struct platform_device *pdev)
+{
+	struct q6dsp_audio_port_dai_driver_config cfg;
+	struct snd_soc_dai_driver *dais;
+=== ack cs35l41 dts nodes ===
+		novatek,config-array-size = <2>;
+		novatek,cfg_0 {
+			novatek,tp-vendor = <0x46>;
+			novatek,display-maker = <0x36>;
+			novatek,fw-name = "novatek_nt36672c_j17_fw01.bin";
+			novatek,mp-name = "novatek_nt36672c_j17_mp01.bin";
+			novatek,clicknum-file-name = "nvt+tianma";
+		};
+		novatek,cfg_1 {
+			novatek,tp-vendor = <0x53>;
+			novatek,display-maker = <0x42>;
+			novatek,fw-name = "novatek_nt36672c_j17_fw02.bin";
+			novatek,mp-name = "novatek_nt36672c_j17_mp02.bin";
+			novatek,clicknum-file-name = "nvt+csot";
+		};
+	};
+};
+
+&qupv3_se7_i2c {
+	status = "ok";
+
+	/* Speaker */
+	cs35l41@40 {
+		#sound-dai-cells = <1>;
+		compatible = "cirrus,cs35l41";
+		reset-gpios = <&tlmm 47 0>;
+		reg = <0x40>;
+		pinctrl-names = "cs35l41_irq_speaker";
+		pinctrl-0 = <&cs35l41_int_speaker>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <12 8>;
+		cirrus,temp-warn_threshold = <3>;
+		cirrus,boost-peak-milliamp = <4000>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,asp-sdout-hiz = <1>;
+		cirrus,right-channel-amp;
+		cirrus,gpio-config2 {
+			cirrus,gpio-src-select = <0x4>;
+			cirrus,gpio-output-enable;
+		};
+	};
+
+	/* Receiver */
+	cs35l41@41 {
+		#sound-dai-cells = <1>;
+		compatible = "cirrus,cs35l41";
+		reset-gpios = <&tlmm 47 0>;
+		reg = <0x41>;
+		pinctrl-names = "cs35l41_irq_speaker_rcv";
+		pinctrl-0 = <&cs35l41_int_speaker_rcv>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <48 8>;
+		cirrus,temp-warn_threshold = <3>;
+		cirrus,boost-peak-milliamp = <4000>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		//cirrus,right-channel-amp;
+		cirrus,tuning-has-prefix;
+		cirrus,asp-sdout-hiz = <1>;
+		sound-name-prefix = "RCV";
+		cirrus,gpio-config2 {
+			cirrus,gpio-src-select = <0x4>;
+			cirrus,gpio-output-enable;
+		};
+	};
+};
+
+&soc {
+	onewire_gpio: onewire_gpio {
+		compatible = "xiaomi,onewire_gpio";
+		label = "xm_onewire";
+		xiaomi,version = <1>;
+		xiaomi,ow_gpio = <&tlmm 11 0x00>;
+		xiaomi,gpio_number = <11>;
+		mi,onewire-gpio-cfg-addr = <0x0f10b000 0x4>;
+		pinctrl-names = "onewire_active", "onewire_sleep";
+		pinctrl-0 = <&onewire_gpio_active>;
+		pinctrl-1 = <&onewire_gpio_sleep>;
+		status = "ok";
+	};
+
+	maxim_ds28e16: maxim_ds28e16 {
+		compatible = "maxim,ds28e16";
+		label = "max_ds28e16";
+		maxim,version = <1>;
+		status = "ok";
+	};
+
+	gauguin_batterydata: qcom,battery-data {
+		qcom,batt-id-range-pct = <15>;
+		#include "qg-gauguin-cosmx-4820mah.dtsi"
+		#include "qg-gauguin-sunwd-4820mah.dtsi"
+	};
+
+	testing_mode {
+		compatible = "xiaomi,testing-mode";
+		status-gpio = <&tlmm 84 0x00>;
+		debounce-time = <30>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&test_mode_irq>;
+	};
+
+	gpio_keys {
+		compatible = "gpio-keys";
+		label = "gpio-keys";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+
+		vol_up {
+			label = "volume_up";
+			gpios = <&pm6350_gpios 2 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
+			linux,code = <KEY_VOLUMEUP>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+	};
+
+=== ack cs35l41 pinctrl ===
+	spkr_2_sd_n {
+		spkr_2_sd_n_sleep: spkr_2_sd_n_sleep {
+			mux {
+				pins = "gpio10";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio10";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;
+				input-enable;
+			};
+		};
+
+		spkr_2_sd_n_active: spkr_2_sd_n_active {
+			mux {
+				pins = "gpio10";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio10";
+				drive-strength = <16>;   /* 16 mA */
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+
+	cs35l41_int_speaker: cs35l41_int_speaker {
+			mux {
+				pins = "gpio12";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio12";
+				bias-pull-up;
+				drive-strength = <8>;
+				input-enable;
+			};
+		};
+
+	cs35l41_int_speaker_rcv: cs35l41_int_speaker_rcv {
+		mux {
+			pins = "gpio48";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio48";
+			bias-pull-up;
+			drive-strength = <8>;
+			input-enable;
+		};
+	};
+
+	ter_i2s_sck_ws {
+		ter_i2s_sck_sleep: ter_i2s_sck_sleep {
+			mux {
+				pins = "gpio72";
+				function = "mi2s_2";
+			};
+
+			config {
+				pins = "gpio72";
+				drive-strength = <2>;   /* 2 mA */
+			};
+		};
+
+		ter_i2s_sck_active: ter_i2s_sck_active {
+			mux {
+				pins = "gpio72";
+				function = "mi2s_2";
+			};
+
+			config {
+				pins = "gpio72";
+				drive-strength = <8>;   /* 8 mA */
+				bias-disable;
+				output-high;
+			};
+=== ack tert_tdm grep ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/bengal-audio.dtsi:128:				<&dai_tert_tdm_rx_0>, <&dai_tert_tdm_tx_0>,
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:102:	qcom,tert-mi2s-gpios = <&cdc_tert_tdm_gpios>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:116:	cdc_tert_tdm_gpios: tert_tdm_pinctl {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:119:		pinctrl-0 = <&tert_tdm_clk_active &tert_tdm_ws_active
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:120:			&tert_tdm_din_active &tert_tdm_dout_active>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:121:		pinctrl-1 = <&tert_tdm_clk_sleep &tert_tdm_ws_sleep
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi:122:			&tert_tdm_din_sleep &tert_tdm_dout_sleep>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:120:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:132:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:146:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:158:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:174:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:186:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:202:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:214:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:226:    tert_tdm {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:227:		tert_tdm_clk_sleep: tert_tdm_clk_sleep {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:241:		tert_tdm_clk_active: tert_tdm_clk_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:244:				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:255:		tert_tdm_ws_sleep: tert_tdm_ws_sleep {
+=== ack tert_tdm pinctrl def ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:241:		tert_tdm_clk_active: tert_tdm_clk_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-242-			mux {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-243-				pins = "gpio72";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-244-				function = "mi2s_2";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-245-			};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-246-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-247-			config {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-248-				pins = "gpio72";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-249-				drive-strength = <8>;   /* 8 mA */
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-250-				bias-disable;           /* NO PULL */
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-251-				output-high;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-252-			};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi-253-		};
+--
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi:1629:			tert_tdm_clk_active: tert_tdm_clk_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1630-				mux {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1631-					pins = "gpio133";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1632-					function = "mi2s2_sck";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1633-				};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1634-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1635-				config {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1636-					pins = "gpio133";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1637-					drive-strength = <8>;   /* 8 mA */
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1638-					bias-disable;           /* NO PULL */
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1639-					output-high;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1640-				};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi-1641-			};
+--
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi:263:		tert_tdm_clk_active: tert_tdm_clk_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-264-			mux {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-265-				pins = "gpio9";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-266-				function = "mi2s2_sck";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-267-			};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-268-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-269-			config {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-270-				pins = "gpio9";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-271-				drive-strength = <8>;   /* 8 mA */
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-272-				bias-disable;           /* NO PULL */
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-273-				output-high;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-274-			};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi-275-		};
+=== ack gauguin-sm6350 mi2s spk refs ===
+602:	cs35l41@40 {
+604:		compatible = "cirrus,cs35l41";
+607:		pinctrl-names = "cs35l41_irq_speaker";
+608:		pinctrl-0 = <&cs35l41_int_speaker>;
+624:	cs35l41@41 {
+626:		compatible = "cirrus,cs35l41";
+629:		pinctrl-names = "cs35l41_irq_speaker_rcv";
+630:		pinctrl-0 = <&cs35l41_int_speaker_rcv>;
+=== q6routing RX mixers macro ===
+#include "q6routing.h"
+
+#define DRV_NAME "q6routing-component"
+
+#define Q6ROUTING_RX_MIXERS(id)						\
+	SOC_SINGLE_EXT("MultiMedia1", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA1, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia2", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA2, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia3", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA3, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia4", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA4, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia5", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA5, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia6", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA6, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia7", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA7, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),					\
+	SOC_SINGLE_EXT("MultiMedia8", id,				\
+	MSM_FRONTEND_DAI_MULTIMEDIA8, 1, 0, msm_routing_get_audio_mixer,\
+	msm_routing_put_audio_mixer),
+
+#define Q6ROUTING_RX_DAPM_ROUTE(mix_name, s)	\
+	{ mix_name, "MultiMedia1", "MM_DL1" },	\
+	{ mix_name, "MultiMedia2", "MM_DL2" },	\
+	{ mix_name, "MultiMedia3", "MM_DL3" },	\
+	{ mix_name, "MultiMedia4", "MM_DL4" },	\
+	{ mix_name, "MultiMedia5", "MM_DL5" },	\
+=== done ===

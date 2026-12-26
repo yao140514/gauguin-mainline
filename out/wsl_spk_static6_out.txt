@@ -1,0 +1,356 @@
+=== q6afe-dai.c set_fmt/sd_line/set_tdm ===
+21:	uint32_t sd_line_mask;
+37:static int q6slim_hw_params(struct snd_pcm_substream *substream,
+38:			    struct snd_pcm_hw_params *params,
+67:static int q6hdmi_hw_params(struct snd_pcm_substream *substream,
+68:				struct snd_pcm_hw_params *params,
+95:static int q6afe_usb_hw_params(struct snd_pcm_substream *substream,
+96:			       struct snd_pcm_hw_params *params,
+128:static int q6i2s_hw_params(struct snd_pcm_substream *substream,
+129:			   struct snd_pcm_hw_params *params,
+138:	i2s->sd_line_mask = dai_data->priv[dai->id].sd_line_mask;
+143:static int q6i2s_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+153:static int q6tdm_set_tdm_slot(struct snd_soc_dai *dai,
+268:static int q6tdm_hw_params(struct snd_pcm_substream *substream,
+269:			   struct snd_pcm_hw_params *params,
+357:static int q6dma_hw_params(struct snd_pcm_substream *substream,
+358:			   struct snd_pcm_hw_params *params,
+720:	.hw_params	= q6afe_usb_hw_params,
+738:	.hw_params		= q6hdmi_hw_params,
+746:	.hw_params		= q6i2s_hw_params,
+747:	.set_fmt		= q6i2s_set_fmt,
+749:	.set_sysclk		= q6afe_mi2s_set_sysclk,
+756:	.hw_params		= q6slim_hw_params,
+758:	.set_channel_map	= q6slim_set_channel_map,
+766:	.set_sysclk		= q6afe_mi2s_set_sysclk,
+767:	.set_tdm_slot		= q6tdm_set_tdm_slot,
+768:	.set_channel_map	= q6tdm_set_channel_map,
+769:	.hw_params		= q6tdm_hw_params,
+777:	.set_sysclk		= q6afe_mi2s_set_sysclk,
+778:	.set_channel_map	= q6dma_set_channel_map,
+779:	.hw_params		= q6dma_hw_params,
+1111:			priv->sd_line_mask = 0;
+1114:				priv->sd_line_mask |= BIT(lines[i]);
+=== q6afe-dai.c static funcs list ===
+37:static int q6slim_hw_params(struct snd_pcm_substream *substream,
+67:static int q6hdmi_hw_params(struct snd_pcm_substream *substream,
+95:static int q6afe_usb_hw_params(struct snd_pcm_substream *substream,
+128:static int q6i2s_hw_params(struct snd_pcm_substream *substream,
+143:static int q6i2s_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+153:static int q6tdm_set_tdm_slot(struct snd_soc_dai *dai,
+207:static int q6tdm_set_channel_map(struct snd_soc_dai *dai,
+268:static int q6tdm_hw_params(struct snd_pcm_substream *substream,
+285:static int q6dma_set_channel_map(struct snd_soc_dai *dai,
+357:static int q6dma_hw_params(struct snd_pcm_substream *substream,
+374:static void q6afe_dai_shutdown(struct snd_pcm_substream *substream,
+391:static int q6afe_dai_prepare(struct snd_pcm_substream *substream,
+456:static int q6slim_set_channel_map(struct snd_soc_dai *dai,
+495:static int q6afe_mi2s_set_sysclk(struct snd_soc_dai *dai,
+692:static int msm_dai_q6_dai_probe(struct snd_soc_dai *dai)
+707:static int msm_dai_q6_dai_remove(struct snd_soc_dai *dai)
+1077:static void of_q6afe_parse_dai_data(struct device *dev,
+1162:static int q6afe_dai_dev_probe(struct platform_device *pdev)
+=== q6afe.h q6afe_i2s_cfg ===
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-173-	u8	ch_mapping[AFE_MAX_CHAN_COUNT];
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-174-};
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-175-
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h:176:struct q6afe_i2s_cfg {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-177-	u32	sample_rate;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-178-	u16	bit_width;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-179-	u16	data_format;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-180-	u16	num_channels;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-181-	u32	sd_line_mask;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-182-	int fmt;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-183-};
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-184-
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-185-struct q6afe_tdm_cfg {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-186-	u16	num_channels;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-187-	u32	sample_rate;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-188-	u16	bit_width;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-189-	u16	data_format;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-190-	u16	sync_mode;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-191-	u16	sync_src;
+--
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-238-struct q6afe_port_config {
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-239-	struct q6afe_hdmi_cfg hdmi;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-240-	struct q6afe_slim_cfg slim;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h:241:	struct q6afe_i2s_cfg i2s_cfg;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-242-	struct q6afe_tdm_cfg tdm;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-243-	struct q6afe_cdc_dma_cfg dma_cfg;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-244-	struct q6afe_usb_cfg usb_audio;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-245-};
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-246-
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-247-struct q6afe_port;
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-248-
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-249-struct q6afe_port *q6afe_port_get_from_id(struct device *dev, int id);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-250-int q6afe_port_start(struct q6afe_port *port);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-251-int q6afe_port_stop(struct q6afe_port *port);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-252-void q6afe_port_put(struct q6afe_port *port);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-253-int q6afe_get_port_id(int index);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-254-void q6afe_usb_port_prepare(struct q6afe_port *port,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-255-			    struct q6afe_usb_cfg *cfg);
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-256-void q6afe_hdmi_port_prepare(struct q6afe_port *port,
+/home/yao14/gauguin/linux-7.3.7/sound/soc/qcom/qdsp6/q6afe.h-257-			    struct q6afe_hdmi_cfg *cfg);
+=== routing TERT ===
+71:	{ mix_name, "TERT_MI2S_TX", "TERT_MI2S_TX" },		\
+146:	SOC_SINGLE_EXT("TERT_MI2S_TX", TERTIARY_MI2S_TX,		\
+224:	SOC_SINGLE_EXT("TERT_TDM_TX_0", TERTIARY_TDM_TX_0,		\
+227:	SOC_SINGLE_EXT("TERT_TDM_TX_1", TERTIARY_TDM_TX_1,		\
+230:	SOC_SINGLE_EXT("TERT_TDM_TX_2", TERTIARY_TDM_TX_2,		\
+233:	SOC_SINGLE_EXT("TERT_TDM_TX_3", TERTIARY_TDM_TX_3,		\
+236:	SOC_SINGLE_EXT("TERT_TDM_TX_4", TERTIARY_TDM_TX_4,		\
+239:	SOC_SINGLE_EXT("TERT_TDM_TX_5", TERTIARY_TDM_TX_5,		\
+242:	SOC_SINGLE_EXT("TERT_TDM_TX_6", TERTIARY_TDM_TX_6,		\
+245:	SOC_SINGLE_EXT("TERT_TDM_TX_7", TERTIARY_TDM_TX_7,		\
+576:	Q6ROUTING_RX_MIXERS(TERTIARY_MI2S_RX) };
+648:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_0) };
+651:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_1) };
+654:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_2) };
+657:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_3) };
+660:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_4) };
+663:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_5) };
+666:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_6) };
+669:	Q6ROUTING_RX_MIXERS(TERTIARY_TDM_RX_7) };
+837:	SND_SOC_DAPM_MIXER("TERT_MI2S_RX Audio Mixer", SND_SOC_NOPM, 0, 0,
+=== common.c wcd_jack_setup ===
+407:int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
+408-			    struct snd_soc_jack *jack, bool *jack_setup)
+409-{
+410-	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+411-	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+412-	struct snd_soc_card *card = rtd->card;
+413-	int rval, i;
+414-
+415-	rval = qcom_snd_headset_jack_init(card, jack, jack_setup);
+416-	if (rval)
+417-		return rval;
+418-
+419-	switch (cpu_dai->id) {
+420-	case LPI_MI2S_RX_0:
+421-	case TX_CODEC_DMA_TX_0:
+422-	case TX_CODEC_DMA_TX_1:
+423-	case TX_CODEC_DMA_TX_2:
+424-	case TX_CODEC_DMA_TX_3:
+425-		for_each_rtd_codec_dais(rtd, i, codec_dai) {
+426-			rval = snd_soc_component_set_jack(codec_dai->component,
+427-							  jack, NULL);
+428-			if (rval != 0 && rval != -ENOTSUPP) {
+429-				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
+430-				return rval;
+431-			}
+432-		}
+433-
+434-		break;
+435-	default:
+436-		break;
+437-	}
+438-	return 0;
+439-}
+440-EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
+441-
+442-int qcom_snd_dp_jack_setup(struct snd_soc_pcm_runtime *rtd,
+443-			   struct snd_soc_jack *dp_jack, int dp_pcm_id)
+444-{
+445-	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+446-	struct snd_soc_card *card = rtd->card;
+447-	char jack_name[NAME_SIZE];
+=== ack dts 35l41/spk/cirrus refs ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:90:	cs35l41_int_speaker: cs35l41_int_speaker {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi:103:	cs35l41_int_speaker_rcv: cs35l41_int_speaker_rcv {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:602:	cs35l41@40 {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:604:		compatible = "cirrus,cs35l41";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:607:		pinctrl-names = "cs35l41_irq_speaker";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:608:		pinctrl-0 = <&cs35l41_int_speaker>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:611:		cirrus,temp-warn_threshold = <3>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:612:		cirrus,boost-peak-milliamp = <4000>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:613:		cirrus,boost-ind-nanohenry = <1000>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:614:		cirrus,boost-cap-microfarad = <15>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:615:		cirrus,asp-sdout-hiz = <1>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:616:		cirrus,right-channel-amp;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:617:		cirrus,gpio-config2 {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:618:			cirrus,gpio-src-select = <0x4>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:619:			cirrus,gpio-output-enable;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:624:	cs35l41@41 {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:626:		compatible = "cirrus,cs35l41";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:629:		pinctrl-names = "cs35l41_irq_speaker_rcv";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:630:		pinctrl-0 = <&cs35l41_int_speaker_rcv>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:633:		cirrus,temp-warn_threshold = <3>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/bengal-audio.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-audio-overlay.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-pinctrl.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-arglass.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-audio.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-cdp.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-mtp.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-qrd.dtsi
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-xr.dtsi
+=== ack mi2s2 pinctrl ===
+=== vendor cs35l41 drv head ===
+/*
+ * cs35l41-i2c.c -- CS35l41 I2C driver
+ *
+ * Copyright 2017 Cirrus Logic, Inc.
+ *
+ * Author:	David Rhodes	<david.rhodes@cirrus.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ */
+
+#include <linux/module.h>
+#include <linux/moduleparam.h>
+#include <linux/version.h>
+#include <linux/kernel.h>
+#include <linux/init.h>
+#include <linux/delay.h>
+#include <linux/i2c.h>
+#include <linux/slab.h>
+#include <linux/workqueue.h>
+#include <linux/platform_device.h>
+#include <linux/regulator/consumer.h>
+#include <linux/gpio/consumer.h>
+#include <linux/of_device.h>
+#include <linux/of_gpio.h>
+#include <linux/regmap.h>
+#include <linux/gpio.h>
+
+#include "wm_adsp.h"
+#include "cs35l41.h"
+#include <sound/cs35l41.h>
+
+static struct regmap_config cs35l41_regmap_i2c = {
+	.reg_bits = 32,
+	.val_bits = 32,
+	.reg_stride = 4,
+	.reg_format_endian = REGMAP_ENDIAN_BIG,
+	.val_format_endian = REGMAP_ENDIAN_BIG,
+	.max_register = CS35L41_LASTREG,
+	.reg_defaults = cs35l41_reg,
+	.num_reg_defaults = ARRAY_SIZE(cs35l41_reg),
+	.volatile_reg = cs35l41_volatile_reg,
+	.readable_reg = cs35l41_readable_reg,
+	.precious_reg = cs35l41_precious_reg,
+	.cache_type = REGCACHE_RBTREE,
+};
+
+static const struct i2c_device_id cs35l41_id_i2c[] = {
+	{"cs35l40", 0},
+	{"cs35l41", 0},
+	{}
+};
+
+MODULE_DEVICE_TABLE(i2c, cs35l41_id_i2c);
+
+static int cs35l41_i2c_probe(struct i2c_client *client,
+				const struct i2c_device_id *id)
+{
+	struct cs35l41_private *cs35l41;
+	struct device *dev = &client->dev;
+	struct cs35l41_platform_data *pdata = dev_get_platdata(dev);
+	const struct regmap_config *regmap_config = &cs35l41_regmap_i2c;
+	int ret;
+
+
+	dev_info(dev, "cs35l41 i2c probe start\n");
+
+	cs35l41 = devm_kzalloc(dev, sizeof(struct cs35l41_private), GFP_KERNEL);
+
+	if (cs35l41 == NULL)
+		return -ENOMEM;
+
+	cs35l41->dev = dev;
+	cs35l41->irq = client->irq;
+	cs35l41->bus_spi = false;
+
+	i2c_set_clientdata(client, cs35l41);
+	cs35l41->regmap = devm_regmap_init_i2c(client, regmap_config);
+=== vendor cs35l41 txt ===
+CS35L41 Speaker Amplifier
+
+Required properties:
+
+  - compatible : "cirrus,cs35l41"
+                 "cirrus,cs35l40"
+
+  - reg : the SPI chip select line for the device
+
+  - VA-supply, VP-supply : power supplies for the device,
+    as covered in
+    Documentation/devicetree/bindings/regulator/regulator.txt.
+
+Optional properties:
+  - cirrus,sclk-force-output : Audio serial port SCLK force
+  output control. Forces the SCLK to continue to drive even
+  if no ASP_TXn channels are enabled.
+
+  - cirrus,lrclk-force-output : Audio serial port LRCLK force
+  output control. Forces the LRCLK to continue to drive even
+  if no ASP_TXn channels are enabled.
+
+  - cirrus,right-channel-amp : Boolean to determine which channel
+  the amplifier is to receive the audio data on. If present the
+  amplifier receives data on the right channel of I2S data.
+  If not present the amplifier receives data on the left
+  channel of I2S data
+
+  - cirrus,boost-ctl-millivolt : Boost Voltage Value. Configures the
+  boost converter's output voltage in mV. The range is from 2550 mV to
+  11000 mV with increments of 50 mV.
+  (Default) VP
+
+  Boost hardware configuration:
+
+      These three properties should be used together to specify the external
+      component configuration of the part. See section 4.3.6 of the datasheet
+      for details regarding how these values are used to configure the
+      digital boost converter's control loop.
+
+      - cirrus,boost-peak-milliamp : Boost-converter peak current limit in mA.
+      Configures the peak current by monitoring the current through the boost FET.
+      Range starts at 1600 mA and goes to a maximum of 4500 mA with increments
+      of 50 mA.
+      (Default) 4.50 Amps
+
+      - cirrus,boost-ind-nanohenry : Boost inductor value, expressed in nH. Valid
+      values include 1000, 1200, 1500 and 2200.
+
+      - cirrus,boost-cap-microfarad : Total equivalent boost capacitance on the VBST
+      and VAMP pins, derated at 11 volts DC. The value must be rounded to the
+      nearest integer and expressed in uF.
+
+  - cirrus,amp-gain-zc : Boolean to determine whether to use the amplifier
+  gain-change zero-crossing feature. If the feature is enabled, any
+  user-controlled amplifier gain change will occur on a zero-crossing point.
+  (Default) Disabled
+
+  - cirrus,temp-warn-threshold : Amplifier overtemperature warning threshold.
+  Configures the threshold at which the overtemperature warning condition occurs.
+  When the threshold is met, the ovetemperature warning attenuation is applied
+  and the TEMP_WARN_EINT interrupt status bit is set.
+  If TEMP_WARN_MASK = 0, INTb is asserted.
+
+  0 = 105C
+  1 = 115C
+  2 = 125C (Default)
+  3 = 135C
+
+  - cirrus,noise-gate-enable : DSP Noise Gate feature. If present, noise
+  gate feature will be enabled.
+
+  - cirrus,noise-gate-threshold : Threshold of audio signal input which the
+  noise gate considers the input audio to be at a low enough level to be
+  valid to enter a noise gating state of operation.
+
+  0 = -66 dBFS
+  1 = -72 dBFS
+  2 = -78 dBFS
+  3 = -84 dBFS (default)
+=== audio_platform_info cs35 refs ===
+92:        <usecase name="USECASE_AUDIO_SPKR_CALIB_RX" type="out" id="30"/>
+93:        <usecase name="USECASE_AUDIO_SPKR_CALIB_TX" type="in" id="33"/>
+114:        <param key="spkr_1_tz_name" value="wsatz.13"/>
+115:        <param key="spkr_2_tz_name" value="wsatz.14"/>
+=== done ===

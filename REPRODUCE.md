@@ -19,7 +19,8 @@
 
 大文件在 **GitHub Releases**（见页面底部链接）：
 - `linux-7.3.7-gauguin-src.tar.gz` — 完整内核源码树（已打全部补丁、含 `.config`）
-- `gauguin-rootfs-20261226.img.gz` — 设备 rootfs 镜像（Ubuntu 24.04 + Phosh + 已装驱动/服务/浏览器）
+- `gauguin-rootfs-20261226.img.xz` — 设备 rootfs 镜像（ext4 6000 MiB，label=userdata；xz 压缩 1,698,876,188 字节，
+  sha256 `4b7e4c842468b0915f4bf315dbc43db8d7bbd27457ed82709e0651dd8d11afe2`；Ubuntu 24.04 + Phosh + 已装驱动/服务/浏览器）
 
 ---
 
@@ -72,18 +73,27 @@ dd if=boot.img of=/dev/disk/by-partlabel/boot bs=4M   # /dev/sde55
 ### 3.2 rootfs（userdata）
 
 ```bash
-# 解压 release 的 rootfs 镜像（约 5 GiB 文件系统）
-gzip -dc gauguin-rootfs-20261226.img.gz | sudo dd of=/dev/sda35 bs=4M      # /dev/disk/by-partlabel/userdata
-# 首次开机后建议（本镜像已扩到 106G 则无需）：
-resize2fs /dev/sda35
+# 解压 release 的 rootfs 镜像（xz 解压后为 6000 MiB 的 ext4 镜像，label=userdata）
+xz -dc gauguin-rootfs-20261226.img.xz | sudo dd of=/dev/sda35 bs=4M      # /dev/disk/by-partlabel/userdata
+# 首次开机后把文件系统扩满整个分区（原分区 106G，镜像内约 1 GiB 空闲）：
+sudo resize2fs /dev/sda35
 ```
 
 rootfs 镜像说明：
 - 基于 Ubuntu 24.04 arm64 + Phosh（gauguin 用户自动登录图形界面）
-- **密码已清除**：`root` 与 `gauguin` 为空密码，WiFi 配置 / SSH authorized_keys / shell 历史已清空；
-  首次启动后请尽快 `passwd` 设置自己的密码
+- **密码已清除**：`root` 与 `gauguin` 为空密码（本地控制台/自动登录可用；sshd 保持 `PermitEmptyPasswords no`，
+  需要 SSH 时请先在设备控制台 `passwd` 设置密码）
+- **WiFi / 密钥已清空**：`/etc/netplan`、`/etc/NetworkManager/system-connections`、SSH `authorized_keys`、
+  shell 历史均不在镜像中，首次启动请手动重新连接 WiFi
+- 文件系统：ext4 64bit，label `userdata`，UUID `33a5f299-b335-46c9-8b87-b0f6240f8354`（与原分区一致）；
+  镜像 6000 MiB（e2fsck -fn 通过，已用约 4.8 GiB），xz 压缩包 1,698,876,188 字节，
+  sha256 `4b7e4c842468b0915f4bf315dbc43db8d7bbd27457ed82709e0651dd8d11afe2`
 - 已内置：扬声器 CS35L41 路由（systemd + PipeWire sink）、ModemManager 补丁 + GNSS 守护、
-  传感器与 Phosh 启动防呆、wdt-feed 常开喂狗、Thorium 浏览器（/opt/thorium）
+  传感器与 Phosh 启动防呆、wdt-feed 常开喂狗（已 `chattr +i` 锁定防回退）、Thorium 浏览器（/opt/thorium）、
+  Firefox 162.0.1、设备上的用户文件（/home/gauguin/Downloads 等）
+- 备注：`/usr/lib/firefox/libxul.so` 取自同版本 `firefox 162.0.1~build1` deb
+  （sha256 `14bb19f29eb147157b56185349e79f5ab88515b1fb30bc0d04deb9aaebd7d74e`）——
+  直接读设备上该文件会触发系统卡死（tar / rsync 多次复现），因此从 deb 提取
 
 ---
 
@@ -118,6 +128,6 @@ spk-play /tmp/t440.wav  （或 aplay -D plughw:0,0 xxx.wav）
 
 ## 6. 日志/取证
 
-- `CONVERSATION_LOG.md`：完整工作过程（续1 … 续53，含每步命令与结果）
+- `CONVERSATION_LOG.md`：完整工作过程（续1 … 续57，含每步命令与结果）
 - `TX_VOICE_RESEARCH_LOG.md`：麦克风/通话调研；`CAMERA_RESEARCH_LOG.md`：摄像头调研
 - `out/*_out.txt`：各次内核调试的原始 dmesg/寄存器快照

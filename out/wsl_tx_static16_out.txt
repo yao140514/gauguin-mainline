@@ -1,0 +1,29 @@
+=== vendor swrm headers ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swrm_registers.h
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swr-mstr-ctrl.c
+H=/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swrm_registers.h
+C=/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swr-mstr-ctrl.c
+=== 0x1100 / HCTRL in header ===
+199:#define SWRM_DP_PORT_HCTRL_BANK(n, m)	(SWRM_BASE_ADDRESS + \
+=== vendor HCTRL writes in ctrl ===
+47:#define SWR_HSTART_MIN_VAL 0x0
+697:		swrm->mport_cfg[i].hstart = config[i].hstart;
+698:		swrm->mport_cfg[i].hstop = config[i].hstop;
+1328:			if (mport->hstart != SWR_INVALID_PARAM
+1329:				&& mport->hstop != SWR_INVALID_PARAM) {
+1330:				hparams = (mport->hstart << 4) | mport->hstop;
+1402:		if (mport->hstart != SWR_INVALID_PARAM
+1403:				&& mport->hstop != SWR_INVALID_PARAM) {
+1404:			reg[len] = SWRM_DP_PORT_HCTRL_BANK(i + 1, bank);
+1405:			hparams = (mport->hstop << 4) | mport->hstart;
+1408:			reg[len] = SWRM_DP_PORT_HCTRL_BANK(i + 1, bank);
+1409:			hparams = (SWR_HSTOP_MAX_VAL << 4) | SWR_HSTART_MIN_VAL;
+=== vendor bit9 / read_en_valid ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swr-mstr-ctrl.c:1944:		case SWRM_INTERRUPT_STATUS_READ_EN_RD_VALID_MISMATCH:
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swr-mstr-ctrl.c:1947:				~SWRM_INTERRUPT_STATUS_READ_EN_RD_VALID_MISMATCH;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swr-mstr-ctrl.c:2155:		case SWRM_INTERRUPT_STATUS_READ_EN_RD_VALID_MISMATCH:
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swr-mstr-ctrl.c:2160:				~SWRM_INTERRUPT_STATUS_READ_EN_RD_VALID_MISMATCH;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swrm_registers.h:44:#define SWRM_INTERRUPT_STATUS_READ_EN_RD_VALID_MISMATCH		0x200
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swrm_registers.h:90:#define SWRM_INTERRUPT_MASK_READ_EN_RD_VALID_MISMATCH_BMSK	0x200
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/techpack/audio/soc/swrm_registers.h:91:#define SWRM_INTERRUPT_MASK_READ_EN_RD_VALID_MISMATCH_SHFT	0x9
+=== done ===

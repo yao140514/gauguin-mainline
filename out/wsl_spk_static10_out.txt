@@ -1,0 +1,278 @@
+=== build-gauguin.sh rest ===
+        "\thelp\n"
+        "\t  Say Y here if you want to enable support for the Novatek NT36672C\n"
+        "\t  panel as found in Xiaomi Redmi Note 9 Pro 5G (gauguin, CSOT variant).\n"
+        "\t  The panel has a resolution of 1080x2400 and uses DSC compression.\n"
+        "\n"
+    )
+    s = s[:j + 1] + block + s[j + 1:]
+    p.write_text(s)
+PY
+fi
+
+# ---------- 2.6 面板唤醒诊断/时序（DPMS 开屏后黑屏定位） ----------
+log "2.6/6 面板唤醒补丁"
+python3 "$PATCH/patch_panel_wake.py" "$PANEL"
+grep -q "gauguin panel wake debug" "$PANEL" || { echo "!! 面板唤醒补丁失败"; exit 1; }
+python3 "$PATCH/patch_panel_reset.py" "$PANEL"
+grep -q "gauguin panel reset timing" "$PANEL" || { echo "!! 面板复位补丁失败"; exit 1; }
+python3 "$PATCH/patch_panel_sleepout.py" "$PANEL"
+grep -q "gauguin panel sleep-out first" "$PANEL" || { echo "!! 面板 sleep-out 补丁失败"; exit 1; }
+python3 "$PATCH/patch_panel_gpio_log.py" "$PANEL"
+grep -q "gauguin panel reset gpio log" "$PANEL" || { echo "!! 面板 GPIO 日志补丁失败"; exit 1; }
+python3 "$PATCH/patch_panel_keep_vddio.py" "$PANEL"
+grep -q "gauguin panel keep vddio" "$PANEL" || { echo "!! 面板保电补丁失败"; exit 1; }
+python3 "$PATCH/patch_panel_touch_notify.py" "$PANEL"
+grep -q "gauguin panel touch notify" "$PANEL" || { echo "!! 面板触摸通知补丁失败"; exit 1; }
+# DTS 实际 compatible 是 tianma,nt36672c，运行中的是这颗驱动
+PANEL_TM="drivers/gpu/drm/panel/panel-tianma-nt36672c.c"
+if [ -f "$PANEL_TM" ]; then
+    python3 "$PATCH/patch_panel_wake.py" "$PANEL_TM"
+    grep -q "gauguin panel wake debug" "$PANEL_TM" || { echo "!! 天马面板唤醒补丁失败"; exit 1; }
+    python3 "$PATCH/patch_panel_reset.py" "$PANEL_TM"
+    grep -q "gauguin panel reset timing" "$PANEL_TM" || { echo "!! 天马面板复位补丁失败"; exit 1; }
+    python3 "$PATCH/patch_panel_sleepout.py" "$PANEL_TM"
+    grep -q "gauguin panel sleep-out first" "$PANEL_TM" || { echo "!! 天马面板 sleep-out 补丁失败"; exit 1; }
+    python3 "$PATCH/patch_panel_gpio_log.py" "$PANEL_TM"
+    grep -q "gauguin panel reset gpio log" "$PANEL_TM" || { echo "!! 天马面板 GPIO 日志补丁失败"; exit 1; }
+    python3 "$PATCH/patch_panel_keep_vddio.py" "$PANEL_TM"
+    grep -q "gauguin panel keep vddio" "$PANEL_TM" || { echo "!! 天马面板保电补丁失败"; exit 1; }
+    python3 "$PATCH/patch_panel_touch_notify.py" "$PANEL_TM"
+    grep -q "gauguin panel touch notify" "$PANEL_TM" || { echo "!! 天马面板触摸通知补丁失败"; exit 1; }
+fi
+DSI_MGR="drivers/gpu/drm/msm/dsi/dsi_manager.c"
+python3 "$PATCH/patch_dsi_keep_on.py" "$DSI_MGR"
+grep -q "gauguin dsi keep on" "$DSI_MGR" || { echo "!! DSI 保活补丁失败"; exit 1; }
+DSI_PHY="drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c"
+python3 "$PATCH/patch_dsi_clock_trace.py" "$DSI_PHY"
+grep -q "gauguin dsi clock trace" "$DSI_PHY" || { echo "!! DSI 时钟日志补丁失败"; exit 1; }
+
+# ---------- 3. lagoon DSI PLL 修复（内核 .c 补丁，升级版本后自动重放） ----------
+log "2.5/6 lagoon DSI PLL 补丁"
+PHY10NM="$SRC/drivers/gpu/drm/msm/dsi/phy/dsi_phy_10nm.c"
+if ! grep -q "dsi_pll_lagoon_init_val" "$PHY10NM"; then
+    cp "$PHY10NM" "$PHY10NM.bak"
+    python3 "$PATCH/patch_lagoon_pll.py" "$PHY10NM"
+    grep -q "dsi_pll_lagoon_init_val" "$PHY10NM" || { echo "!! lagoon PLL 补丁失败"; exit 1; }
+else
+    log "lagoon PLL 补丁已在位"
+fi
+python3 "$PATCH/patch_lagoon_pll_v2.py" "$PHY10NM"
+grep -q "gauguin PLL reset-release rewrite" "$PHY10NM" || { echo "!! lagoon PLL v2 补丁失败"; exit 1; }
+
+# ---------- 2.7 触摸（Novatek NT36672C SPI）----------
+log "2.7/6 集成触摸驱动"
+cp "$PATCH/novatek-nt36672c-spi.c" drivers/input/touchscreen/novatek-nt36672c-spi.c
+FWBIN="${FWBIN:-$PATCH/firmware/novatek_nt36672c_j17_fw01.bin}"
+log "触摸固件: $(basename "$FWBIN")"
+python3 "$PATCH/gen_fw_header.py" "$FWBIN" \
+    drivers/input/touchscreen/nvt-fw-gauguin.h || { echo "!! 固件头生成失败"; exit 1; }
+python3 "$PATCH/apply_touch.py" . || { echo "!! 触摸集成失败"; exit 1; }
+python3 "$PATCH/patch_touch_resume.py" drivers/input/touchscreen/novatek-nt36672c-spi.c
+grep -q "gauguin touch resume" drivers/input/touchscreen/novatek-nt36672c-spi.c || { echo "!! 触摸唤醒补丁失败"; exit 1; }
+
+# ---------- 2.8 AW8624 触觉（i2c10@0x5a）----------
+log "2.8/6 集成 AW8624 触觉"
+python3 "$PATCH/patch_aw8624_dts.py" "$DTS"
+grep -q "awinic,aw8624_haptic" "$DTS" || { echo "!! AW8624 DTS 补丁失败"; exit 1; }
+python3 "$PATCH/patch_qupv3_i2c_dts.py" "$DTS"
+grep -q "&qupv3_id_1 {" "$DTS" || { echo "!! qupv3_id_1 启用失败"; exit 1; }
+
+# ---------- 2.9 PM7250B 充电 / OTG（i2c10 之外的 SPMI 器件）----------
+log "2.9/6 集成 PM7250B 充电/OTG"
+python3 "$PATCH/patch_charger_dts.py" "$DTS"
+grep -q "gauguin pm7250b otg v5" "$DTS" || { echo "!! PM7250B OTG DTS 补丁失败"; exit 1; }
+
+# ---------- 2.10 microSD 卡槽 ----------
+log "2.10/6 启用 microSD（sdhc_2）"
+python3 "$PATCH/patch_sdcard_dts.py" "$DTS"
+grep -q "gauguin sdhc2 microsd v1" "$DTS" || { echo "!! SD 卡 DTS 补丁失败"; exit 1; }
+
+# ---------- 2.11 USB 双角色（host/peripheral 运行时切换）----------
+log "2.11/6 USB 双角色"
+python3 "$PATCH/patch_usb_host_dts.py" "$DTS"
+grep -q "gauguin usb dual role v1" "$DTS" || { echo "!! USB 双角色 DTS 补丁失败"; exit 1; }
+
+# ---------- 2.12 IPA（移动网络数据通路）----------
+log "2.12/6 启用 IPA"
+python3 "$PATCH/patch_ipa_dts.py" "$DTS"
+grep -q "gauguin ipa modem v1" "$DTS" || { echo "!! IPA DTS 补丁失败"; exit 1; }
+
+# ---------- 2.13 电池（PM7250B ADC VBAT + power_supply）----------
+log "2.13/6 电池电压采样 + 电量上报"
+python3 "$PATCH/patch_battery_dts.py" "$DTS"
+grep -q "gauguin battery psy v2" "$DTS" || { echo "!! 电池 DTS 补丁失败"; exit 1; }
+cp "$PATCH/gauguin_battery.c" drivers/power/supply/gauguin_battery.c
+python3 - <<'PY'
+import pathlib
+p = pathlib.Path("drivers/power/supply/Kconfig")
+s = p.read_text()
+if "BATTERY_GAUGUIN" not in s:
+    anchor = "config BATTERY_GOLDFISH"
+    i = s.index(anchor)
+    block = (
+        "config BATTERY_GAUGUIN\n"
+        "\ttristate \"Xiaomi gauguin (SM7225) battery via PM7250B ADC\"\n"
+        "\tdepends on IIO\n"
+        "\thelp\n"
+        "\t  Say Y to expose battery voltage/capacity from the PM7250B\n"
+        "\t  VBAT_SNS ADC channel on Xiaomi Redmi Note 9 Pro 5G (gauguin).\n"
+        "\n"
+    )
+    s = s[:i] + block + s[i:]
+=== scripts dir ===
+total 264
+drwxr-xr-x  3 yao14 yao14  4096 Dec 19 13:28 .
+drwxr-xr-x 45 yao14 yao14  4096 Dec 20 08:04 ..
+drwxr-xr-x  2 yao14 yao14  4096 Dec  5 07:38 __pycache__
+-rwxr-xr-x  1 yao14 yao14 19184 Dec 19 13:28 build-gauguin.sh
+-rwxr-xr-x  1 yao14 yao14  9630 Dec 12 20:49 build-gauguin.sh.bak-apps
+-rwxr-xr-x  1 yao14 yao14 12617 Dec 13 08:23 build-gauguin.sh.bak-aw8624
+-rwxr-xr-x  1 yao14 yao14 16225 Dec 13 10:52 build-gauguin.sh.bak-battpsy
+-rwxr-xr-x  1 yao14 yao14 17976 Dec 18 20:34 build-gauguin.sh.bak-codec
+-rwxr-xr-x  1 yao14 yao14 19061 Dec 19 08:06 build-gauguin.sh.bak-fastrpc-20261219-080634
+-rwxr-xr-x  1 yao14 yao14 13111 Dec 13 08:39 build-gauguin.sh.bak-fw
+-rwxr-xr-x  1 yao14 yao14  6794 Dec 12 14:54 build-gauguin.sh.bak-gpu
+-rwxr-xr-x  1 yao14 yao14 12382 Dec 13 07:28 build-gauguin.sh.bak-keepon
+-rwxr-xr-x  1 yao14 yao14 19102 Dec 19 08:06 build-gauguin.sh.bak-nfc
+-rwxr-xr-x  1 yao14 yao14  9371 Dec 12 20:47 build-gauguin.sh.bak-panel
+-rwxr-xr-x  1 yao14 yao14  9119 Dec 12 16:55 build-gauguin.sh.bak-pdmapper
+-rwxr-xr-x  1 yao14 yao14 17279 Dec 18 20:02 build-gauguin.sh.bak-sound
+-rwxr-xr-x  1 yao14 yao14 17976 Dec 18 20:05 build-gauguin.sh.bak-sound2
+-rwxr-xr-x  1 yao14 yao14 18614 Dec 19 07:55 build-gauguin.sh.bak-volkeys
+-rwxr-xr-x  1 yao14 yao14  3469 Dec  5 07:38 mkbootimg.py
+=== patches dir recent ===
+total 1332
+-rwxr-xr-x 1 yao14 yao14   6222 Dec 19 18:12 initramfs-init
+-rwxr-xr-x 1 yao14 yao14   2028 Dec 19 07:55 patch_volume_keys.py
+-rwxr-xr-x 1 yao14 yao14    868 Dec 18 20:39 patch_sound_codec_fix.py
+-rwxr-xr-x 1 yao14 yao14   6950 Dec 18 20:34 patch_sound_codec_dts.py
+-rwxr-xr-x 1 yao14 yao14   2149 Dec 18 20:05 patch_sound_dts.py
+-rwxr-xr-x 1 yao14 yao14    698 Dec 18 20:02 patch_sound_machine.py
+-rwxr-xr-x 1 yao14 yao14   5674 Dec 13 10:53 gauguin_battery.c
+-rwxr-xr-x 1 yao14 yao14   3670 Dec 13 10:52 patch_battery_dts.py
+-rwxr-xr-x 1 yao14 yao14   2054 Dec 13 10:52 patch_battery_dts.py.bak-battpsy
+-rwxr-xr-x 1 yao14 yao14    905 Dec 13 10:42 patch_ipa_dts.py
+-rwxr-xr-x 1 yao14 yao14   1338 Dec 13 10:21 patch_usb_host_dts.py
+-rwxr-xr-x 1 yao14 yao14    955 Dec 13 10:15 patch_sdcard_dts.py
+-rwxr-xr-x 1 yao14 yao14   1844 Dec 13 10:03 patch_charger_dts.py
+-rw-r--r-- 1 yao14 yao14  13935 Dec 13 09:58 sm7225-xiaomi-gauguin.dts
+-rwxr-xr-x 1 yao14 yao14   1576 Dec 13 09:55 patch_memory_dts.py
+-rw-r--r-- 1 yao14 yao14  10343 Dec 13 09:55 sm7225-xiaomi-gauguin.dts.bak-pre-memory
+-rwxr-xr-x 1 yao14 yao14   5284 Dec 13 09:28 patch_touch_resume.py
+-rwxr-xr-x 1 yao14 yao14    809 Dec 13 08:50 patch_qupv3_i2c_dts.py
+drwxr-xr-x 3 yao14 yao14   4096 Dec 13 08:38 firmware
+-rwxr-xr-x 1 yao14 yao14   1525 Dec 13 08:22 patch_aw8624_dts.py
+-rwxr-xr-x 1 yao14 yao14  12189 Dec 13 08:12 patch_aw8624_port.py
+drwxr-xr-x 2 yao14 yao14   4096 Dec 13 08:10 aw8624
+-rwxr-xr-x 1 yao14 yao14   1988 Dec 13 07:39 patch_panel_touch_notify.py
+-rwxr-xr-x 1 yao14 yao14   1217 Dec 13 07:33 patch_panel_keep_vddio.py
+-rwxr-xr-x 1 yao14 yao14   2195 Dec 13 07:28 patch_dsi_keep_on.py
+-rwxr-xr-x 1 yao14 yao14   2220 Dec 12 21:23 patch_panel_noop_dpms.py
+-rwxr-xr-x 1 yao14 yao14   3163 Dec 12 21:18 patch_panel_keepalive.py
+-rwxr-xr-x 1 yao14 yao14   1107 Dec 12 21:15 patch_panel_gpio_log.py
+-rwxr-xr-x 1 yao14 yao14   2140 Dec 12 21:15 patch_dsi_clock_trace.py
+=== i2c7 pinctrl in sm6350 ===
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1045-				clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1046-				pinctrl-names = "default";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi:1047:				pinctrl-0 = <&qup_i2c7_default>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1048-				interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1049-				dmas = <&gpi_dma1 0 1 QCOM_GPI_I2C>,
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1050-				       <&gpi_dma1 1 1 QCOM_GPI_I2C>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1051-				dma-names = "tx", "rx";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1052-				#address-cells = <1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1053-				#size-cells = <0>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1054-				interconnects = <&clk_virt MASTER_QUP_CORE_1 0 &clk_virt SLAVE_QUP_CORE_1 0>,
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1055-						<&gem_noc MASTER_AMPSS_M0 0 &config_noc SLAVE_QUP_1 0>,
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1056-						<&aggre2_noc MASTER_QUP_1 0 &clk_virt SLAVE_EBI_CH0 0>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1057-				interconnect-names = "qup-core", "qup-config", "qup-memory";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1058-				status = "disabled";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1059-			};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1060-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1061-			i2c8: i2c@988000 {
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2804-			};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2805-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi:2806:			qup_i2c7_default: qup-i2c7-default-state {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2807-				pins = "gpio27", "gpio28";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2808-				function = "qup11";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2809-				drive-strength = <2>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2810-				bias-pull-up;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2811-			};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2812-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2813-			qup_i2c8_default: qup-i2c8-default-state {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2814-				pins = "gpio19", "gpio20";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2815-				function = "qup12";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2816-				drive-strength = <2>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2817-				bias-pull-up;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2818-			};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2819-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2820-			qup_i2c10_default: qup-i2c10-default-state {
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1045-				clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1046-				pinctrl-names = "default";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi:1047:				pinctrl-0 = <&qup_i2c7_default>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1048-				interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1049-				dmas = <&gpi_dma1 0 1 QCOM_GPI_I2C>,
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1050-				       <&gpi_dma1 1 1 QCOM_GPI_I2C>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1051-				dma-names = "tx", "rx";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1052-				#address-cells = <1>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1053-				#size-cells = <0>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1054-				interconnects = <&clk_virt MASTER_QUP_CORE_1 0 &clk_virt SLAVE_QUP_CORE_1 0>,
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1055-						<&gem_noc MASTER_AMPSS_M0 0 &config_noc SLAVE_QUP_1 0>,
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1056-						<&aggre2_noc MASTER_QUP_1 0 &clk_virt SLAVE_EBI_CH0 0>;
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1057-				interconnect-names = "qup-core", "qup-config", "qup-memory";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1058-				status = "disabled";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1059-			};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1060-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-1061-			i2c8: i2c@988000 {
+--
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2804-			};
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2805-
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi:2806:			qup_i2c7_default: qup-i2c7-default-state {
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2807-				pins = "gpio27", "gpio28";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2808-				function = "qup11";
+/home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi-2809-				drive-strength = <2>;
+=== sm6350 sm6350 pinctrl file? ===
+1041:			i2c7: i2c@984000 {
+1047:				pinctrl-0 = <&qup_i2c7_default>;
+2806:			qup_i2c7_default: qup-i2c7-default-state {
+1047:				pinctrl-0 = <&qup_i2c7_default>;
+2806:			qup_i2c7_default: qup-i2c7-default-state {
+=== vendor i2c7 pin refs ===
+=== sm7225 dts tail (i2c10/aw8624 region) ===
+448-/* AW8624 触觉：i2c10@0x5a，reset=gpio49，irq=gpio53
+449- * 参数取自下游 gauguin-sm6350.dtsi（仅驱动实际解析的标量）
+450- */
+451:&i2c10 {
+452-	status = "okay";
+453-	clock-frequency = <400000>;
+454-
+455-	haptics@5a {
+456-		compatible = "awinic,aw8624_haptic";
+457-		reg = <0x5a>;
+458-
+459-		reset-gpios = <&tlmm 49 GPIO_ACTIVE_HIGH>;
+460-		irq-gpios = <&tlmm 53 GPIO_ACTIVE_HIGH>;
+461-
+462-		vib_f0_pre = <2050>;
+463-		vib_f0_cali_percen = <7>;
+464-		vib_cont_drv_lev = <106>;
+465-		vib_cont_drv_lvl_ov = <155>;
+466-		vib_cont_td = <0xf06c>;
+467-		vib_cont_zc_thr = <0x08f8>;
+468-		vib_cont_num_brk = <3>;
+469-		vib_f0_coeff = <260>;
+470-		vib_f0_trace_parameter = <9 5 1 15>;
+471-		vib_bemf_config = <0 8 3 0xf8>;
+472-		vib_tset = <0x11>;
+473-		vib_r_spare = <0x68>;
+474-		vib_effect_id_boundary = <10>;
+475-		vib_gain_flag = <1>;
+476-		vib_effect_max = <170>;
+=== .config diff to saved? ===
+-rw-r--r-- 1 yao14 yao14 223264 Dec 19 20:28 /home/yao14/gauguin/linux-7.3.7/.config
+-rw-r--r-- 1 yao14 yao14  48971 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/arch/arm64/configs/defconfig
+-rw-r--r-- 1 yao14 yao14    614 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/arch/arm64/configs/hardening.config
+-rw-r--r-- 1 yao14 yao14   1866 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/arch/arm64/configs/virt.config
+=== done ===

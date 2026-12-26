@@ -1,0 +1,213 @@
+=== dts mtime/size ===
+-rw-r--r-- 1 yao14 yao14 90392 Dec 12 13:10 /home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm6350.dtsi
+-rw-r--r-- 1 yao14 yao14 24902 Dec 19 20:28 /home/yao14/gauguin/linux-7.3.7/arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts
+=== dts sound section ===
+14:#include <dt-bindings/sound/qcom,q6asm.h>
+660:/* gauguin sound card v1: q6dsp 声音卡（MultiMedia1 + USB offload），
+663:&sound {
+667:	audio-routing = "IN1_HPHL", "HPHL_OUT",
+680:			sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA1>;
+688:			sound-dai = <&q6usbdai USB_RX>;
+692:			sound-dai = <&q6afedai USB_RX>;
+696:			sound-dai = <&q6routing>;
+701:/* gauguin sound card v2: q6asm 前端 DAI 子节点（MultiMedia1-3） */
+751:/* gauguin sound codec v3: 内部音频——WCD9375 codec + LPASS va/rx/tx 宏 + SWR1/SWR2
+754:&lpass_tlmm {
+755:	rx_swr_active: rx-swr-active-state {
+758:			function = "swr_rx_clk";
+764:			function = "swr_rx_data";
+770:	tx_swr_active: tx-swr-active-state {
+773:			function = "swr_tx_clk";
+779:			function = "swr_tx_data";
+787:	wcd_default: wcd-reset-state {
+795:		compatible = "qcom,sm8250-lpass-va-macro";
+803:		#sound-dai-cells = <1>;
+807:		compatible = "qcom,sm8250-lpass-rx-macro";
+810:		pinctrl-0 = <&rx_swr_active>;
+819:		#sound-dai-cells = <1>;
+823:		compatible = "qcom,sm8250-lpass-tx-macro";
+826:		pinctrl-0 = <&tx_swr_active>;
+835:		#sound-dai-cells = <1>;
+838:	swr1: soundwire@3210000 {
+839:		compatible = "qcom,soundwire-v1.5.1";
+856:		#sound-dai-cells = <1>;
+861:		wcd937x_rx: codec@0,4 {
+869:	swr2: soundwire@3230000 {
+870:		compatible = "qcom,soundwire-v1.5.1";
+887:		#sound-dai-cells = <1>;
+892:		wcd937x_tx: codec@0,3 {
+902:	wcd9370: audio-codec-0 {
+903:		compatible = "qcom,wcd9375-codec";
+905:		pinctrl-0 = <&wcd_default>;
+915:		qcom,rx-device = <&wcd937x_rx>;
+916:		qcom,tx-device = <&wcd937x_tx>;
+917:		#sound-dai-cells = <1>;
+921:&sound {
+922:	wcd-playback-dai-link {
+926:			sound-dai = <&wcd9370 0>, <&swr1 0>, <&rxmacro 0>;
+930:			sound-dai = <&q6afedai RX_CODEC_DMA_RX_0>;
+934:			sound-dai = <&q6routing>;
+938:	wcd-capture-dai-link {
+942:			sound-dai = <&wcd9370 1>, <&swr2 1>, <&txmacro 0>;
+946:			sound-dai = <&q6afedai TX_CODEC_DMA_TX_3>;
+950:			sound-dai = <&q6routing>;
+955:/* gauguin sound codec v4: 补 va dmic 采样率 + wcd937x MBHC 阈值 */
+960:&wcd9370 {
+=== sm6350.dtsi lpass/audio refs ===
+24:#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+1380:				label = "lpass";
+1385:					qcom,glink-channels = "apr_audio_svc";
+1393:						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+1399:						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+1417:							qcom,usb-audio-intr-idx = /bits/ 16 <2>;
+1424:						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+1438:						qcom,protection-domain = "avs/audio", "msm/adsp/audio_pd";
+1477:		lpass_tlmm: pinctrl@33c0000 {
+1478:			compatible = "qcom,sm6350-lpass-lpi-pinctrl";
+1483:			gpio-ranges = <&lpass_tlmm 0 0 15>;
+1488:				      "audio";
+1490:			i2s1_active: i2s1-active-state {
+1493:					function = "i2s1_clk";
+1501:					function = "i2s1_ws";
+1509:					function = "i2s1_data";
+1516:			i2s1_sleep: i2s1-sleep-state {
+1519:					function = "i2s1_clk";
+1527:					function = "i2s1_ws";
+1535:					function = "i2s1_data";
+3193:		audio-thermal {
+3197:				audio-crit {
+=== cs35l41 driver files ===
+-rw-r--r-- 1 yao14 yao14  2417 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/cs35l41-i2c.c
+-rw-r--r-- 1 yao14 yao14 50464 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/cs35l41-lib.c
+-rw-r--r-- 1 yao14 yao14  2472 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/cs35l41-spi.c
+-rw-r--r-- 1 yao14 yao14 42820 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/cs35l41.c
+-rw-r--r-- 1 yao14 yao14  1091 Nov 30 19:56 /home/yao14/gauguin/linux-7.3.7/sound/soc/codecs/cs35l41.h
+=== config cs35l41 ===
+1702:CONFIG_REGMAP_SOUNDWIRE=y
+2930:CONFIG_PINCTRL_LPASS_LPI=y
+2931:# CONFIG_PINCTRL_MILOS_LPASS_LPI is not set
+2932:# CONFIG_PINCTRL_SC7280_LPASS_LPI is not set
+2933:# CONFIG_PINCTRL_SDM660_LPASS_LPI is not set
+2934:# CONFIG_PINCTRL_SM4250_LPASS_LPI is not set
+2935:# CONFIG_PINCTRL_SDM670_LPASS_LPI is not set
+2936:# CONFIG_PINCTRL_SM6115_LPASS_LPI is not set
+2937:CONFIG_PINCTRL_SM6350_LPASS_LPI=y
+2938:# CONFIG_PINCTRL_SM8250_LPASS_LPI is not set
+2939:# CONFIG_PINCTRL_SM8450_LPASS_LPI is not set
+2940:# CONFIG_PINCTRL_SC8280XP_LPASS_LPI is not set
+2941:# CONFIG_PINCTRL_SM8550_LPASS_LPI is not set
+2942:# CONFIG_PINCTRL_SM8650_LPASS_LPI is not set
+4501:CONFIG_SND_SOC_QDSP6_APM_LPASS_DAI=y
+4503:CONFIG_SND_SOC_QDSP6_PRM_LPASS_CLOCKS=y
+4601:# CONFIG_SND_SOC_CS35L41_SPI is not set
+4602:# CONFIG_SND_SOC_CS35L41_I2C is not set
+4809:CONFIG_SND_SOC_LPASS_MACRO_COMMON=y
+4810:# CONFIG_SND_SOC_LPASS_WSA_MACRO is not set
+4811:CONFIG_SND_SOC_LPASS_VA_MACRO=y
+4812:CONFIG_SND_SOC_LPASS_RX_MACRO=y
+4813:CONFIG_SND_SOC_LPASS_TX_MACRO=y
+5806:# CONFIG_SC_LPASSCC_7280 is not set
+5807:# CONFIG_SC_LPASSCC_8280XP is not set
+5808:# CONFIG_SC_LPASS_CORECC_7180 is not set
+5809:# CONFIG_SC_LPASS_CORECC_7280 is not set
+5824:# CONFIG_SDM_LPASSCC_845 is not set
+5864:# CONFIG_SM_LPASSCC_6115 is not set
+5879:CONFIG_CLK_GFM_LPASS_SM8250=m
+=== build script ===
+#!/usr/bin/env bash
+# =============================================================
+# Xiaomi Redmi Note 9 Pro 5G (gauguin / SM7225) 主线内核一键构建
+#
+# 用法:
+#   bash build-gauguin.sh              # 默认构建 7.3.7
+#   bash build-gauguin.sh 7.3.8        # 升级到新版本时只改这个参数
+#
+# 依赖: gcc-aarch64-linux-gnu bison flex bc libssl-dev libelf-dev \
+#       cpio python3 curl
+# 产物: out/Image  out/sm7225-xiaomi-gauguin.dtb  out/initramfs.cpio.gz  out/boot.img
+# =============================================================
+set -euo pipefail
+
+VER="${1:-7.3.7}"
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SRC="$BASE/linux-$VER"
+DL="$BASE/dl"
+OUT="$BASE/out"
+PATCH="$BASE/patches"
+CROSS="aarch64-linux-gnu-"
+JOBS="$(nproc)"
+CMDLINE="arm-smmu.disable_bypass=0 ignore_loglevel clk_ignore_unused pd_ignore_unused regulator_ignore_unused console=tty0 panic=0"
+
+log() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
+
+# ---------- 1. 源码 ----------
+log "1/6 源码 linux-$VER"
+if [ ! -d "$SRC" ]; then
+    mkdir -p "$DL"
+    MAJOR="${VER%%.*}"
+    URL1="https://mirrors.tuna.tsinghua.edu.cn/kernel/v${MAJOR}.x/linux-$VER.tar.xz"
+    URL2="https://mirrors.aliyun.com/linux-kernel/v${MAJOR}.x/linux-$VER.tar.xz"
+    if ! curl -fsS --retry 3 -o "$DL/linux-$VER.tar.xz" "$URL1"; then
+        log "清华源失败，改阿里云"
+        curl -fsS --retry 5 -o "$DL/linux-$VER.tar.xz" "$URL2"
+    fi
+    xz -t "$DL/linux-$VER.tar.xz"
+    tar -xf "$DL/linux-$VER.tar.xz" -C "$BASE"
+fi
+cd "$SRC"
+
+# ---------- 2. 补丁 ----------
+log "2/6 应用 gauguin 补丁"
+DTS="arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dts"
+if [ ! -f "$DTS" ]; then
+    cp "$PATCH/sm7225-xiaomi-gauguin.dts" "$DTS"
+    printf "dtb-\$(CONFIG_ARCH_QCOM)\t+= sm7225-xiaomi-gauguin.dtb\n" >> arch/arm64/boot/dts/qcom/Makefile
+fi
+# GPU 与 WiFi/BT 节点（幂等，升级内核版本后自动重放）
+python3 "$PATCH/patch_gpu_dts.py" "$DTS"
+python3 "$PATCH/patch_wifi_bt_dts.py" "$DTS"
+python3 "$PATCH/patch_modem_dts.py" "$DTS"
+python3 "$PATCH/patch_alias_dts.py" "$DTS"
+python3 "$PATCH/patch_uart_bias_dts.py" "$DTS"
+python3 "$PATCH/patch_wifi_ldo_dts.py" "$DTS"
+# 内存布局 + rmtfs（ADSP/modem 共享内存，缺失会让 WiFi/USB 等依赖 ADSP 的功能全挂）
+python3 "$PATCH/patch_memory_dts.py" "$DTS"
+grep -q "gauguin memory + rmtfs v1" "$DTS" || { echo "!! 内存/rmtfs DTS 补丁失败"; exit 1; }
+
+PANEL="drivers/gpu/drm/panel/panel-csot-nt36672c.c"
+if [ ! -f "$PANEL" ]; then
+    cp "$PATCH/panel-csot-nt36672c.c" "$PANEL"
+    printf "obj-\$(CONFIG_DRM_PANEL_CSOT_NT36672C) += panel-csot-nt36672c.o\n" >> drivers/gpu/drm/panel/Makefile
+    python3 - <<'PY'
+import pathlib
+p = pathlib.Path("drivers/gpu/drm/panel/Kconfig")
+s = p.read_text()
+if "DRM_PANEL_CSOT_NT36672C" not in s:
+    anchor = "config DRM_PANEL_NOVATEK_NT36672E"
+    i = s.index(anchor)
+    j = s.find("\nconfig ", i + len(anchor))
+    block = (
+        "config DRM_PANEL_CSOT_NT36672C\n"
+        "\ttristate \"Novatek NT36672C (CSOT) DSI panel\"\n"
+        "\tdepends on GPIOLIB\n"
+        "\tdepends on OF\n"
+        "\tdepends on DRM_MIPI_DSI\n"
+        "\tdepends on BACKLIGHT_CLASS_DEVICE\n"
+        "\thelp\n"
+=== tmp vendor audio files ===
+-rw-r--r--  1 yao14 yao14      53478 Dec 19 09:26 audio_platform_info.xml
+-rw-r--r--  1 yao14 yao14       5558 Dec 19 08:58 audiodiag-varb.log
+-rw-r--r--  1 yao14 yao14      17477 Dec 19 09:00 audiodiag-varb2.log
+-rw-r--r--  1 yao14 yao14       3548 Dec 18 20:29 gauguin-audio-overlay.dtsi
+-rw-r--r--  1 yao14 yao14      18109 Dec 19 08:56 gauguin-dts-apps39-stable.dts
+-rw-r--r--  1 yao14 yao14      23312 Dec 18 21:13 gauguin-full-v4.dts
+-rw-r--r--  1 yao14 yao14      24224 Dec 19 09:00 gauguin-v4-new.dts
+-rw-r--r--  1 yao14 yao14      21698 Dec 19 07:55 gauguin-variant-b.dts
+-rw-r--r--  1 yao14 yao14      22540 Dec 19 08:56 gauguin-variant-b2.dts
+-rw-r--r--  1 yao14 yao14      17236 Dec 18 20:29 lagoon-audio-overlay.dtsi
+-rw-r--r--  1 yao14 yao14       5550 Dec 18 20:29 lagoon-audio.dtsi
+-rw-r--r--  1 yao14 yao14      30315 Dec 18 20:29 lagoon-lpi.dtsi
+-rw-r--r--  1 yao14 yao14     102968 Dec 18 20:29 lagoon.dtsi
+-rw-r--r--  1 yao14 yao14     147450 Dec 19 09:25 mixer_paths_lagoonqrd.xml
+-rw-r--r--  1 yao14 yao14      23681 Dec 18 20:32 msm-audio-lpass.dtsi
+-rw-r--r--  1 yao14 yao14 1315581952 Dec 19 08:16 vendor-gauguin.img

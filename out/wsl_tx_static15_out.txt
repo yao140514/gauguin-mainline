@@ -1,0 +1,198 @@
+=== ssp_period ===
+881-}
+882-
+883-/*
+884: * 按 vendor 的 swrm_get_ssp_period() 计算 SSP 周期：
+885: *   ssp_period = (bus_clk * 2) / (rows * cols * frame_sync)
+886- * mainline 原先把这个字段留 0（等价 period=1），SM7225 上会导致
+887- * 数据帧采样周期错误——命令通道正常但音频数据完全丢失。
+888- */
+889:static u32 qcom_swrm_ssp_period(struct sdw_bus *bus)
+890-{
+891-	/*
+892-	 * vendor 的 swrm_slvdev_datapath_control() 在使能 WCD 数据通路时把
+893-	 * FRAME_CTRL 的 SSP_PERIOD 字段清 0（写 (period-1)=0）；此前按公式算出
+894-	 * ssp=6/48 均与 vendor WCD 用例不符。这里直接返回 1 → 写 0。
+895-	 */
+896-	return 1;
+897-}
+898-
+899-static int qcom_swrm_init(struct qcom_swrm_ctrl *ctrl)
+900-{
+901-	u32 val;
+902-
+903-	/* Clear Rows and Cols */
+904-	val = FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK, ctrl->rows_index);
+905-	val |= FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK, ctrl->cols_index);
+906-	val |= FIELD_PREP(SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK,
+907:			  qcom_swrm_ssp_period(&ctrl->bus) - 1);
+908-
+909-	dev_info(ctrl->dev, "SWR-FRAME init row=%u col=%u ssp=%u val=0x%x\n",
+910-		 ctrl->bus.params.row, ctrl->bus.params.col,
+911:		 qcom_swrm_ssp_period(&ctrl->bus), val);
+912-
+913-	reset_control_reset(ctrl->audio_cgcr);
+914-
+915-	ctrl->reg_write(ctrl, SWRM_MCP_FRAME_CTRL_BANK_ADDR(0), val);
+916-
+917-	/* Enable Auto enumeration */
+918-	ctrl->reg_write(ctrl, SWRM_ENUMERATOR_CFG_ADDR, 1);
+919-
+920-	ctrl->intr_mask = SWRM_INTERRUPT_STATUS_RMSK;
+921-	/* Mask soundwire interrupts */
+922-	if (ctrl->version < SWRM_VERSION_2_0_0)
+923-		ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_MASK_ADDR],
+924-				SWRM_INTERRUPT_STATUS_RMSK);
+925-
+926-	/* Configure No pings */
+927-	ctrl->reg_read(ctrl, SWRM_MCP_CFG_ADDR, &val);
+928-	u32p_replace_bits(&val, SWRM_DEF_CMD_NO_PINGS, SWRM_MCP_CFG_MAX_NUM_OF_CMD_NO_PINGS_BMSK);
+929-	ctrl->reg_write(ctrl, SWRM_MCP_CFG_ADDR, val);
+--
+1050-
+1051-	u32p_replace_bits(&val, ctrl->cols_index, SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK);
+1052-	u32p_replace_bits(&val, ctrl->rows_index, SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK);
+1053:	u32p_replace_bits(&val, qcom_swrm_ssp_period(bus) - 1,
+1054-			  SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+1055-
+1056-	return ctrl->reg_write(ctrl, reg, val);
+1057-}
+1058-
+1059-static int qcom_swrm_port_params(struct sdw_bus *bus,
+=== pre_bank_switch 1043-1060 ===
+static int qcom_swrm_pre_bank_switch(struct sdw_bus *bus)
+{
+	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+	u32 val;
+
+	ctrl->reg_read(ctrl, reg, &val);
+
+	u32p_replace_bits(&val, ctrl->cols_index, SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK);
+	u32p_replace_bits(&val, ctrl->rows_index, SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK);
+	u32p_replace_bits(&val, qcom_swrm_ssp_period(bus) - 1,
+			  SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+
+	return ctrl->reg_write(ctrl, reg, val);
+}
+
+static int qcom_swrm_port_params(struct sdw_bus *bus,
+				 struct sdw_port_params *p_params,
+=== 1167-1205 enable_port ===
+				 unsigned int bank)
+{
+	u32 reg;
+	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+	u32 val;
+	u32 offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_BANK];
+
+	reg = SWRM_DPn_PORT_CTRL_BANK(offset, enable_ch->port_num, bank);
+
+	ctrl->reg_read(ctrl, reg, &val);
+
+	{
+		u32 before = val;
+
+		if (enable_ch->enable)
+			val |= (enable_ch->ch_mask << SWRM_DP_PORT_CTRL_EN_CHAN_SHFT);
+		else
+			val &= ~(0xff << SWRM_DP_PORT_CTRL_EN_CHAN_SHFT);
+		dev_info(ctrl->dev, "SWRPE port=%d bank=%d en=%d ch_mask=0x%x reg=0x%x before=0x%x after=0x%x\n",
+			 enable_ch->port_num, bank, enable_ch->enable,
+			 enable_ch->ch_mask, reg, before, val);
+	}
+
+	return ctrl->reg_write(ctrl, reg, val);
+}
+
+static const struct sdw_master_port_ops qcom_swrm_port_ops = {
+	.dpn_set_port_params = qcom_swrm_port_params,
+	.dpn_set_port_transport_params = qcom_swrm_transport_params,
+	.dpn_port_enable_ch = qcom_swrm_port_enable,
+};
+
+static const struct sdw_master_ops qcom_swrm_ops = {
+	.read_prop = qcom_swrm_read_prop,
+	.xfer_msg = qcom_swrm_xfer_msg,
+	.pre_bank_switch = qcom_swrm_pre_bank_switch,
+};
+
+static int qcom_swrm_compute_params(struct sdw_bus *bus, struct sdw_stream_runtime *stream)
+=== 1220-1290 transport params ===
+
+	list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
+		list_for_each_entry(p_rt, &m_rt->port_list, port_node) {
+			pcfg = &ctrl->pconfig[p_rt->num];
+			p_rt->transport_params.port_num = p_rt->num;
+			/*
+			 * DTS 未指定 hstart/hstop(0xff) 时按 vendor 默认写
+			 * HCTRL=0xF0（HSTART=0, HSTOP=15 全窗口）；
+			 * 主线上游会因 transport_params 初值 0 而误写 0x00。
+			 */
+			if (pcfg->hstart == SWR_INVALID_PARAM ||
+			    pcfg->hstop == SWR_INVALID_PARAM) {
+				p_rt->transport_params.hstart = SWR_INVALID_PARAM;
+				p_rt->transport_params.hstop = SWR_INVALID_PARAM;
+			}
+			if (pcfg->word_length != SWR_INVALID_PARAM) {
+				sdw_fill_port_params(&p_rt->port_params,
+					     p_rt->num,  pcfg->word_length + 1,
+					     SDW_PORT_FLOW_MODE_ISOCH,
+					     SDW_PORT_DATA_MODE_NORMAL);
+			}
+
+		}
+
+		list_for_each_entry(s_rt, &m_rt->slave_rt_list, m_rt_node) {
+			slave = s_rt->slave;
+			list_for_each_entry(p_rt, &s_rt->port_list, port_node) {
+				m_port = slave->m_port_map[p_rt->num];
+				/* port config starts at offset 0 so -1 from actual port number */
+				if (m_port)
+					pcfg = &ctrl->pconfig[m_port];
+				else
+					pcfg = &ctrl->pconfig[i];
+				dev_info(ctrl->dev, "SWRCMP slave_port=%d m_port=%d pidx=%u pcfg{hs=%d,he=%d,si=%d,o1=%d,o2=%d,wl=%d} ch_mask=0x%x\n",
+					 p_rt->num, m_port, m_port ? m_port : i,
+					 pcfg->hstart, pcfg->hstop, pcfg->si,
+					 pcfg->off1, pcfg->off2, pcfg->word_length,
+					 p_rt->ch_mask);
+				p_rt->transport_params.port_num = p_rt->num;
+				p_rt->transport_params.sample_interval =
+					pcfg->si + 1;
+				p_rt->transport_params.offset1 = pcfg->off1;
+				p_rt->transport_params.offset2 = pcfg->off2;
+				p_rt->transport_params.blk_pkg_mode = pcfg->bp_mode;
+				p_rt->transport_params.blk_grp_ctrl = pcfg->blk_group_count;
+
+				if (pcfg->hstart != SWR_INVALID_PARAM &&
+				    pcfg->hstop != SWR_INVALID_PARAM) {
+					p_rt->transport_params.hstart = pcfg->hstart;
+					p_rt->transport_params.hstop = pcfg->hstop;
+				}
+				p_rt->transport_params.lane_ctrl = pcfg->lane_control;
+				if (pcfg->word_length != SWR_INVALID_PARAM) {
+					sdw_fill_port_params(&p_rt->port_params,
+						     p_rt->num,
+						     pcfg->word_length + 1,
+						     SDW_PORT_FLOW_MODE_ISOCH,
+						     SDW_PORT_DATA_MODE_NORMAL);
+				}
+				i++;
+			}
+		}
+	}
+
+	return 0;
+}
+
+static u32 qcom_swrm_freq_tbl[MAX_FREQ_NUM] = {
+	DEFAULT_CLK_FREQ,
+};
+
+static void qcom_swrm_stream_free_ports(struct qcom_swrm_ctrl *ctrl,
+					struct sdw_stream_runtime *stream)
+{
+	struct sdw_master_runtime *m_rt;
+	struct sdw_port_runtime *p_rt;
+=== done ===

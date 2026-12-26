@@ -4032,3 +4032,52 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
   - 文档：新增 **REPRODUCE.md**（结构/编译/刷机/rootfs 镜像说明/状态/排查）；README.md 更新（boot/、REPRODUCE.md、Release 段、CS35L41 音量 mute 坑说明）；boot/boot-148-txrouting.img 入 repo（boot/ 不受 out/*.img ignore 影响）。
   - 工具：out/empty_ssh.py（pty 空密码 ssh 尝试）、out/imgprep_scan*.sh、out/txnow.sh（注意其关 TERT mixer 无恢复）、out/spk_restore.sh、out/wsl_static19-23*.sh。
 - **待办（等用户重启+重连 WiFi）**：pty 空密码 ssh 登录 → 恢复 /root/.ssh/authorized_keys（用 WSL 公钥）→ 备份新的 NM 配置到 /tmp → 删 NM（若需）→ `sync; e2image -ra /dev/sda35 /home/gauguin/rootfs.img` → `ssh ... 'gzip -1 -c /home/gauguin/rootfs.img' > out/gauguin-rootfs-20261226.img.gz` → 上传 Release asset → 更新 REPRODUCE/README（sha256）→ 清设备临时 img。
+
+### 续55（2026-12-26 14:0x~15:2x）恢复 SSH/WiFi 静态 IP/密码 + 设备卡死与 Watchdog + rootfs 提取改用 rsync
+
+- 用户："等会把wifi固定192.168.0.***ip和密码、ssh密码登录恢复"；"怎么重启了"；"wifi会自动连，但是ip会变，现在是192.168.0.***"
+- 去密码后 SSH 被锁：删 /root/.ssh/authorized_keys + 清空密码，运行中 sshd 仍 PermitEmptyPasswords no → 空密码拒绝；adb 无设备 → 请用户重启；重启后 IP 变 (.45/.46/.47) → out/empty_ssh.py（pty 空密码）登录写回 WSL id_ed25519 公钥（103B）→ KEYSSH_OK
+- 恢复配置（out/do_recover.sh）：
+  - netplan `/etc/netplan/90-NM-0f68e700-...yaml` 写静态 192.168.0.***（gw 192.168.0.1、dns 192.168.0.1、wlan0）→ netplan apply np_rc=0
+  - root/gauguin 密码设回 ******（yescrypt $y$ hash）；PermitEmptyPasswords no、PasswordAuthentication yes、PermitRootLogin yes；sshd reload；key + 密码均可登录
+- wdt-feed.service 每次重启回退成 182B 旧版（mtime 1970-01-01 08:00、inode 1157），旧版每 2s `echo 1 > /dev/watchdog`（open/write/close）→ dmesg 每 2s 两条 `watchdog0: watchdog did not stop!` 刷屏，且 close 会让 watchdog 不超时；15:14 重写 fd 常开版（`exec 3>/dev/watchdog; while true; do echo 1 >&3; sleep 2; done`）+ `chattr +i` 锁定 + daemon-reload/restart → 刷屏停止（uptime 153s 后无新消息），进程 2463 fd 常开。回退原因未明（/etc/systemd/system 下有多个 .bak），后续重启要检查锁定是否保住
+- 设备卡死/重启调查（未定论）：
+  - 14:27:49 rcu_preempt detected stalls (CPU6)；14:42:35 CPU idle backtrace 后无日志；14:49:57 重启（第一次 tar 拉取中）
+  - e2image `-raf` 在挂载中 rootfs 写 4.7G 稀疏文件 → IO 卡死、SSH banner 超时、stall → 重启；残留 rootfs.img（1.2G）删除；放弃 e2image
+  - tar 流拉取两次都在输出 ~1.2GB 处卡死（14:47→14:49:57 重启；14:58:19→15:00:42 停止、设备挂、15:1x 才恢复/重启；大小 1,236,008,960 / 1,202,454,694 B）→ 疑似重 IO 读诱发 UFS/调度 stall；旧版 wdt 可能让看门狗变成"不超时"。pull_rootfs2 漏重定向导致数据写进 pull_rootfs2.log，损坏日志已删
+  - 15:12 设备恢复（up 1 min）；pstore 空；dmesg 全新；wdt-feed 已回退旧版并刷屏 → 已重写锁定（见上）
+- 新方案（rsync，限速可续传）：设备 apt-get update（30.4MB/43s，清华 ubuntu-ports 源正常；mozilla list 重复警告）并安装 rsync 3.2.7
+  - out/rsync_rootfs.sh：`rsync -aH --numeric-ids --partial -v --stats` over ssh（ServerAliveInterval=15），远端 `nice -n 19 ionice -c 3 rsync --bwlimit=2500`；排除 /proc /sys /dev /run /tmp /mnt /media /lost+found /etc/shadow /etc/netplan /etc/NetworkManager/system-connections /root/.ssh；循环最多 10 次（rc 0/24 算成功）；日志 /home/yao14/gauguin/tmp/rsync_root.log；目的 /home/yao14/gauguin/tmp/rootfs_unpack；15:1x 后台启动
+- 设备大文件参考：/opt/thorium/Thorium.AppImage 277MB、/usr/lib/firefox/libxul.so 175MB、libLLVM.so.20.1 139MB、libQt5WebEngineCore 125MB、libLLVM-17 120MB、libwebkit2gtk 98MB、/home/gauguin/Downloads 3 个 91MB 同名 flac（重复）、firefox omni.ja 50/56MB；/usr 3.5G，/home 493M，/opt 293M，/var 205M
+- 待办：rsync 完成 → 校验 → build_rootfs_img.sh 重建 ext4 镜像（注入空密码 shadow、删 ssh/netplan/NM）→ gzip → 上传 Release snapshot-20261226 → 更新 REPRODUCE/README/GitHub 并 push
+
+### 续56（2026-12-26 15:15~15:55）rsync 提取 rootfs 又一次在 ~2.5GB 处卡死设备（libxul.so）
+
+- rsync 修正（out/rsync_rootfs.sh）：普通用户 rsync 无法保留属主（-a 的 -o/-g 失效，rootfs 所有文件会变成 uid 1000 不可用）→ 停止并清空重来，改用 `sudo nice -n 10 rsync`，为 /root/.ssh 安装 WSL 公钥对应的 id_ed25519（411B），ssh -i 指定；其余参数：-aH --numeric-ids --partial -v --stats、远端 nice -n 19 ionice -c 3、--bwlimit=2500；排除 /proc /sys /dev /run /tmp /mnt /media /lost+found /etc/shadow /etc/netplan /etc/NetworkManager/system-connections /root/.ssh；循环 10 次
+- 15:16:35 启动；实测 2584KB/s（达到 bwlimit）；设备稳定（uptime/dmesg 无异常）；约 15:22 进度 948M，15:27 1541M，15:33 2505M 到 /usr/lib/firefox/libxul.so
+- **15:33 卡死复现**：rsync 临时文件 `.libxul.so.GNkDHf` 停在 28,049,408 字节（15:33）；SSH banner 超时，ping 通；与之前两次 tar 流拉取卡在 ~1.2GB(gz) 输出处的现象/数据位置一致 → 强证据：读取到该位置（/usr/lib/firefox/libxul.so 或累计 ~2.5GB 读取）触发设备卡死（之前 e2image 大 IO 也出现 rcu stall）
+- 15:35~15:51 设备一直未恢复（这次 wdt-feed 是 15:14 写入的 fd 常开版+chattr +i；15:00 那次是回退的旧版，卡死后约 12 分钟自行恢复重启）→ 可能 fd 常开版在部分 CPU stall 时仍能喂狗不再复位，或卡死更深；需要用户长按电源硬重启
+- 已停止 rsync 重试循环（out/stop_rsync_keep.sh：pkill rsync_rootfs.sh / rsync -aH），**保留已拉取 2525MB** 于 /home/yao14/gauguin/tmp/rootfs_unpack（含 partial .libxul.so）
+- 环境注意：WSL 在 C:（vhdx），C: 仅剩 ~13G；F: 1.1T 空闲可写（/mnt/f）；nproc=18；xz 5.2.5 / zstd 可用；out/build_rootfs_img2.sh 已改为输出 img 与 xz 到 /mnt/f（mkfs.ext4 -d 5.5G、xz -T0 -6 > gauguin-rootfs-20261226.img.xz），避免撑爆 C:
+- 重启后计划：1) 检查 wdt-feed 是否保住（chattr +i）；2) 诊断 /usr/lib/firefox/libxul.so：dpkg -S / dpkg -l firefox / /var/cache/apt/archives，及 dd 读该文件 26-34MiB 区域验证是否特定文件挂死；3) rsync 排除该文件继续拉取其余部分；若确为该文件读挂，从匹配版本 firefox deb 提取 libxul.so（mozilla apt 源）；4) 完成 → 注入 clean shadow → 建 img → xz → 上传 Release snapshot-20261226 → 更新 REPRODUCE/README/GitHub
+
+### 续57（2026-12-26 16:05~16:50）重启后避开 libxul.so 完成 rsync、构建 rootfs 镜像并开始上传
+
+- 16:05 用户硬重启设备恢复（16:08 SSH OK）；wdt-feed 保持 fd 常开版（chattr +i 生效，进程 763）；dmesg 见一次 `ASoC error (-22) ... TERT_MI2S_RX prepare`（83s，留意扬声器）
+- Firefox 包：`firefox 162.0.1~build1`（packages.mozilla.org 源），`/usr/lib/firefox/libxul.so` 175,418,784 B、mtime 12-14 23:49
+  - 设备 `apt-get download firefox=162.0.1~build1` 失败：读 5.8MB 后 `read (5: 输入/输出错误)`——设备 WiFi 到 packages.mozilla.org 不稳；半成品 /root/fxdl 已删
+  - 改 Windows 主机下载：直连仅 ~30-100KB/s；走本地代理 `http://127.0.0.1:7897` 471KB/s，断点续传成功 → `F:\firefox_162.0.1_arm64.deb` 85,449,380 B
+  - WSL `dpkg-deb -x` 解出 libxul.so：175,418,784 B（与设备一致）、mtime 2026-12-14 23:49:21 一致、sha256 `14bb19f29eb147157b56185349e79f5ab88515b1fb30bc0d04deb9aaebd7d74e`；放入 rootfs_unpack（root:root 644），清掉中断残留 partial libxul.so（28,246,016 B）与 `.libxul.so.GNkDHf`（28,049,408 B），删 fxdeb
+- **rsync 续传完成**（out/rsync_rootfs2.sh：排除 /usr/lib/firefox/libxul.so，日志 rsync_root2.log）：16:15 启动，16:16 2632M → 16:22 3609M（越过原卡死位置不再卡）→ **16:31:06 attempt1 rc=0 RSYNC_DONE**
+  - stats：Number of files 87,843（reg 61,404、dir 7,669、link 18,764、special 6）；Total file size 4,744,512,739 B；本次传输 2,159,216,674 B；全程无卡死
+  - 结论加强：卡死与 /usr/lib/firefox/libxul.so 该文件（特定数据）读取相关，而非"累计读取量"
+- unpack 校验（out/precheck_unpack.sh）：reg 61,405（含补入 libxul）、dir 7,669、link 18,764；6 个 runtime socket 已删（ibus cache 5 + cups）；/etc/shadow、/etc/netplan、NM system-connections、root/.ssh、home/gauguin/.ssh、root/fxdl 均 absent；/etc/passwd root:root 644、/usr/bin/bash root:root 755；无 /usr/bin/sudo（设备本来没装）；.bash_history 0 B；Downloads 4 个 flac 保留
+- 构建（out/build_rootfs_img2.sh，备份 .bak-1635；改：删 socket、img 5500M→6000M、spot check 兼容无 sudo）：
+  - 注入 clean shadow（root::、gauguin::，root:shadow 640）、删 .ssh/netplan/NM/histories
+  - `truncate 6000M /mnt/f/gauguin-rootfs-20261226.img` + `mkfs.ext4 -q -F -L userdata -U 33a5f299-b335-46c9-8b87-b0f6240f8354 -O 64bit -m 1 -d`（9p 上约 8 分钟）→ `e2fsck -fn` 通过（87837 files, 1221247/1536000 blocks, 0.2% non-contiguous）
+  - `xz -T0 -6` → `/mnt/f/gauguin-rootfs-20261226.img.xz`：**1,698,876,188 字节**（1.58 GiB），sha256 `4b7e4c842468b0915f4bf315dbc43db8d7bbd27457ed82709e0651dd8d11afe2`（构建约 6 分钟）
+  - 第一次构建因 set -e 遇到设备无 /usr/bin/sudo 的 stat 检查退出（已改脚本）
+- 16:44 开始上传 Release snapshot-20261226（id 498109767）：直连 uploads.github.com 实测 ~447KB/s，预计约 60 分钟，后台（curl.exe --data-binary @F:\gauguin-rootfs-20261226.img.xz）
+- 文档更新（均先备份 .bak-1647）：REPRODUCE.md（Release 条目 .img.xz+大小/sha256、3.2 xz 刷写+resize2fs、镜像说明：空密码/无 WiFi/sshd PermitEmptyPasswords no/libxul 来源）、README.md Release 条目
+- 环境注意：WSL vhdx 在 C:（仅剩 ~12G）；/mnt/f 1.1T；设备 WiFi 访问 packages.mozilla.org 出现网络 I/O 错误（主机走代理才下成）
+- 待办：上传完成校验 asset（size=1,698,876,188）；把新脚本/文档/日志同步进 git 镜像并 push；设备无残留待清；回主线（麦克风 TX/摄像头/指纹）并留意扬声器 prepare -22

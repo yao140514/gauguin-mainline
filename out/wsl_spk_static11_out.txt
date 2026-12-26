@@ -1,0 +1,275 @@
+=== build script compile part ===
+    s = s[:i] + block + s[i:]
+    p.write_text(s)
+m = pathlib.Path("drivers/power/supply/Makefile")
+ms = m.read_text()
+if "gauguin_battery" not in ms:
+    m.write_text(ms.rstrip("\n") + "\nobj-$(CONFIG_BATTERY_GAUGUIN) += gauguin_battery.o\n")
+PY
+grep -q "BATTERY_GAUGUIN" drivers/power/supply/Kconfig || { echo "!! 电池驱动 Kconfig 注入失败"; exit 1; }
+python3 "$PATCH/patch_aw8624_port.py" .
+grep -q "gauguin aw8624 port v2" drivers/input/misc/aw8624.c || { echo "!! AW8624 驱动补丁失败"; exit 1; }
+
+# ---------- 2.13b 音量键（pm6350 gpio2=音量上, resin=音量下）----------
+log "2.13b/6 音量键"
+python3 "$PATCH/patch_volume_keys.py" "$DTS"
+grep -q "gauguin volume keys v1" "$DTS" || { echo "!! 音量键 DTS 补丁失败"; exit 1; }
+
+# ---------- 2.14 声音（q6dsp sound 卡骨架：MM1 + USB offload）----------
+log "2.14/6 声音 sound 卡"
+python3 "$PATCH/patch_sound_dts.py" "$DTS"
+grep -q "gauguin sound card v2" "$DTS" || { echo "!! 声音 DTS 补丁失败"; exit 1; }
+python3 "$PATCH/patch_sound_machine.py" sound/soc/qcom/sm8250.c
+grep -q "xiaomi,gauguin-sndcard" sound/soc/qcom/sm8250.c || { echo "!! 声音机器驱动补丁失败"; exit 1; }
+# 内部音频 codec v3/v4 暂时禁用：apps34/35 完整 codec 栈会 ~43s 硬复位，
+# apps36/37 宏/swr 会高负载（见 CONVERSATION_LOG 续6-续8），等根因解决后再生效。
+# python3 "$PATCH/patch_sound_codec_dts.py" "$DTS"
+# grep -q "gauguin sound codec v3" "$DTS" || { echo "!! 内部音频 codec DTS 补丁失败"; exit 1; }
+# python3 "$PATCH/patch_sound_codec_fix.py" "$DTS"
+# grep -q "gauguin sound codec v4" "$DTS" || { echo "!! 内部音频 codec 修复补丁失败"; exit 1; }
+
+# ---------- 3. 配置 ----------
+log "3/6 生成 .config（pmOS 基线 + gauguin 选项）"
+cp "$PATCH/config-postmarketos-qcom-sm6350.aarch64" .config
+make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
+./scripts/config --enable DRM_PANEL_CSOT_NT36672C \
+    --enable TOUCHSCREEN_NOVATEK_NT36672C_SPI \
+    --enable INPUT_EVDEV \
+    --enable SPI --enable SPI_GENI_QCOM --enable SPI_QCOM_GENI \
+    --enable F2FS_FS --enable F2FS_FS_XATTR \
+    --enable USB_CONFIGFS --enable USB_LIBCOMPOSITE \
+    --enable USB_F_RNDIS --enable USB_CONFIGFS_RNDIS \
+    --enable USB_CONFIGFS_ACM \
+    --enable USB_F_ECM --enable USB_CONFIGFS_ECM \
+    --enable ATH_COMMON --enable ATH10K --enable ATH10K_SNOC \
+    --enable CFG80211 --enable MAC80211 --enable RFKILL \
+    --enable QCOM_QMI_HELPERS \
+    --enable QCOM_PD_MAPPER \
+    --enable QCOM_Q6V5_PAS \
+    --enable QRTR --enable QRTR_SMD \
+    --enable POWER_SEQUENCING --enable POWER_SEQUENCING_QCOM_WCN \
+    --enable BT --enable BT_HCIUART --enable BT_HCIUART_QCA \
+    --enable INPUT_AW8624 \
+    --enable REGULATOR_USERSPACE_CONSUMER \
+    --enable EXFAT_FS --enable NTFS3_FS --disable NTFS_FS \
+    --enable BTRFS_FS --enable ISO9660_FS --enable UDF_FS \
+    --enable USB_STORAGE --enable USB_UAS \
+    --enable SND_USB_AUDIO \
+    --enable SOUND --enable SND --enable SND_SOC \
+    --enable QCOM_SPMI_ADC5 \
+    --enable BATTERY_GAUGUIN \
+    --enable IIO \
+    --enable QCOM_IPA --enable RMNET \
+    --enable QCOM_APR \
+    --enable QCOM_FASTRPC \
+    --enable SOUNDWIRE --enable SOUNDWIRE_QCOM \
+    --enable SND_SOC_QCOM --enable SND_SOC_QDSP6 \
+    --enable SND_SOC_SM8250 \
+    --enable SND_SOC_USB --enable SND_SOC_QDSP6_USB \
+    --enable SND_SOC_WCD937X_SDW \
+    --enable SND_SOC_LPASS_VA_MACRO --enable SND_SOC_LPASS_RX_MACRO \
+    --enable SND_SOC_LPASS_TX_MACRO \
+    --enable PINCTRL_LPASS_LPI \
+    --enable PINCTRL_SM6350_LPASS_LPI \
+    --enable PSTORE_RAM --enable PSTORE_CONSOLE \
+    --enable BT_HCIUART_SERDEV \
+    --enable NFC --enable NFC_NCI --enable NFC_NXP_NCI --enable NFC_NXP_NCI_I2C
+# 应用安装支持：squashfs/overlay/fuse/AppArmor 全部内建（rootfs 无 /lib/modules）
+./scripts/config --enable SQUASHFS --enable SQUASHFS_ZLIB --enable SQUASHFS_XZ \
+    --enable SQUASHFS_ZSTD --enable SQUASHFS_LZO --enable SQUASHFS_LZ4 \
+    --enable OVERLAY_FS --enable FUSE_FS \
+    --enable SECURITY_APPARMOR
+./scripts/config --set-str LSM "landlock,lockdown,yama,loadpin,safesetid,apparmor,selinux,smack,tomoyo,ipe,bpf"
+# 天马 NT36672C 面板驱动在 7.3.8 被上游移除，仅在符号存在时启用（gauguin 用 CSOT）
+if grep -q "config DRM_PANEL_TIANMA_NT36672C" drivers/gpu/drm/panel/Kconfig; then
+    ./scripts/config --enable DRM_PANEL_TIANMA_NT36672C
+fi
+make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
+grep -q "^CONFIG_F2FS_FS=y" .config || { echo "!! F2FS 未内置（initramfs 需要）"; exit 1; }
+grep -q "^CONFIG_DRM_PANEL_CSOT_NT36672C=y" .config || { echo "!! CSOT 面板选项未生效"; exit 1; }
+if grep -q "config DRM_PANEL_TIANMA_NT36672C" drivers/gpu/drm/panel/Kconfig; then
+    grep -q "^CONFIG_DRM_PANEL_TIANMA_NT36672C=y" .config || { echo "!! 天马面板选项未生效"; exit 1; }
+fi
+grep -q "^CONFIG_TOUCHSCREEN_NOVATEK_NT36672C_SPI=y" .config || { echo "!! 触摸驱动选项未生效"; exit 1; }
+grep -q "^CONFIG_SPI_QCOM_GENI=y" .config || { echo "!! GENI SPI 选项未生效"; exit 1; }
+# WiFi/BT 必须内建：ATH10K_SNOC 依赖 QCOM_RPROC_COMMON=y，BT_HCIUART 依赖 POWER_SEQUENCING=y
+grep -q "^CONFIG_ATH10K_SNOC=y" .config || { echo "!! ATH10K_SNOC 未内建（检查 QCOM_RPROC_COMMON）"; exit 1; }
+grep -q "^CONFIG_BT_HCIUART=y" .config || { echo "!! BT_HCIUART 未内建（检查 POWER_SEQUENCING）"; exit 1; }
+grep -q "^CONFIG_INPUT_AW8624=y" .config || { echo "!! AW8624 选项未生效"; exit 1; }
+grep -q "^CONFIG_REGULATOR_USERSPACE_CONSUMER=y" .config || { echo "!! userspace consumer 未生效"; exit 1; }
+# 文件系统必须内建：rootfs 没有 /lib/modules，=m 等于不可用
+./scripts/config --set-str FAT_DEFAULT_IOCHARSET "utf8"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >/dev/null
+for fs in EXFAT_FS NTFS3_FS BTRFS_FS ISO9660_FS UDF_FS USB_STORAGE USB_UAS SND_USB_AUDIO QCOM_IPA RMNET BATTERY_GAUGUIN QCOM_APR QCOM_FASTRPC SND_SOC_QDSP6 SND_SOC_SM8250 SND_SOC_QDSP6_USB SOUNDWIRE SND_SOC_WCD937X_SDW SND_SOC_LPASS_RX_MACRO PINCTRL_SM6350_LPASS_LPI; do
+    grep -q "^CONFIG_$fs=y" .config || { echo "!! $fs 未内建（rootfs 无模块）"; exit 1; }
+done
+grep -q "^CONFIG_MMC_SDHCI_MSM=y" .config || { echo "!! SDHCI MSM 未内建"; exit 1; }
+# pd-mapper 必须内建：modem 的 wlan_pd（WLFW/QMI 宿主）要靠 servreg 定位 wlan/fw 才能启动
+grep -q "^CONFIG_QCOM_PD_MAPPER=y" .config || { echo "!! PD Mapper 未内建（WiFi wlan_pd 需要）"; exit 1; }
+
+# ---------- 4. 编译 ----------
+log "4/6 编译 Image + dtb（$JOBS 线程）"
+make ARCH=arm64 CROSS_COMPILE="$CROSS" -j"$JOBS" Image dtbs
+
+# ---------- 5. initramfs ----------
+log "5/6 打包 initramfs"
+BB="$DL/busybox-x/bin/busybox.static"
+if [ ! -f "$BB" ]; then
+    mkdir -p "$DL/busybox-x"
+    curl -fsS -o "$DL/busybox.apk" \
+        "https://mirrors.tuna.tsinghua.edu.cn/alpine/latest-stable/main/aarch64/busybox-static-1.38.0-r9.apk"
+    tar -xzf "$DL/busybox.apk" -C "$DL/busybox-x" 2>/dev/null
+fi
+IR="$BASE/initramfs-build"
+rm -rf "$IR"
+mkdir -p "$IR"/{bin,sbin,etc,proc,sys,dev,tmp}
+cp "$BB" "$IR/bin/busybox"
+chmod +x "$IR/bin/busybox"
+# consolehub：pty + 多客户端 telnet console
+aarch64-linux-gnu-gcc -static -O2 -o "$IR/bin/consolehub" "$PATCH/consolehub.c" \
+    || { echo "!! consolehub 编译失败"; exit 1; }
+chmod +x "$IR/bin/consolehub"
+cp "$PATCH/initramfs-init" "$IR/init"
+chmod +x "$IR/init"
+# GPU / WiFi / 蓝牙固件
+# msm、ath10k、hci_qca 都是内建驱动，在 rootfs 挂载前就 probe，固件必须放 initramfs。
+FWDIR="$PATCH/firmware/gauguin"
+if [ -d "$FWDIR" ]; then
+    mkdir -p "$IR/lib/firmware/qcom/sm7225/gauguin" "$IR/lib/firmware/qca"
+    cp "$FWDIR/a630_sqe.fw" "$FWDIR/a619_gmu.bin" "$IR/lib/firmware/qcom/"
+    cp "$FWDIR"/a615_zap.mdt "$FWDIR"/a615_zap.b0? "$IR/lib/firmware/qcom/sm7225/gauguin/"
+    # 蓝牙（WCN3990: hci_qca 使用 crbtfw21.tlv + crnv21.bin）
+    if [ -d "$FWDIR/qca" ]; then
+        cp "$FWDIR"/qca/* "$IR/lib/firmware/qca/"
+    fi
+    # WiFi（ath10k_snoc：firmware-5.bin + board-2.bin，linux-firmware WCN3990/hw1.0）
+    if [ -d "$FWDIR/ath10k" ]; then
+        mkdir -p "$IR/lib/firmware/ath10k"
+        cp -a "$FWDIR/ath10k/." "$IR/lib/firmware/ath10k/"
+    fi
+    # IPA（移动网络）：设备 vendor 分区提取的 lagoon_ipa_fws
+    if ls "$FWDIR"/lagoon_ipa_fws.* >/dev/null 2>&1; then
+        mkdir -p "$IR/lib/firmware/qcom"
+        cp "$FWDIR"/lagoon_ipa_fws.* "$IR/lib/firmware/qcom/"
+    fi
+    log "固件已打包: $(cd "$IR/lib/firmware" && find . -type f | tr '\n' ' ')"
+else
+    log "!! 缺少 $FWDIR，GPU/WiFi/BT 将不可用"
+fi
+# AW8624 触觉 RAM 固件（驱动内建，probe 早于 rootfs 挂载）
+if [ -f "$PATCH/firmware/aw8624_haptic.bin" ]; then
+    cp "$PATCH/firmware/aw8624_haptic.bin" "$IR/lib/firmware/"
+    if [ -f "$PATCH/firmware/aw8624_rtp.bin" ]; then
+        cp "$PATCH/firmware/aw8624_rtp.bin" "$IR/lib/firmware/"
+    fi
+    log "AW8624 固件已打包"
+fi
+mkdir -p "$OUT"
+(cd "$IR" && find . -print0 | cpio --null -o -H newc 2>/dev/null | gzip -9 > "$OUT/initramfs.cpio.gz")
+
+# ---------- 6. boot.img ----------
+log "6/6 打包 boot.img"
+cp arch/arm64/boot/Image "$OUT/Image"
+cp arch/arm64/boot/dts/qcom/sm7225-xiaomi-gauguin.dtb "$OUT/"
+python3 "$PATCH/mkbootimg.py" \
+    --kernel "$OUT/Image" \
+    --ramdisk "$OUT/initramfs.cpio.gz" \
+    --dtb "$OUT/sm7225-xiaomi-gauguin.dtb" \
+    --cmdline "$CMDLINE" \
+    -o "$OUT/boot.img"
+
+log "完成"
+ls -l "$OUT"
+=== ack qupv3_se7 refs ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/gauguin-sm6350.dtsi:598:&qupv3_se7_i2c {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi:3768:		qupv3_se7_i2c_pins: qupv3_se7_i2c_pins {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi:3769:			qupv3_se7_i2c_active: qupv3_se7_i2c_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-pinctrl.dtsi:3782:			qupv3_se7_i2c_sleep: qupv3_se7_i2c_sleep {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-qupv3.dtsi:248:	qupv3_se7_i2c: i2c@99c000 {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-qupv3.dtsi:262:		pinctrl-0 = <&qupv3_se7_i2c_active>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/kona-qupv3.dtsi:263:		pinctrl-1 = <&qupv3_se7_i2c_sleep>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi:495:		qupv3_se7_i2c_pins: qupv3_se7_i2c_pins {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi:496:			qupv3_se7_i2c_active: qupv3_se7_i2c_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi:509:			qupv3_se7_i2c_sleep: qupv3_se7_i2c_sleep {
+=== ack se7 pinctrl ===
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-493-		};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-494-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi:495:		qupv3_se7_i2c_pins: qupv3_se7_i2c_pins {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi:496:			qupv3_se7_i2c_active: qupv3_se7_i2c_active {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-497-				mux {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-498-					pins = "gpio27", "gpio28";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-499-					function = "qup11";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-500-				};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-501-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-502-				config {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-503-					pins = "gpio27", "gpio28";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-504-					drive-strength = <2>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-505-					bias-pull-up;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-506-				};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-507-			};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-508-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi:509:			qupv3_se7_i2c_sleep: qupv3_se7_i2c_sleep {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-510-				mux {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-511-					pins = "gpio27", "gpio28";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-512-					function = "gpio";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-513-				};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-514-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-515-				config {
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-516-					pins = "gpio27", "gpio28";
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-517-					drive-strength = <2>;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-518-					bias-disable;
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-519-				};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-520-			};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-521-		};
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-522-
+/home/yao14/gauguin/ack/android_kernel_xiaomi_gauguin-lineage-24.0/arch/arm64/boot/dts/vendor/qcom/lagoon-pinctrl.dtsi-523-		qupv3_se8_i2c_pins: qupv3_se8_i2c_pins {
+=== config WM_ADSP ===
+4596:# CONFIG_SND_SOC_CS35L32 is not set
+4597:# CONFIG_SND_SOC_CS35L33 is not set
+4598:# CONFIG_SND_SOC_CS35L34 is not set
+4599:# CONFIG_SND_SOC_CS35L35 is not set
+4600:# CONFIG_SND_SOC_CS35L36 is not set
+4601:# CONFIG_SND_SOC_CS35L41_SPI is not set
+4602:# CONFIG_SND_SOC_CS35L41_I2C is not set
+4603:# CONFIG_SND_SOC_CS35L45_SPI is not set
+4604:# CONFIG_SND_SOC_CS35L45_I2C is not set
+4605:# CONFIG_SND_SOC_CS35L56_I2C is not set
+4606:# CONFIG_SND_SOC_CS35L56_SPI is not set
+4607:# CONFIG_SND_SOC_CS35L56_SDW is not set
+=== gauguin dts qupv3_id_1 / i2c10 node ===
+446-};
+447-
+448:/* AW8624 触觉：i2c10@0x5a，reset=gpio49，irq=gpio53
+449- * 参数取自下游 gauguin-sm6350.dtsi（仅驱动实际解析的标量）
+450- */
+451:&i2c10 {
+452-	status = "okay";
+453-	clock-frequency = <400000>;
+454-
+455-	haptics@5a {
+456-		compatible = "awinic,aw8624_haptic";
+457-		reg = <0x5a>;
+458-
+459-		reset-gpios = <&tlmm 49 GPIO_ACTIVE_HIGH>;
+460-		irq-gpios = <&tlmm 53 GPIO_ACTIVE_HIGH>;
+461-
+462-		vib_f0_pre = <2050>;
+463-		vib_f0_cali_percen = <7>;
+--
+541-};
+542-
+543:/* i2c10（AW8624 触觉）所在 QUP 控制器，sm6350.dtsi 默认 disabled */
+544:&qupv3_id_1 {
+545-	status = "okay";
+546-};
+547-
+548-/* gauguin pm7250b otg v3 deferred
+549- * PM7250B 的 SPMI USID 尚未确认：在 SID 2 上声明 pmic 节点会让 SPMI
+550- * 事务超时，连带 ADSP sensor_process PD 崩溃、ath10k 无法 probe。
+551- * OTG/充电节点等确认 SID 后再加。
+552- */
+553-
+554-/* gauguin memory + rmtfs v1: 6GB 机型的实际内存布局（sm6350.dtsi 默认让 bootloader 填，
+555- * 但 ABL 没填，内核拿到的 size 是 0） */
+556-&{/memory@80000000} {
+=== done ===

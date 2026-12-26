@@ -1,0 +1,187 @@
+=== enum + layout v1_3 ===
+ */
+enum {
+	SWRM_REG_FRAME_GEN_ENABLED,
+	SWRM_REG_INTERRUPT_STATUS,
+	SWRM_REG_INTERRUPT_MASK_ADDR,
+	SWRM_REG_INTERRUPT_CLEAR,
+	SWRM_REG_INTERRUPT_CPU_EN,
+	SWRM_REG_CMD_FIFO_WR_CMD,
+	SWRM_REG_CMD_FIFO_RD_CMD,
+	SWRM_REG_CMD_FIFO_STATUS,
+	SWRM_REG_CMD_FIFO_RD_FIFO_ADDR,
+	SWRM_OFFSET_DP_PORT_CTRL_BANK,
+	SWRM_OFFSET_DP_PORT_CTRL_2_BANK,
+	SWRM_OFFSET_DP_BLOCK_CTRL_1,
+	SWRM_OFFSET_DP_BLOCK_CTRL2_BANK,
+	SWRM_OFFSET_DP_PORT_HCTRL_BANK,
+	SWRM_OFFSET_DP_BLOCK_CTRL3_BANK,
+	SWRM_OFFSET_DP_SAMPLECTRL2_BANK,
+};
+
+struct qcom_swrm_ctrl {
+	struct sdw_bus bus;
+	struct device *dev;
+	struct regmap *regmap;
+	u32 max_reg;
+	const unsigned int *reg_layout;
+	void __iomem *mmio;
+	struct reset_control *audio_cgcr;
+#ifdef CONFIG_DEBUG_FS
+	struct dentry *debugfs;
+#endif
+	struct completion broadcast;
+	struct completion enumeration;
+	/* Port alloc/free lock */
+	struct mutex port_lock;
+	struct clk *hclk;
+	int irq;
+	unsigned int version;
+	int wake_irq;
+	int num_din_ports;
+	int num_dout_ports;
+	int nports;
+	int cols_index;
+	int rows_index;
+	unsigned long port_mask;
+	u32 intr_mask;
+	u8 rcmd_id;
+	u8 wcmd_id;
+	/* Port numbers are 1 - 14 */
+	struct qcom_swrm_port_config *pconfig;
+	struct sdw_stream_runtime **sruntime;
+	enum sdw_slave_status status[SDW_MAX_DEVICES + 1];
+	int (*reg_read)(struct qcom_swrm_ctrl *ctrl, int reg, u32 *val);
+	int (*reg_write)(struct qcom_swrm_ctrl *ctrl, int reg, int val);
+	u32 slave_status;
+	u32 wr_fifo_depth;
+	bool clock_stop_not_supported;
+};
+
+struct qcom_swrm_data {
+	u32 default_cols;
+	u32 default_rows;
+	bool sw_clk_gate_required;
+	u32 max_reg;
+	const unsigned int *reg_layout;
+};
+
+static const unsigned int swrm_v1_3_reg_layout[] = {
+	[SWRM_REG_FRAME_GEN_ENABLED] = SWRM_COMP_STATUS,
+	[SWRM_REG_INTERRUPT_STATUS] = SWRM_V1_3_INTERRUPT_STATUS,
+	[SWRM_REG_INTERRUPT_MASK_ADDR] = SWRM_V1_3_INTERRUPT_MASK_ADDR,
+	[SWRM_REG_INTERRUPT_CLEAR] = SWRM_V1_3_INTERRUPT_CLEAR,
+	[SWRM_REG_INTERRUPT_CPU_EN] = SWRM_V1_3_INTERRUPT_CPU_EN,
+	[SWRM_REG_CMD_FIFO_WR_CMD] = SWRM_V1_3_CMD_FIFO_WR_CMD,
+	[SWRM_REG_CMD_FIFO_RD_CMD] = SWRM_V1_3_CMD_FIFO_RD_CMD,
+	[SWRM_REG_CMD_FIFO_STATUS] = SWRM_V1_3_CMD_FIFO_STATUS,
+	[SWRM_REG_CMD_FIFO_RD_FIFO_ADDR] = SWRM_V1_3_CMD_FIFO_RD_FIFO_ADDR,
+	[SWRM_OFFSET_DP_PORT_CTRL_BANK]		= 0x1124,
+	[SWRM_OFFSET_DP_PORT_CTRL_2_BANK]	= 0x1128,
+	[SWRM_OFFSET_DP_BLOCK_CTRL_1]		= 0x112c,
+	[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK]	= 0x1130,
+	[SWRM_OFFSET_DP_PORT_HCTRL_BANK]	= 0x1134,
+	[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK]	= 0x1138,
+	[SWRM_OFFSET_DP_SAMPLECTRL2_BANK]	= 0x113c,
+};
+
+static const struct qcom_swrm_data swrm_v1_3_data = {
+	.default_rows = 48,
+	.default_cols = 16,
+	.max_reg = SWR_V1_3_MSTR_MAX_REG_ADDR,
+	.reg_layout = swrm_v1_3_reg_layout,
+};
+
+=== 1080-1160 ===
+	reg = SWRM_DPn_PORT_CTRL_BANK(offset, params->port_num, bank);
+
+	pcfg = &ctrl->pconfig[params->port_num];
+
+	dev_info(ctrl->dev,
+		 "SWRTP port=%d bank=%d reg=0x%x pcfg{hs=%d,he=%d,si=%d,o1=%d,o2=%d,wl=%d} params{hs=%d,he=%d}\n",
+		 params->port_num, bank, reg,
+		 pcfg->hstart, pcfg->hstop, pcfg->si,
+		 pcfg->off1, pcfg->off2, pcfg->word_length,
+		 params->hstart, params->hstop);
+
+	value = pcfg->off1 << SWRM_DP_PORT_CTRL_OFFSET1_SHFT;
+	value |= pcfg->off2 << SWRM_DP_PORT_CTRL_OFFSET2_SHFT;
+	value |= pcfg->si & 0xff;
+
+	ret = ctrl->reg_write(ctrl, reg, value);
+	if (ret)
+		goto err;
+
+	if (pcfg->si > 0xff) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_SAMPLECTRL2_BANK];
+		value = (pcfg->si >> 8) & 0xff;
+		reg = SWRM_DPn_SAMPLECTRL2_BANK(offset, params->port_num, bank);
+
+		ret = ctrl->reg_write(ctrl, reg, value);
+		if (ret)
+			goto err;
+	}
+
+	if (pcfg->lane_control != SWR_INVALID_PARAM) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_2_BANK];
+		reg = SWRM_DPn_PORT_CTRL_2_BANK(offset, params->port_num, bank);
+
+		value = pcfg->lane_control;
+		ret = ctrl->reg_write(ctrl, reg, value);
+		if (ret)
+			goto err;
+	}
+
+	if (pcfg->blk_group_count != SWR_INVALID_PARAM) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK];
+
+		reg = SWRM_DPn_BLOCK_CTRL2_BANK(offset, params->port_num, bank);
+
+		value = pcfg->blk_group_count;
+		ret = ctrl->reg_write(ctrl, reg, value);
+		if (ret)
+			goto err;
+	}
+
+	offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_HCTRL_BANK];
+	reg = SWRM_DPn_PORT_HCTRL_BANK(offset, params->port_num, bank);
+
+	if (pcfg->hstart != SWR_INVALID_PARAM && pcfg->hstop != SWR_INVALID_PARAM) {
+		value = (pcfg->hstop << 4) | pcfg->hstart;
+	} else if (params->hstart != SWR_INVALID_PARAM &&
+		   params->hstop != SWR_INVALID_PARAM) {
+		/*
+		 * DTS 未指定 hstart/hstop 时使用 core 计算出的窗口。
+		 * 原先退回 0xF0，在 SM7225 的 SWR 主控上会被丢弃，
+		 * 读回 0，导致该端口数据窗口为 0（完全无声）。
+		 */
+		value = (params->hstop << 4) | params->hstart;
+	} else {
+		value = (SWR_HSTOP_MAX_VAL << 4) | SWR_HSTART_MIN_VAL;
+	}
+
+	dev_info(ctrl->dev, "SWRTP-HCTRL port=%d bank=%d value=0x%x\n",
+		 params->port_num, bank, value);
+
+	ret = ctrl->reg_write(ctrl, reg, value);
+
+	if (ret)
+		goto err;
+
+	if (pcfg->bp_mode != SWR_INVALID_PARAM) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK];
+		reg = SWRM_DPn_BLOCK_CTRL3_BANK(offset, params->port_num, bank);
+		ret = ctrl->reg_write(ctrl, reg, pcfg->bp_mode);
+	}
+
+=== v1.5.1 compatible / layout select ===
+229:struct qcom_swrm_data {
+256:static const struct qcom_swrm_data swrm_v1_3_data = {
+263:static const struct qcom_swrm_data swrm_v1_5_data = {
+271:static const struct qcom_swrm_data swrm_v1_6_data = {
+298:static const struct qcom_swrm_data swrm_v2_0_data = {
+325:static const struct qcom_swrm_data swrm_v3_0_data = {
+1632:	const struct qcom_swrm_data *data;
+1910:	{ .compatible = "qcom,soundwire-v1.5.1", .data = &swrm_v1_5_data },
+1912:	{ .compatible = "qcom,soundwire-v1.7.0", .data = &swrm_v1_5_data },
+=== done ===
