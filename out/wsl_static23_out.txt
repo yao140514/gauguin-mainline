@@ -1,0 +1,78 @@
+=== mainline PCM port / CLK_DIV ===
+=== vendor copy_data_port_config ===
+1276:static void swrm_copy_data_port_config(struct swr_master *master, u8 bank)
+1442:	swrm_copy_data_port_config(master, bank);
+1445:static int swrm_slvdev_datapath_control(struct swr_master *master, bool enable)
+1572:		swrm_copy_data_port_config(master, inactive_bank);
+2751:	swrm->master.slvdev_datapath_control = swrm_slvdev_datapath_control;
+1276:static void swrm_copy_data_port_config(struct swr_master *master, u8 bank)
+1277-{
+1278-	u32 value, slv_id;
+1279-	struct swr_port_info *port_req;
+1280-	int i;
+1281-	struct swrm_mports *mport;
+1282-	u32 reg[SWRM_MAX_PORT_REG];
+1283-	u32 val[SWRM_MAX_PORT_REG];
+1284-	int len = 0;
+1285-	u8 hparams;
+1286-	struct swr_mstr_ctrl *swrm = swr_get_ctrl_data(master);
+1287-
+1288-	if (!swrm) {
+1289-		pr_err("%s: swrm is null\n", __func__);
+1290-		return;
+1291-	}
+1292-
+1293-	dev_dbg(swrm->dev, "%s: master num_port: %d\n", __func__,
+1294-		master->num_port);
+1295-
+1296-	for (i = 0; i < SWR_MSTR_PORT_LEN; i++) {
+1297-		mport = &(swrm->mport_cfg[i]);
+1298-		if (!mport->port_en)
+1299-			continue;
+1300-
+1301-		list_for_each_entry(port_req, &mport->port_req_list, list) {
+1302-			slv_id = port_req->slave_port_id;
+1303-			reg[len] = SWRM_CMD_FIFO_WR_CMD;
+1304-			val[len++] = SWR_REG_VAL_PACK(port_req->req_ch,
+1305-					port_req->dev_num, 0x00,
+1306-					SWRS_DP_CHANNEL_ENABLE_BANK(slv_id,
+1307-								bank));
+1308-
+1309-			reg[len] = SWRM_CMD_FIFO_WR_CMD;
+1310-			val[len++] = SWR_REG_VAL_PACK(mport->sinterval,
+1311-					port_req->dev_num, 0x00,
+1312-					SWRS_DP_SAMPLE_CONTROL_1_BANK(slv_id,
+1313-								bank));
+1314-
+1315-			reg[len] = SWRM_CMD_FIFO_WR_CMD;
+1316-			val[len++] = SWR_REG_VAL_PACK(mport->offset1,
+1317-					port_req->dev_num, 0x00,
+1318-					SWRS_DP_OFFSET_CONTROL_1_BANK(slv_id,
+1319-								bank));
+1320-
+1321-			if (mport->offset2 != SWR_INVALID_PARAM) {
+--
+1442:	swrm_copy_data_port_config(master, bank);
+1443-}
+1444-
+1445-static int swrm_slvdev_datapath_control(struct swr_master *master, bool enable)
+1446-{
+1447-	u8 bank;
+1448-	u32 value = 0, n_row = 0, n_col = 0;
+1449-	u32 row = 0, col = 0;
+1450-	int bus_clk_div_factor;
+1451-	int ret;
+1452-	u8 ssp_period = 0;
+1453-	struct swr_mstr_ctrl *swrm = swr_get_ctrl_data(master);
+1454-	int mask = (SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK |
+1455-		    SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK |
+1456-		    SWRM_MCP_FRAME_CTRL_BANK_CLK_DIV_VALUE_BMSK |
+1457-		    SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+1458-	u8 inactive_bank;
+1459-	int frame_sync = SWRM_FRAME_SYNC_SEL;
+1460-
+1461-	if (!swrm) {
+1462-		pr_err("%s: swrm is null\n", __func__);
+1463-		return -EFAULT;
+1464-	}
+=== done ===

@@ -1,0 +1,14 @@
+=== pre ===
+6.1G	/home/yao14/gauguin/linux-7.3.7
+-rw-r--r-- 1 yao14 yao14 223351 Dec 20 11:06 /home/yao14/gauguin/linux-7.3.7/.config
+config_saved
+=== mrproper ===
+mrproper_rc=0
+  CLEAN   include/config include/generated arch/arm64/include/generated .config .config.old .version certs/signing_key.pem certs/x509.genkey
+make: Leaving directory '/home/yao14/gauguin/linux-7.3.7'
+1.8G	/home/yao14/gauguin/linux-7.3.7
+=== tar ===
+tar_rc=0
+-rwxrwxrwx 1 yao14 yao14 276695764 Dec 26 14:18 /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/linux-7.3.7-gauguin-src.tar.gz
+f342ef9420bb7e3cb02f0dbbd767971d549ed540005e36c51c3849719da7be8f  /mnt/c/Users/yao14/Documents/Trae-CN/temp_20261204_01/out/linux-7.3.7-gauguin-src.tar.gz
+PACK_SRC_DONE

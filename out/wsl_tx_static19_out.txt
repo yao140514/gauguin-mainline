@@ -1,0 +1,30 @@
+=== SWRTP-HCTRL context ===
+1135-	} else if (params->hstart != SWR_INVALID_PARAM &&
+1136-		   params->hstop != SWR_INVALID_PARAM) {
+1137-		/*
+1138-		 * DTS 未指定 hstart/hstop 时使用 core 计算出的窗口。
+1139-		 * 原先退回 0xF0，在 SM7225 的 SWR 主控上会被丢弃，
+1140-		 * 读回 0，导致该端口数据窗口为 0（完全无声）。
+1141-		 */
+1142-		value = (params->hstop << 4) | params->hstart;
+1143-	} else {
+1144-		value = (SWR_HSTOP_MAX_VAL << 4) | SWR_HSTART_MIN_VAL;
+1145-	}
+1146-
+1147:	dev_info(ctrl->dev, "SWRTP-HCTRL port=%d bank=%d value=0x%x\n",
+1148-		 params->port_num, bank, value);
+1149-
+1150-	ret = ctrl->reg_write(ctrl, reg, value);
+1151-
+1152-	if (ret)
+1153-		goto err;
+1154-
+1155-	if (pcfg->bp_mode != SWR_INVALID_PARAM) {
+1156-		offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL3_BANK];
+1157-		reg = SWRM_DPn_BLOCK_CTRL3_BANK(offset, params->port_num, bank);
+1158-		ret = ctrl->reg_write(ctrl, reg, pcfg->bp_mode);
+1159-	}
+=== qualcomm-registers debugfs impl ===
+1776:	debugfs_create_file("qualcomm-registers", 0400, ctrl->debugfs, ctrl,
+=== how read/write done (helper) ===
+=== done ===

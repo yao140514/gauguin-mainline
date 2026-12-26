@@ -4020,3 +4020,15 @@ Modem 数据/控制面正常（mmcli voice-status 可用）。短期替代只能
 - 持久化：`alsactl store` → asound.state：Digital PCM Volume=817、TERT=true、RX=false（grep 验证）；/usr/local/bin/spk-route-on.sh 音量行改为 raw 817；wdt-feed.service 重写 fd 常开版（193B，12/26 14:02，备份 wdt-feed.service.bak-old-1226-*；`systemctl daemon-reload && restart`，PID 6424 命令行 `exec 3>/dev/watchdog` 确认；刷屏停）。
 - 已同步 rootfs 树（SYNC_FINAL_OK）：70-gauguin-alsa-sink.conf、spk-route-on.sh、spk-route.service、wdt-feed.service、asound.state；工作区 out/ 备份同名文件 + 诊断脚本。
 - 备注：Firefox/Thorium 放歌可再确认（默认 sink = Gauguin Speaker；音量可调 amixer Digital PCM Volume 817(0dB)~913(+12dB)，别过载）。下一步继续：麦克风(SWR2 read-enable-mismatch/CLK_DIV)、摄像头、指纹。
+
+### 续54（2026-12-26 下午）用户"已有声"；随后"又没声（没重启）"= TX 测试关了 TERT mixer 没恢复（已修）；并开始"完整上传 GitHub"（Release snapshot-20261226 + 源码 tar + 复现文档 + 待 rootfs img）
+
+- 又没声原因：txnow.sh 里 `amixer cset 'TERT_MI2S_RX Audio Mixer MultiMedia1' 0`（为测 TX）后没恢复（RX_CODEC 也 0）→ MultiMedia1 无 BE。spk_restore.sh 设回 TERT=1/RX_CODEC=0（Digital PCM Volume 817 仍在）→ 恢复。教训：TX 测试脚本结束必须恢复 `TERT_MI2S_RX Audio Mixer MultiMedia1 1`。
+- 上传准备（用户要求：设备 data→提取 img 并去密码、boot、复现文档、完整源码可直接克隆编译）：
+  - 设备清理+去密码（out/img_step1_clean.sh，原文件备份到 /tmp/imgkeep）：apt-get clean；rm /var/lib/apt/lists/* /var/lib/snapd/* /var/cache/fwupd/* /home/gauguin/.cache/* /var/crash/*；journal vacuum 20M；删 /root/boot-sde55-backup-cs35l41-1016-0508.img、/root/boot-cs35l41.img、/root/boot-sde55-backup-cs35l41-1220-1107.img → df 4.7G/106G（97G 可用）。去密码：/etc/shadow 中 root/gauguin 密码字段清空（passlen=0）；删 /etc/NetworkManager/system-connections/*.nmconnection（WiFi psk）；删 /root/.ssh（含 authorized_keys）、/root/.bash_history；/etc/ssh/sshd_config 追加 PermitEmptyPasswords yes。
+  - **失误/副作用**：删 authorized_keys + 清空密码后，运行中的 sshd 仍是旧配置（PermitEmptyPasswords no，未 reload）→ 空密码 SSH 被拒（pty 试过：Permission denied）；adb devices 空（adbd 未起/USB 未连）→ 目前 SSH/ADB 均进不去。需用户重启设备（使 sshd 读新配置、空密码可登）后在手机屏幕重新连 WiFi（NM 配置已删不会自动连）。
+  - 内核源码打包：WSL `make -C linux-7.3.7 ARCH=arm64 mrproper`（6.1G→1.8G）→ 还原 .config → `tar -czf out/linux-7.3.7-gauguin-src.tar.gz linux-7.3.7` → **263.9MB**，sha256 f342ef9420bb7e3cb02f0dbbd767971d549ed540005e36c51c3849719da7be8f（out/pack_src.sh）。
+  - GitHub：创建 Release **snapshot-20261226**（id 498109767，https://github.com/yao140514/gauguin-mainline/releases/tag/snapshot-20261226）；上传 linux-7.3.7-gauguin-src.tar.gz（后台进行）。
+  - 文档：新增 **REPRODUCE.md**（结构/编译/刷机/rootfs 镜像说明/状态/排查）；README.md 更新（boot/、REPRODUCE.md、Release 段、CS35L41 音量 mute 坑说明）；boot/boot-148-txrouting.img 入 repo（boot/ 不受 out/*.img ignore 影响）。
+  - 工具：out/empty_ssh.py（pty 空密码 ssh 尝试）、out/imgprep_scan*.sh、out/txnow.sh（注意其关 TERT mixer 无恢复）、out/spk_restore.sh、out/wsl_static19-23*.sh。
+- **待办（等用户重启+重连 WiFi）**：pty 空密码 ssh 登录 → 恢复 /root/.ssh/authorized_keys（用 WSL 公钥）→ 备份新的 NM 配置到 /tmp → 删 NM（若需）→ `sync; e2image -ra /dev/sda35 /home/gauguin/rootfs.img` → `ssh ... 'gzip -1 -c /home/gauguin/rootfs.img' > out/gauguin-rootfs-20261226.img.gz` → 上传 Release asset → 更新 REPRODUCE/README（sha256）→ 清设备临时 img。

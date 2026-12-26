@@ -1,0 +1,158 @@
+=== qcom.c 1040-1135 ===
+	return SDW_CMD_OK;
+}
+
+static int qcom_swrm_pre_bank_switch(struct sdw_bus *bus)
+{
+	u32 reg = SWRM_MCP_FRAME_CTRL_BANK_ADDR(bus->params.next_bank);
+	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+	u32 val;
+
+	ctrl->reg_read(ctrl, reg, &val);
+
+	u32p_replace_bits(&val, ctrl->cols_index, SWRM_MCP_FRAME_CTRL_BANK_COL_CTRL_BMSK);
+	u32p_replace_bits(&val, ctrl->rows_index, SWRM_MCP_FRAME_CTRL_BANK_ROW_CTRL_BMSK);
+	u32p_replace_bits(&val, qcom_swrm_ssp_period(bus) - 1,
+			  SWRM_MCP_FRAME_CTRL_BANK_SSP_PERIOD_BMSK);
+
+	return ctrl->reg_write(ctrl, reg, val);
+}
+
+static int qcom_swrm_port_params(struct sdw_bus *bus,
+				 struct sdw_port_params *p_params,
+				 unsigned int bank)
+{
+	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+	u32 offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL_1];
+
+	return ctrl->reg_write(ctrl, SWRM_DPn_BLOCK_CTRL_1(offset, p_params->num),
+				p_params->bps - 1);
+}
+
+static int qcom_swrm_transport_params(struct sdw_bus *bus,
+				      struct sdw_transport_params *params,
+				      enum sdw_reg_bank bank)
+{
+	struct qcom_swrm_ctrl *ctrl = to_qcom_sdw(bus);
+	struct qcom_swrm_port_config *pcfg;
+	u32 value;
+	int reg, offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_BANK];
+	int ret;
+
+	reg = SWRM_DPn_PORT_CTRL_BANK(offset, params->port_num, bank);
+
+	pcfg = &ctrl->pconfig[params->port_num];
+
+	dev_info(ctrl->dev,
+		 "SWRTP port=%d bank=%d reg=0x%x pcfg{hs=%d,he=%d,si=%d,o1=%d,o2=%d,wl=%d} params{hs=%d,he=%d}\n",
+		 params->port_num, bank, reg,
+		 pcfg->hstart, pcfg->hstop, pcfg->si,
+		 pcfg->off1, pcfg->off2, pcfg->word_length,
+		 params->hstart, params->hstop);
+
+	value = pcfg->off1 << SWRM_DP_PORT_CTRL_OFFSET1_SHFT;
+	value |= pcfg->off2 << SWRM_DP_PORT_CTRL_OFFSET2_SHFT;
+	value |= pcfg->si & 0xff;
+
+	ret = ctrl->reg_write(ctrl, reg, value);
+	if (ret)
+		goto err;
+
+	if (pcfg->si > 0xff) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_SAMPLECTRL2_BANK];
+		value = (pcfg->si >> 8) & 0xff;
+		reg = SWRM_DPn_SAMPLECTRL2_BANK(offset, params->port_num, bank);
+
+		ret = ctrl->reg_write(ctrl, reg, value);
+		if (ret)
+			goto err;
+	}
+
+	if (pcfg->lane_control != SWR_INVALID_PARAM) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_CTRL_2_BANK];
+		reg = SWRM_DPn_PORT_CTRL_2_BANK(offset, params->port_num, bank);
+
+		value = pcfg->lane_control;
+		ret = ctrl->reg_write(ctrl, reg, value);
+		if (ret)
+			goto err;
+	}
+
+	if (pcfg->blk_group_count != SWR_INVALID_PARAM) {
+		offset = ctrl->reg_layout[SWRM_OFFSET_DP_BLOCK_CTRL2_BANK];
+
+		reg = SWRM_DPn_BLOCK_CTRL2_BANK(offset, params->port_num, bank);
+
+		value = pcfg->blk_group_count;
+		ret = ctrl->reg_write(ctrl, reg, value);
+		if (ret)
+			goto err;
+	}
+
+	offset = ctrl->reg_layout[SWRM_OFFSET_DP_PORT_HCTRL_BANK];
+	reg = SWRM_DPn_PORT_HCTRL_BANK(offset, params->port_num, bank);
+
+	if (pcfg->hstart != SWR_INVALID_PARAM && pcfg->hstop != SWR_INVALID_PARAM) {
+		value = (pcfg->hstop << 4) | pcfg->hstart;
+	} else if (params->hstart != SWR_INVALID_PARAM &&
+=== dts swr2 ports ===
+839:		compatible = "qcom,soundwire-v1.5.1";
+850:		qcom,ports-hstart = /bits/ 8 <0xff 0x03 0xff 0xff 0xff>;
+851:		qcom,ports-hstop = /bits/ 8 <0xff 0x06 0xff 0xff 0xff>;
+852:		qcom,ports-word-length = /bits/ 8 <0x01 0x07 0x04 0xff 0xff>;
+869:	swr2: soundwire@3230000 {
+870:		compatible = "qcom,soundwire-v1.5.1";
+882:		qcom,ports-hstart = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+883:		qcom,ports-hstop = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+884:		qcom,ports-word-length = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+895:			qcom,tx-port-mapping = <2 2 3 4>;
+896:			qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
+=== dts lines around swr2 ===
+L=869
+	swr2: soundwire@3230000 {
+		compatible = "qcom,soundwire-v1.5.1";
+		reg = <0x0 0x03230000 0x0 0x2000>;
+		interrupts = <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&txmacro>;
+		clock-names = "iface";
+		label = "TX";
+		qcom,din-ports = <5>;
+		qcom,dout-ports = <0>;
+		qcom,ports-sinterval-low = /bits/ 8 <0xff 0x01 0x01 0x03 0x03>;
+		qcom,ports-offset1 = /bits/ 8 <0xff 0x01 0x00 0x02 0x00>;
+		qcom,ports-offset2 = /bits/ 8 <0xff 0x00 0x00 0x00 0x00>;
+		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-hstart = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-hstop = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-word-length = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-lane-control = /bits/ 8 <0xff 0x00 0x01 0x00 0x01>;
+		#sound-dai-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		status = "okay";
+
+		wcd937x_tx: codec@0,3 {
+			compatible = "sdw20217010a00";
+			reg = <0 3>;
+			qcom,tx-port-mapping = <2 2 3 4>;
+			qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
+		};
+	};
+};
+
+/ {
+	wcd9370: audio-codec-0 {
+		compatible = "qcom,wcd9375-codec";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wcd_default>;
+		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+		vdd-buck-supply = <&vreg_l14a>;
+		vdd-rxtx-supply = <&vreg_l11a>;
+		vdd-px-supply = <&vreg_l11a>;
+		vdd-mic-bias-supply = <&vreg_bob>;
+		qcom,micbias1-microvolt = <2750000>;
+		qcom,micbias2-microvolt = <2750000>;
+		qcom,micbias3-microvolt = <2750000>;
+		qcom,micbias4-microvolt = <2750000>;
+=== done ===

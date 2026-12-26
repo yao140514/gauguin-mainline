@@ -18,7 +18,7 @@
 | microSD | sdhc_2 (exFAT/NTFS/ext4/Btrfs 全支持) | ✅ |
 | 充电 / OTG | PM7250B SMB5（5V 输出） | ✅ |
 | USB | dwc3 双角色（host / peripheral） | ✅ |
-| 音频-扬声器 | Cirrus CS35L41 (i2c7@0x40) + LPASS TERTIARY MI2S2；`spk-play` 播放 | ✅ |
+| 音频-扬声器 | Cirrus CS35L41 (i2c7@0x40) + LPASS TERTIARY MI2S2；开机自动路由，PipeWire 默认 sink `Gauguin Speaker`；`spk-play` 播放 | ✅ |
 | 音频-耳机/麦克风 | WCD9370 + LPASS SWR（寄存器/DAPM 已对齐 LOS，仍无声） | 🚧 |
 | 移动网络 | modem remoteproc + IPA（5G 数据可用；补丁版 ModemManager） | ✅ |
 | GNSS / GPS | modem QMI LOC + `qmi-loc-gan` 守护进程（`gpsfix` 查看） | ✅ |
@@ -30,7 +30,9 @@
 ```
 patches/      内核补丁（幂等 python 脚本 + 面板/触摸驱动源码 + DTS 基线）
 scripts/      build-gauguin.sh 一键构建（下载→补丁→编译→打包 boot.img）
+boot/         可启动 boot 镜像（boot-148-txrouting.img）
 out/          设备侧运维脚本（dd 刷机、USB 模式切换、调试）+ GPS 守护 qmi-loc-gan.py / 补丁版 MM 补丁脚本
+REPRODUCE.md  完整复现/编译/刷机/rootfs 镜像说明
 CONVERSATION_LOG.md  完整开发日志（含踩坑记录）
 HW_AUDIT_LOG_*.md / TX_VOICE_RESEARCH_LOG.md / CAMERA_RESEARCH_LOG.md  专项调研报告
 ```
@@ -72,8 +74,15 @@ fastboot reboot
 5. **OTG 5V 不出**：`qcom_usb_vbus` 是固定电压（`n_voltages=0`），DTS 里设 min/max 会让 `regulator_register` 返回 -EINVAL
 6. **文件系统不可用**：rootfs 没有 `/lib/modules`，所有 `=m` 的文件系统（exFAT/NTFS3/Btrfs…）必须改成 `=y`
 7. **GPS 不可用 / ModemManager 启用 GPS 报 QMI GeneralError(46)**：modem 的 QMI LOC `get-nmea-types` 指示先于 response 到达，MM 1.23.4 在响应回调里才 connect 信号导致丢失→超时→Start 被拒；最终方案：给 MM 打补丁不再分配 LOC 客户端（`QMI_SERVICE_LOC` 从服务表移除），GPS 交给独立守护 `qmi-loc-gan.py` 独占 LOC（`out/patch_mm_nmea_race.py`、`out/patch_mm_no_loc.py`、`out/qmi-loc-gan.py`）
-8. **扬声器（CS35L41）已出声**：i2c7@0x40（DEVID 0x35a41 = CS35L41LV，REVID B2）经 TERTIARY MI2S2（gpio72 clk / gpio74 ws / gpio73 dout，`qcom,sd-lines=<0>`）接收播放数据；播放前设 `amixer -c 0 cset name='TERT_MI2S_RX Audio Mixer MultiMedia1' 1`（或直接 `spk-play file.wav`）。关键点：芯片是 LV 变体需放宽 DEVID 检查并写 `BSTCVRT_VCTRL2=0x5`（class-H BST，vendor 做法）；无 MCLK，需在 machine startup 用 `snd_soc_component_set_sysclk(comp, 0, 0, 1536000, ...)` 给 CS35L41 配 PLL 参考（SCLK），否则 AMP 上电 `Enable(1) failed: -110`；补丁 `patches/patch_cs35l41_dts.py`、`patch_cs35l41_lv_drv.py`、`patch_cs35l41_machine.py`；详见 `CONVERSATION_LOG.md` 续 44、续 45
+8. **扬声器（CS35L41）已出声**：i2c7@0x40（DEVID 0x35a41 = CS35L41LV，REVID B2）经 TERTIARY MI2S2（gpio72 clk / gpio74 ws / gpio73 dout，`qcom,sd-lines=<0>`）接收播放数据；播放前设 `amixer -c 0 cset name='TERT_MI2S_RX Audio Mixer MultiMedia1' 1`（或直接 `spk-play file.wav`）。关键点：芯片是 LV 变体需放宽 DEVID 检查并写 `BSTCVRT_VCTRL2=0x5`（class-H BST，vendor 做法）；无 MCLK，需在 machine startup 用 `snd_soc_component_set_sysclk(comp, 0, 0, 1536000, ...)` 给 CS35L41 配 PLL 参考（SCLK），否则 AMP 上电 `Enable(1) failed: -110`；补丁 `patches/patch_cs35l41_dts.py`、`patch_cs35l41_lv_drv.py`、`patch_cs35l41_machine.py`；详见 `CONVERSATION_LOG.md` 续 44、续 45。另一个坑（续52/53）：CS35L41 的 `Digital PCM Volume` 控件 raw 0 = 静音（mute），0dB = raw 817（`amixer -c 0 cset name='Digital PCM Volume' 817`），asound.state 与 `spk-route.service` 已固化；rootfs 无 sink 时用 `/etc/pipewire/pipewire.conf.d/70-gauguin-alsa-sink.conf` 直连 hw:0,0（见 REPRODUCE.md）
 9. **音频（耳机/麦克风，进行中）**：ASM 数据消费 / ADM 矩阵 / AFE prepare / SWR 端口使能均正常，寄存器与 DAPM 与 LOS golden 对齐，但 WCD9370 耳机/麦克风仍无声（TX 见 `TX_VOICE_RESEARCH_LOG.md`）；详见 `CONVERSATION_LOG.md` 续 9~34、续 42
+
+## 发布包（GitHub Releases）
+
+大文件放在 [Releases · snapshot-20261226](https://github.com/yao140514/gauguin-mainline/releases/tag/snapshot-20261226)：
+- `linux-7.3.7-gauguin-src.tar.gz` — 完整已打补丁内核源码（含 `.config`，可直接 `bash scripts/build-gauguin.sh 7.3.7` 编译）
+- `gauguin-rootfs-20261226.img.gz` — 设备 rootfs 镜像（Ubuntu 24.04 + Phosh，密码已清空）
+- boot 镜像见 `boot/boot-148-txrouting.img`；完整复现/编译/刷机步骤见 [REPRODUCE.md](REPRODUCE.md)
 
 ## 仓库内容说明
 
