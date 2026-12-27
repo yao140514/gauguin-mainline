@@ -7,7 +7,12 @@
 /dts-v1/;
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+#include <dt-bindings/sound/qcom,q6asm.h>
+#include <dt-bindings/iio/qcom,spmi-vadc.h>
 #include <dt-bindings/firmware/qcom,scm.h>
 #include "sm7225.dtsi"
 #include "pm6150l.dtsi"
@@ -402,9 +407,14 @@
 	status = "okay";
 };
 
+/* gauguin usb dual role v1: 双角色，默认 peripheral（保留串口/RNDIS），
+ * 需要 host 时把 /sys/class/usb_role/<switch>/role 写成 host
+ */
 &usb_1_dwc3 {
 	maximum-speed = "high-speed";
-	dr_mode = "peripheral";
+	dr_mode = "otg";
+	usb-role-switch;
+	role-switch-default-mode = "peripheral";
 };
 
 &usb_1_hsphy {
@@ -558,5 +568,530 @@
 		no-map;
 		qcom,client-id = <1>;
 		qcom,vmid = <15>;
+	};
+};
+
+/* gauguin pm7250b otg v5: PM7250B (SPMI USID 2) 的 SMB5 OTG 升压，
+ * 固定 5V 输出，不设 regulator-min/max（驱动 n_voltages=0）。
+ * 只声明 vbus 一个子节点，不引入 adc/temp/gpio/typec。
+ */
+&spmi_bus {
+	pmic@2 {
+		compatible = "qcom,pm7250b", "qcom,spmi-pmic";
+		reg = <2 SPMI_USID>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		pm7250b_vbus: usb-vbus-regulator@1100 {
+			compatible = "qcom,pm7250b-vbus-reg",
+				     "qcom,pm8150b-vbus-reg";
+			reg = <0x1100>;
+			status = "okay";
+		};
+	};
+};
+
+/* userspace 可控的 OTG 5V 开关：
+ * echo 1 > /sys/devices/platform/regulator-otg-vbus/state
+ */
+/ {
+	otg_vbus_out: regulator-otg-vbus {
+		compatible = "regulator-output";
+		vout-supply = <&pm7250b_vbus>;
+	};
+};
+
+/* gauguin sdhc2 microsd v1: microSD 卡槽（下游 vdd=L9E, vdd-io=L6E, CD=tlmm94） */
+&sdhc_2 {
+	status = "okay";
+	vmmc-supply = <&vreg_l9e>;
+	vqmmc-supply = <&vreg_l6e>;
+	cd-gpios = <&tlmm 94 GPIO_ACTIVE_HIGH>;
+	bus-width = <4>;
+};
+
+/* gauguin ipa modem v1: 移动网络数据通路（IPA + rmnet）
+ * 固件取自设备 vendor 分区 lagoon_ipa_fws（放在 initramfs /lib/firmware/qcom）
+ */
+&ipa {
+	status = "okay";
+	firmware-name = "qcom/lagoon_ipa_fws.mdt";
+};
+
+/* gauguin pm7250b adc vbat v1: 电池电压采样（PM7250B VBAT_SNS），
+ * 完整电量/充电状态后续用 battmgr 或 QG 驱动实现。
+ */
+&spmi_bus {
+	pmic@2 {
+		pm7250b_adc: adc@3100 {
+			compatible = "qcom,spmi-adc5";
+			reg = <0x3100>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			#io-channel-cells = <1>;
+			interrupts = <2 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
+			status = "okay";
+
+			channel@84 {
+				reg = <ADC5_VBAT_SNS>;
+				qcom,pre-scaling = <1 3>;
+				label = "vbat_sns";
+			};
+
+			channel@8 {
+				reg = <ADC5_USB_IN_V_16>;
+				qcom,pre-scaling = <1 16>;
+				label = "usb_in_v_div_16";
+			};
+		};
+	};
+};
+
+/* gauguin battery psy v2: 电池 power_supply（驱动 gauguin_battery） */
+/ {
+	battery {
+		compatible = "xiaomi,gauguin-battery";
+		io-channels = <&pm7250b_adc ADC5_VBAT_SNS>,
+			      <&pm7250b_adc ADC5_USB_IN_V_16>;
+		io-channel-names = "vbat", "usb-in";
+	};
+};
+
+/* gauguin sound card v1: q6dsp 声音卡（MultiMedia1 + USB offload），
+ * 内部 codec（WCD9375/bolero 宏）后续再补。
+ */
+&sound {
+	compatible = "xiaomi,gauguin-sndcard";
+	model = "Xiaomi Redmi Note 9 Pro 5G";
+
+	audio-routing = "IN1_HPHL", "HPHL_OUT",
+			"IN2_HPHR", "HPHR_OUT",
+			"IN3_AUX", "AUX_OUT",
+			"AMIC1", "MIC BIAS1",
+			"AMIC2", "MIC BIAS2",
+			"AMIC3", "MIC BIAS3",
+			"TX SWR_ADC0", "ADC1_OUTPUT",
+			"TX SWR_ADC2", "ADC2_OUTPUT"; /* gauguin tx routing v1: was TX SWR_ADC1 */
+
+	mm1-dai-link {
+		link-name = "MultiMedia1";
+
+		cpu {
+			sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA1>;
+		};
+	};
+
+	mm2-dai-link {
+		link-name = "MultiMedia2";
+
+		cpu {
+			sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA2>;
+		};
+	};
+
+	usb-dai-link {
+		link-name = "USB Playback";
+
+		codec {
+			sound-dai = <&q6usbdai USB_RX>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai USB_RX>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+};
+
+/* gauguin sound card v2: q6asm 前端 DAI 子节点（MultiMedia1-3） */
+&q6asmdai {
+	dai@0 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA1>;
+	};
+	dai@1 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA2>;
+	};
+	dai@2 {
+		reg = <MSM_FRONTEND_DAI_MULTIMEDIA3>;
+	};
+};
+
+/* gauguin volume keys v1: 音量上 = pm6350_gpios gpio2（下拉有效）, 音量下 = pm6350 resin
+ * 下游参考 gauguin-sm6350.dtsi：vol_up gpios=<&pm6350_gpios 2 GPIO_ACTIVE_LOW>；
+ * key_vol_up_default: gpio2/normal/input-enable/bias-pull-up/power-source <0>
+ */
+&pm6350_gpios {
+	key_vol_up {
+		key_vol_up_default: key_vol_up_default {
+			pins = "gpio2";
+			function = PMIC_GPIO_FUNC_NORMAL;
+			input-enable;
+			bias-pull-up;
+			power-source = <0>;
+		};
+	};
+};
+
+&pm6350_resin {
+	linux,code = <KEY_VOLUMEDOWN>;
+	status = "okay";
+};
+
+/ {
+	gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+
+		vol-up {
+			label = "Volume Up";
+			linux,code = <KEY_VOLUMEUP>;
+			gpios = <&pm6350_gpios 2 GPIO_ACTIVE_LOW>;
+			debounce-interval = <15>;
+			wakeup-source;
+		};
+	};
+};
+
+/* gauguin sound codec v3: 内部音频——WCD9375 codec + LPASS va/rx/tx 宏 + SWR1/SWR2
+ * 地址/中断来自下游 lagoon 配置，与主线 sm8250 布局一致。
+ */
+&lpass_tlmm {
+	rx_swr_active: rx-swr-active-state {
+		clk-pins {
+			pins = "gpio3";
+			function = "swr_rx_clk";
+			drive-strength = <10>;
+			slew-rate = <3>;
+			bias-disable;
+		};
+		data-pins {
+			pins = "gpio4", "gpio5";
+			function = "swr_rx_data";
+			drive-strength = <10>;
+			slew-rate = <3>;
+			bias-bus-hold;
+		};
+	};
+
+	tx_swr_active: tx-swr-active-state {
+		clk-pins {
+			pins = "gpio0";
+			function = "swr_tx_clk";
+			drive-strength = <8>;
+			bias-disable;
+		};
+		data-pins {
+			pins = "gpio1";
+			function = "swr_tx_data";
+			drive-strength = <8>;
+			bias-disable;
+		};
+	};
+};
+
+&tlmm {
+	wcd_default: wcd-reset-state {
+		pins = "gpio83";
+		function = "gpio";
+	};
+};
+
+&soc {
+	vamacro: codec@3370000 {
+		compatible = "qcom,sm8250-lpass-va-macro";
+		reg = <0x0 0x03370000 0x0 0x1000>;
+		clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
+		clock-names = "mclk", "macro", "dcodec";
+		#clock-cells = <0>;
+		clock-output-names = "fsgen";
+		#sound-dai-cells = <1>;
+	};
+
+	rxmacro: rxmacro@3200000 {
+		compatible = "qcom,sm8250-lpass-rx-macro";
+		reg = <0x0 0x03200000 0x0 0x1000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&rx_swr_active>;
+		clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&vamacro>;
+		clock-names = "mclk", "npl", "macro", "dcodec", "fsgen";
+		#clock-cells = <0>;
+		clock-output-names = "mclk";
+		#sound-dai-cells = <1>;
+	};
+
+	txmacro: txmacro@3220000 {
+		compatible = "qcom,sm8250-lpass-tx-macro";
+		reg = <0x0 0x03220000 0x0 0x1000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tx_swr_active>;
+		clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+			 <&vamacro>;
+		clock-names = "mclk", "npl", "macro", "dcodec", "fsgen";
+		#clock-cells = <0>;
+		clock-output-names = "mclk";
+		#sound-dai-cells = <1>;
+	};
+
+	swr1: soundwire@3210000 {
+		compatible = "qcom,soundwire-v1.5.1";
+		reg = <0x0 0x03210000 0x0 0x2000>;
+		interrupts = <GIC_SPI 297 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&rxmacro>;
+		clock-names = "iface";
+		label = "RX";
+		qcom,disable-div2-clk-switch; /* vendor RX master 不写 slave CLK_DIV2 */
+		qcom,din-ports = <0>;
+		qcom,dout-ports = <5>;
+		qcom,ports-sinterval-low = /bits/ 8 <0x03 0x1f 0x1f 0x07 0x00>;
+		qcom,ports-offset1 = /bits/ 8 <0x00 0x00 0x0b 0x01 0x00>;
+		qcom,ports-offset2 = /bits/ 8 <0x00 0x00 0x0b 0x00 0x00>;
+		qcom,ports-hstart = /bits/ 8 <0xff 0x03 0xff 0xff 0xff>;
+		qcom,ports-hstop = /bits/ 8 <0xff 0x06 0xff 0xff 0xff>;
+		qcom,ports-word-length = /bits/ 8 <0x01 0x07 0x04 0xff 0xff>;
+		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0x00 0x01 0xff 0xff>;
+		qcom,ports-lane-control = /bits/ 8 <0x01 0x00 0x00 0x00 0x00>;
+		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0x00>;
+		#sound-dai-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		status = "okay";
+
+		wcd937x_rx: codec@0,4 {
+			compatible = "sdw20217010a00";
+			reg = <0 4>;
+			qcom,rx-port-mapping = <1 2 3 4 5>;
+			qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
+		};
+	};
+
+	swr2: soundwire@3230000 {
+		compatible = "qcom,soundwire-v1.5.1";
+		reg = <0x0 0x03230000 0x0 0x2000>;
+		interrupts = <GIC_SPI 296 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&txmacro>;
+		clock-names = "iface";
+		label = "TX";
+		qcom,din-ports = <5>;
+		qcom,dout-ports = <0>;
+		qcom,ports-sinterval-low = /bits/ 8 <0xff 0x03 0x03 0x03 0x03>;
+		qcom,ports-offset1 = /bits/ 8 <0xff 0x01 0x02 0x01 0x00>;
+		qcom,ports-offset2 = /bits/ 8 <0xff 0x00 0x00 0x00 0x00>;
+		qcom,ports-block-pack-mode = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-hstart = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-hstop = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-word-length = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-block-group-count = /bits/ 8 <0xff 0xff 0xff 0xff 0xff>;
+		qcom,ports-lane-control = /bits/ 8 <0xff 0x00 0x00 0x00 0x00>;
+		#sound-dai-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		status = "okay";
+
+		wcd937x_tx: codec@0,3 {
+			compatible = "sdw20217010a00";
+			reg = <0 3>;
+			qcom,tx-port-mapping = <2 3 4 5>;
+			qcom,tx-channel-mapping = /bits/ 8 <1 1 2 1 2 3 3 4 1 2 3 4>;
+		};
+	};
+};
+
+/ {
+	wcd9370: audio-codec-0 {
+		compatible = "qcom,wcd9375-codec";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wcd_default>;
+		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+		vdd-buck-supply = <&vreg_l14a>;
+		vdd-rxtx-supply = <&vreg_l11a>;
+		vdd-px-supply = <&vreg_l11a>;
+		vdd-mic-bias-supply = <&vreg_bob>;
+		qcom,micbias1-microvolt = <2750000>;
+		qcom,micbias2-microvolt = <2750000>;
+		qcom,micbias3-microvolt = <2750000>;
+		qcom,micbias4-microvolt = <2750000>;
+		qcom,rx-device = <&wcd937x_rx>;
+		qcom,tx-device = <&wcd937x_tx>;
+		#sound-dai-cells = <1>;
+	};
+};
+
+&sound {
+	wcd-playback-dai-link {
+		link-name = "WCD Playback";
+
+		codec {
+			sound-dai = <&wcd9370 0>, <&swr1 0>, <&rxmacro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai RX_CODEC_DMA_RX_0>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+
+	wcd-capture-dai-link {
+		link-name = "WCD Capture";
+
+		codec {
+			sound-dai = <&wcd9370 1>, <&swr2 1>, <&txmacro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai TX_CODEC_DMA_TX_3>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+};
+
+/* gauguin sound codec v4: 补 va dmic 采样率 + wcd937x MBHC 阈值 */
+&vamacro {
+	qcom,dmic-sample-rate = <600000>;
+};
+
+&wcd9370 {
+	qcom,mbhc-buttons-vthreshold-microvolt =
+		<75000 150000 237000 500000 500000 500000 500000 500000>;
+	qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
+	qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
+};
+
+
+/* gauguin NFC v1: NXP SN100U on i2c8 (qupv3_se8_i2c @988000), addr 0x28
+ * GPIO: irq=gpio9(level high), ven(en)=gpio6, firm=gpio8; clkreq=gpio7 未接
+ */
+&i2c8 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	nfc@28 {
+		compatible = "nxp,nxp-nci-i2c";
+		reg = <0x28>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <9 IRQ_TYPE_LEVEL_HIGH>;
+		enable-gpios = <&tlmm 6 GPIO_ACTIVE_HIGH>;
+		firmware-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+/* gauguin cs35l41 + mi2s2 v1: 扬声器 CS35L41@i2c7 0x40 + LPASS TERTIARY MI2S2
+ * 引脚/参数取自下游 gauguin-sm6350.dtsi / gauguin-pinctrl.dtsi（详见
+ * patches/patch_cs35l41_dts.py 注释）。听筒(@0x41, IRQ gpio48)后续再加。
+ */
+/ {
+	cs35l41_va: regulator-cs35l41-va {
+		compatible = "regulator-fixed";
+		regulator-name = "cs35l41_va";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+
+	cs35l41_vp: regulator-cs35l41-vp {
+		compatible = "regulator-fixed";
+		regulator-name = "cs35l41_vp";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+	};
+};
+
+&tlmm {
+	cs35l41_rst_default: cs35l41-rst-default {
+		pins = "gpio47";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+
+	cs35l41_int_default: cs35l41-int-default {
+		pins = "gpio12";
+		function = "gpio";
+		drive-strength = <8>;
+		bias-pull-up;
+		input-enable;
+	};
+
+	tert_mi2s2_default: tert-mi2s2-default {
+		pins = "gpio72", "gpio74", "gpio73", "gpio60";
+		function = "mi2s_2";
+		drive-strength = <8>;
+		bias-disable;
+	};
+};
+
+&q6afe {
+	pinctrl-names = "default";
+	pinctrl-0 = <&tert_mi2s2_default>;
+};
+
+&q6afedai {
+	dai@14 {
+		reg = <TERTIARY_MI2S_RX>;
+		qcom,sd-lines = <0>;
+	};
+};
+
+&i2c7 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	cs35l41_spk: audio-codec@40 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x40>;
+		#sound-dai-cells = <1>;
+
+		reset-gpios = <&tlmm 47 GPIO_ACTIVE_HIGH>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <12 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cs35l41_rst_default &cs35l41_int_default>;
+
+		VA-supply = <&cs35l41_va>;
+		VP-supply = <&cs35l41_vp>;
+
+		cirrus,boost-type = <0>;
+		cirrus,boost-peak-milliamp = <4000>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,asp-sdout-hiz = <1>;
+		cirrus,right-channel-amp;
+		cirrus,gpio2-src-select = <4>;
+		cirrus,gpio2-output-enable;
+	};
+};
+
+&sound {
+	mi2s2-playback-dai-link {
+		link-name = "MI2S2 Playback";
+
+		codec {
+			sound-dai = <&cs35l41_spk 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6afedai TERTIARY_MI2S_RX>;
+		};
+
+		platform {
+			sound-dai = <&q6routing>;
+		};
 	};
 };

@@ -1,0 +1,13 @@
+[Unit]
+Description=Headphone jack auto routing (WCD9370 HPH <-> CS35L41 speaker)
+After=sound.target spk-route.service
+Before=display-manager.service phosh.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/gauguin-jack-watch.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
