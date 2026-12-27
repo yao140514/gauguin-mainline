@@ -57,3 +57,18 @@ out/run_replace_sm7225_bins.*
 out/sm7225_PlatformMemoryMapLib.c
 out/sm7225_look*.txt
 out/ssh_find_abl.*
+
+# ===== 对话记录 / 调研报告 / 厂商与第三方参考内容（绝不上传）=====
+CONVERSATION_LOG.md
+CONVERSATION_LOG.md.bak*
+*_RESEARCH_LOG.md
+*_AUDIT_LOG*.md
+out/log_snippet_*
+out/survey_*
+out/refs_*
+out/vendor_*
+out/*vendor*
+out/sm7225-audit.dtsi
+out/gauguin-camera-sensor-mtp.dtsi
+out/find_lineage_src.sh
+out/edk2repo_struct.txt
