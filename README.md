@@ -58,7 +58,8 @@ bash out/flash_boot_dd.sh        # 内含：备份 boot 分区 → dd 写入 →
 **方式二：fastboot**
 
 ```bash
-# 串口执行 reboot bootloader，或手动 音量减+电源
+# shell执行 reboot bootloader，或手动 音量减+电源
+如果你是首次刷写则需要擦除dtbo：fastboot erase dtbo
 fastboot flash boot out/boot-appsNN.img
 fastboot reboot
 ```
