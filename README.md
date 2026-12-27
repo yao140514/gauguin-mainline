@@ -6,7 +6,7 @@
 下载官方 `linux-7.4.tar.xz` 后 `bash scripts/build-gauguin.sh 7.4` 即可编译出 `out/boot.img`）。
 
 历史版本：**Linux 7.3.7**（#148，幂等 python 补丁脚本方式）保存在分支
-[`Linux-7.3.7-Final-#148`](../../tree/Linux-7.3.7-Final-#148)。
+[`Linux-7.3.7-Final-#148`](../../tree/Linux-7.3.7)。
 
 ## 设备信息
 
