@@ -81,7 +81,7 @@ fastboot reboot
 2. **修复 WCD9370 耳机"纯沙沙声"/无声**（根因）：7.4 dts 的 `rx_swr_active`（LPASS pinctrl）
    只配置了 `gpio4` 一根数据线，而 SWR1 RX 实际使用两根数据线（gpio4+gpio5）。
    补齐 `pins = "gpio4", "gpio5"`（drive-strength 10 / slew-rate 3 / bias-bus-hold，对齐 6.18 参考 dts）后
-   耳机 440Hz 与音乐均正常（与 6.18 参考内核听感一致）。
+   耳机 440Hz 与音乐均正常。
 3. `wcd937x.c` 的 `RX HPH Mode` 枚举文本顺序修正（上游文本数组与 enum 错位：`CLS_H_HIFI` 实际落在 index 2=CLS_H_LP）。
 4. 其余 7.3.7 已验证修复全部延续到 7.4：lagoon DSI PLL 初始化、DSI 保活、面板面板唤醒/触摸通知、
    触摸驱动（Novatek NT36672C SPI）、AW8624 触觉、PM7250B 充电/OTG、电池、IPA/Modem/GNSS、
